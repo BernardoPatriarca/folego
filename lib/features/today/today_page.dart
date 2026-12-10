@@ -60,6 +60,8 @@ class TodayPage extends ConsumerWidget {
                       ref.bumpData();
                     }),
                   ],
+                  const SectionTitle('Treino de hoje'),
+                  _PlanCard(date: today),
                   SectionTitle('Metas do dia',
                       trailing: goals.isEmpty
                           ? null
@@ -201,6 +203,77 @@ class _Header extends StatelessWidget {
                   : ProgressBar(compliance!, height: 6),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Card do treino da ficha para hoje (abre a tela do treino).
+class _PlanCard extends ConsumerWidget {
+  const _PlanCard({required this.date});
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final plan = ref.watch(planForDateProvider(date)).value;
+    final sets = ref.watch(setsForDateProvider(date)).value ?? const [];
+    final t = Theme.of(context).textTheme;
+    final weekday = weekdayNames[date.weekday - 1];
+    if (plan == null) {
+      return AppCard(
+        onTap: () => context.push('/mais/ficha'),
+        child: Row(children: [
+          const Icon(Icons.event_note_outlined,
+              color: FolegoColors.textSecondary),
+          const SizedBox(width: 12),
+          Expanded(child: Text('Sem treino na ficha para $weekday.')),
+          const Icon(Icons.chevron_right),
+        ]),
+      );
+    }
+    final rest = plan.type == PlanType.rest;
+    final done = plan.items
+        .where((i) => sets.any((s) => s.planItemId == i.id))
+        .length;
+    final total = plan.items.length;
+    return AppCard(
+      onTap: rest ? null : () => context.push('/treino'),
+      child: Row(
+        children: [
+          Icon(
+              rest
+                  ? Icons.bedtime_outlined
+                  : plan.type == PlanType.cardioCore
+                      ? Icons.directions_run
+                      : Icons.fitness_center,
+              color: FolegoColors.lime),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(plan.name, style: t.titleMedium),
+                const SizedBox(height: 2),
+                Text(
+                  rest
+                      ? 'Descanso. Recuperar também é treino.'
+                      : [
+                          if (plan.type == PlanType.cardioCore &&
+                              plan.cardioLabel != null)
+                            'cardio ${plan.cardioLabel}',
+                          '$done/$total exercícios',
+                        ].join(' · '),
+                  style: t.bodySmall,
+                ),
+                if (!rest && total > 0) ...[
+                  const SizedBox(height: 8),
+                  ProgressBar(done / total, height: 6),
+                ],
+              ],
+            ),
+          ),
+          if (!rest) const Icon(Icons.chevron_right),
         ],
       ),
     );

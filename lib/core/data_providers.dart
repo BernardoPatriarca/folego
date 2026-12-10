@@ -84,9 +84,47 @@ final streakProvider = FutureProvider<int>((ref) async {
   return currentStreak(days, ref.watch(todayProvider));
 });
 
-final recordsProvider = FutureProvider<List<RecordView>>((ref) {
+/// Recordes de reps/segundos (metas) e de carga (séries da ficha), do mais
+/// recente para o mais antigo.
+final recordsProvider = FutureProvider<List<RecordView>>((ref) async {
   ref.watch(dataRevisionProvider);
-  return ref.watch(workoutRepositoryProvider).records();
+  final reps = await ref.watch(workoutRepositoryProvider).records();
+  final loads = await ref.watch(planRepositoryProvider).loadRecords();
+  // Ordenação estável: em datas iguais mantém a ordem de cada lista.
+  final all = [...reps, ...loads];
+  final index = {for (var i = 0; i < all.length; i++) all[i]: i};
+  return all
+    ..sort((a, b) {
+      final c = b.record.date.compareTo(a.record.date);
+      return c != 0 ? c : index[a]!.compareTo(index[b]!);
+    });
+});
+
+// ---------- Ficha de treino ----------
+
+final plansProvider = FutureProvider<List<WorkoutPlan>>((ref) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(planRepositoryProvider).plans();
+});
+
+/// Treino da ficha para o dia da semana de [date].
+final planForDateProvider =
+    FutureProvider.family<WorkoutPlan?, DateTime>((ref, date) async {
+  final all = await ref.watch(plansProvider.future);
+  return all.where((p) => p.weekday == date.weekday).firstOrNull;
+});
+
+final setsForDateProvider =
+    FutureProvider.family<List<SetLog>, DateTime>((ref, date) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(planRepositoryProvider).setsFor(date);
+});
+
+/// Última sessão de (exercício) antes de (data).
+final lastSessionProvider =
+    FutureProvider.family<SetSession?, (int, DateTime)>((ref, key) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(planRepositoryProvider).lastSession(key.$1, key.$2);
 });
 
 final assessmentsProvider = FutureProvider<List<BodyAssessment>>((ref) {

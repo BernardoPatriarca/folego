@@ -15,7 +15,7 @@ import '../../domain/dates.dart';
 import '../../domain/models.dart';
 import '../body/metric_info.dart';
 
-/// Chave da métrica: `ex:<id>`, `cardio` ou `body:<métrica>`.
+/// Chave da métrica: `ex:<id>`, `carga:<id>`, `cardio` ou `body:<métrica>`.
 typedef MetricKey = String;
 
 enum Period {
@@ -37,6 +37,11 @@ final progressSeriesProvider =
     return ref
         .watch(workoutRepositoryProvider)
         .exerciseSeries(int.parse(key.substring(3)));
+  }
+  if (key.startsWith('carga:')) {
+    return ref
+        .watch(planRepositoryProvider)
+        .loadSeries(int.parse(key.substring(6)));
   }
   if (key == 'cardio') {
     final sunday = await ref.watch(weekStartsOnSundayProvider.future);
@@ -66,13 +71,21 @@ final progressSeriesProvider =
   ];
 });
 
-/// Volume (reps e segundos) e recordes do mês atual e do anterior.
+/// Exercícios com séries de carga registradas (ficha de treino).
+final exercisesWithSetsProvider = FutureProvider<Set<int>>((ref) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(planRepositoryProvider).exercisesWithSets();
+});
+
+/// Volume (reps e segundos), tonelagem e recordes do mês atual e do anterior.
 final monthCardsProvider = FutureProvider<
     ({
       double reps,
       double prevReps,
       double secs,
       double prevSecs,
+      double tons,
+      double prevTons,
       int records
     })>((ref) async {
   ref.watch(dataRevisionProvider);
@@ -86,6 +99,9 @@ final monthCardsProvider = FutureProvider<
   double sum(List list, ExerciseUnit u) => list
       .where((g) => g.unit == u)
       .fold(0.0, (s, g) => s + (g.done ?? 0));
+  final plan = ref.watch(planRepositoryProvider);
+  final tons = await plan.tonnage(start, end);
+  final prevTons = await plan.tonnage(prevStart, addDays(start, -1));
   final records = (await ref.watch(recordsProvider.future))
       .where((r) => !r.record.date.isBefore(start))
       .length;
@@ -94,6 +110,8 @@ final monthCardsProvider = FutureProvider<
     prevReps: sum(prev, ExerciseUnit.reps),
     secs: sum(cur, ExerciseUnit.seconds),
     prevSecs: sum(prev, ExerciseUnit.seconds),
+    tons: tons,
+    prevTons: prevTons,
     records: records,
   );
 });
@@ -113,9 +131,12 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
   Widget build(BuildContext context) {
     final exercises = ref.watch(exercisesProvider).value ?? const [];
     final types = ref.watch(measureTypesProvider).value ?? const [];
+    final withSets = ref.watch(exercisesWithSetsProvider).value ?? const {};
     final options = <(MetricKey, String, String)>[
       for (final e in exercises.where((e) => e.active))
         ('ex:${e.id}', e.name, e.unit.short),
+      for (final e in exercises.where((e) => withSets.contains(e.id)))
+        ('carga:${e.id}', '${e.name} · carga máx.', 'kg'),
       ('cardio', 'Cardio (min/semana)', 'min'),
       for (final m in chartableMetrics(
           types.where((t) => t.active).toList()))
@@ -220,7 +241,8 @@ class _ChartCard extends ConsumerWidget {
         ),
       );
     }
-    final decimals = metric.startsWith('body:') ? 1 : 0;
+    final decimals =
+        metric.startsWith('body:') || metric.startsWith('carga:') ? 1 : 0;
     final first = data.first.$1;
     final spots = [
       for (final p in data)
@@ -358,7 +380,7 @@ class _MonthCards extends ConsumerWidget {
     if (m == null) return const LoadingView();
 
     Widget card(String label, String value, String unit, double? prev,
-        double cur, String semantics) {
+        double cur, String semantics, {int decimals = 0}) {
       final delta = prev == null ? null : cur - prev;
       return AppCard(
         padding: const EdgeInsets.all(14),
@@ -371,7 +393,10 @@ class _MonthCards extends ConsumerWidget {
           footer: delta == null
               ? null
               : VariationText(
-                  delta: delta, unit: '', decimals: 0, suffix: ' vs mês anterior'),
+                  delta: delta,
+                  unit: '',
+                  decimals: decimals,
+                  suffix: ' vs mês anterior'),
         ),
       );
     }
@@ -381,6 +406,11 @@ class _MonthCards extends ConsumerWidget {
           'Volume do mês, ${fmtNum(m.reps, decimals: 0)} repetições; mês anterior ${fmtNum(m.prevReps, decimals: 0)}'),
       card('Isometria', fmtNum(m.secs, decimals: 0), 's', m.prevSecs, m.secs,
           'Tempo de isometria no mês, ${fmtNum(m.secs, decimals: 0)} segundos; mês anterior ${fmtNum(m.prevSecs, decimals: 0)}'),
+      if (m.tons > 0 || m.prevTons > 0)
+        card('Tonelagem', fmtNum(m.tons / 1000, decimals: 1), 't', m.prevTons / 1000,
+            m.tons / 1000,
+            'Tonelagem do mês, ${fmtNum(m.tons / 1000, decimals: 1)} toneladas levantadas; mês anterior ${fmtNum(m.prevTons / 1000, decimals: 1)}',
+            decimals: 1),
       card('Recordes do mês', '${m.records}', '', null, 0,
           'Recordes do mês, ${m.records}'),
       card('Sequência', '$streak', streak == 1 ? 'dia' : 'dias', null, 0,
@@ -420,10 +450,13 @@ class _RecordsTimeline extends ConsumerWidget {
         final r = list[i];
         final older = list
             .skip(i + 1)
-            .where((x) => x.exercise.id == r.exercise.id)
+            .where((x) => x.exercise.id == r.exercise.id && x.isLoad == r.isLoad)
             .firstOrNull;
         final gain = older == null ? null : r.record.value - older.record.value;
-        final value = fmtExercise(r.record.value, r.exercise.unit);
+        final value = r.isLoad
+            ? '${fmtNum(r.record.value)} kg'
+            : fmtExercise(r.record.value, r.exercise.unit);
+        final gainUnit = r.isLoad ? 'kg' : r.exercise.unit.short;
         return Semantics(
           label: 'Recorde de ${r.exercise.name}: $value em ${fmtDate(r.record.date)}',
           excludeSemantics: true,
@@ -441,7 +474,7 @@ class _RecordsTimeline extends ConsumerWidget {
               children: [
                 Text(value, style: numberStyle(18, color: FolegoColors.lime)),
                 if (gain != null)
-                  Text('+${fmtNum(gain, decimals: 0)} ${r.exercise.unit.short}',
+                  Text('+${fmtNum(gain, decimals: r.isLoad ? 1 : 0)} $gainUnit',
                       style: const TextStyle(
                           fontSize: 12, color: FolegoColors.textSecondary)),
               ],

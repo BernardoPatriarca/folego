@@ -54,6 +54,7 @@ class Exercise {
     this.group,
     this.active = true,
     this.order = 0,
+    this.image,
   });
 
   final int? id;
@@ -62,6 +63,9 @@ class Exercise {
   final String? group;
   final bool active;
   final int order;
+
+  /// Chave da ilustração em `assets/exercises/` (ver `exercise_images.dart`).
+  final String? image;
 
   Exercise copyWith({
     String? name,
@@ -77,6 +81,7 @@ class Exercise {
         group: group ?? this.group,
         active: active ?? this.active,
         order: order ?? this.order,
+        image: image,
       );
 }
 
@@ -174,6 +179,8 @@ const cardioTypes = [
   'caminhada',
   'bike',
   'elíptico',
+  'escada',
+  'pular corda',
   'natação',
   'outro',
 ];
@@ -284,4 +291,201 @@ class BodyGoal {
   final double target;
   final DateTime? targetDate;
   final bool active;
+}
+
+// ---------- Ficha de treino semanal ----------
+
+enum PlanType {
+  strength('musculacao', 'Musculação'),
+  cardioCore('cardio_core', 'Cardio + core'),
+  rest('descanso', 'Descanso');
+
+  const PlanType(this.db, this.label);
+  final String db;
+  final String label;
+
+  static PlanType fromDb(String v) => PlanType.values
+      .firstWhere((t) => t.db == v, orElse: () => PlanType.strength);
+}
+
+const weekdayNames = [
+  'Segunda',
+  'Terça',
+  'Quarta',
+  'Quinta',
+  'Sexta',
+  'Sábado',
+  'Domingo',
+];
+
+/// Treino de um dia da semana (tabela `ficha_treino`).
+class WorkoutPlan {
+  const WorkoutPlan({
+    this.id,
+    required this.weekday,
+    required this.name,
+    required this.type,
+    this.cardioMinMin,
+    this.cardioMinMax,
+    this.note,
+    this.items = const [],
+  });
+
+  final int? id;
+
+  /// 1 = segunda … 7 = domingo (igual a `DateTime.weekday`).
+  final int weekday;
+  final String name;
+  final PlanType type;
+  final int? cardioMinMin;
+  final int? cardioMinMax;
+  final String? note;
+  final List<PlanItem> items;
+
+  String get weekdayName => weekdayNames[weekday - 1];
+
+  /// "25–35 min" (ou `null` sem cardio planejado).
+  String? get cardioLabel {
+    if (cardioMinMin == null && cardioMinMax == null) return null;
+    if (cardioMinMin == null || cardioMinMax == null ||
+        cardioMinMin == cardioMinMax) {
+      return '${cardioMinMin ?? cardioMinMax} min';
+    }
+    return '$cardioMinMin–$cardioMinMax min';
+  }
+
+  WorkoutPlan copyWith({
+    String? name,
+    PlanType? type,
+    int? cardioMinMin,
+    int? cardioMinMax,
+    bool clearCardio = false,
+    String? note,
+    List<PlanItem>? items,
+  }) =>
+      WorkoutPlan(
+        id: id,
+        weekday: weekday,
+        name: name ?? this.name,
+        type: type ?? this.type,
+        cardioMinMin: clearCardio ? null : cardioMinMin ?? this.cardioMinMin,
+        cardioMinMax: clearCardio ? null : cardioMinMax ?? this.cardioMinMax,
+        note: note ?? this.note,
+        items: items ?? this.items,
+      );
+}
+
+/// Exercício dentro do treino (tabela `ficha_exercicio`) com substitutos.
+class PlanItem {
+  const PlanItem({
+    this.id,
+    required this.planId,
+    required this.exercise,
+    this.order = 0,
+    this.sets = 3,
+    this.repsMin,
+    this.repsMax,
+    this.perSide = false,
+    this.restSec,
+    this.incrementKg = 2.5,
+    this.note,
+    this.substitutes = const [],
+  });
+
+  final int? id;
+  final int planId;
+  final Exercise exercise;
+  final int order;
+  final int sets;
+  final int? repsMin;
+
+  /// `null` = "perto da falha" (sem teto).
+  final int? repsMax;
+  final bool perSide;
+  final int? restSec;
+  final double incrementKg;
+  final String? note;
+
+  /// Em ordem de preferência.
+  final List<Exercise> substitutes;
+
+  /// Principal + substitutos.
+  List<Exercise> get options => [exercise, ...substitutes];
+
+  /// "4 × 6–10", "3 × 10 por perna", "3 × 30–60 s", "4 × perto da falha".
+  String get prescription {
+    final unit = exercise.unit == ExerciseUnit.seconds ? ' s' : '';
+    final String reps;
+    if (repsMin == null && repsMax == null) {
+      reps = 'perto da falha';
+    } else if (repsMin == null || repsMax == null || repsMin == repsMax) {
+      reps = '${repsMax ?? repsMin}$unit';
+    } else {
+      reps = '$repsMin–$repsMax$unit';
+    }
+    return '$sets × $reps${perSide ? ' por ${exercise.group == 'braços' ? 'braço' : 'perna'}' : ''}';
+  }
+
+  PlanItem copyWith({
+    int? sets,
+    int? repsMin,
+    int? repsMax,
+    bool clearReps = false,
+    bool? perSide,
+    int? restSec,
+    double? incrementKg,
+    String? note,
+    int? order,
+    List<Exercise>? substitutes,
+  }) =>
+      PlanItem(
+        id: id,
+        planId: planId,
+        exercise: exercise,
+        order: order ?? this.order,
+        sets: sets ?? this.sets,
+        repsMin: clearReps ? repsMin : repsMin ?? this.repsMin,
+        repsMax: clearReps ? repsMax : repsMax ?? this.repsMax,
+        perSide: perSide ?? this.perSide,
+        restSec: restSec ?? this.restSec,
+        incrementKg: incrementKg ?? this.incrementKg,
+        note: note ?? this.note,
+        substitutes: substitutes ?? this.substitutes,
+      );
+}
+
+/// Uma série registrada (tabela `serie`).
+class SetLog {
+  const SetLog({
+    this.id,
+    required this.dayId,
+    this.planItemId,
+    required this.exerciseId,
+    required this.number,
+    this.loadKg,
+    required this.reps,
+  });
+
+  final int? id;
+  final int dayId;
+  final int? planItemId;
+
+  /// Exercício realmente feito (principal ou substituto).
+  final int exerciseId;
+
+  /// 1, 2, 3…
+  final int number;
+
+  /// `null` = peso do corpo.
+  final double? loadKg;
+
+  /// Repetições (ou segundos, se o exercício for medido em segundos).
+  final double reps;
+}
+
+/// Séries de um exercício numa data (a "última vez").
+class SetSession {
+  const SetSession({required this.date, required this.sets});
+  final DateTime date;
+  final List<SetLog> sets;
 }

@@ -375,7 +375,7 @@ void main() {
       await seeded.close();
     });
 
-    test('migração v1 → v2 mantém os dados e soma a avaliação', () async {
+    test('migração v1 → atual mantém os dados e soma a avaliação', () async {
       sqfliteFfiInit();
       final path = '${Directory.systemTemp.createTempSync().path}/v1.db';
       final v1 = await databaseFactoryFfi.openDatabase(path,
@@ -385,7 +385,7 @@ void main() {
       await v1.insert('perfil', {'id': 1, 'nome': 'Eu mesmo'});
       await v1.close();
       final v2 = await openWithFactory(databaseFactoryFfi, path);
-      expect(await v2.getVersion(), 2);
+      expect(await v2.getVersion(), schemaVersion);
       expect((await ConfigRepository(v2).profile())!.name, 'Eu mesmo');
       expect((await ConfigRepository(v2).profile())!.heightCm, 184);
       expect(await BodyRepository(v2).assessments(), hasLength(1));

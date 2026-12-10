@@ -14,6 +14,8 @@ import '../features/body/compare_page.dart';
 import '../features/cardio/cardio_form.dart';
 import '../features/catalog/catalog_pages.dart';
 import '../features/logging/log_page.dart';
+import '../features/plan/plan_editor_page.dart';
+import '../features/plan/today_workout_page.dart';
 import '../features/progress/progress_page.dart';
 import '../features/settings/backup_page.dart';
 import '../features/settings/csv_preview_page.dart';
@@ -48,6 +50,9 @@ GoRouter buildRouter() => GoRouter(
             (s) => CardioFormPage(date: s.extra is DateTime ? s.extra as DateTime : null)),
         _full('/cardio/editar',
             (s) => CardioFormPage(existing: s.extra as CardioView?)),
+        _full('/treino',
+            (s) => TodayWorkoutPage(date: s.extra is DateTime ? s.extra as DateTime : null)),
+        _full('/mais/ficha', (_) => const PlanEditorPage()),
         _full('/avaliacao/nova', (_) => const AssessmentFormPage()),
         _full('/avaliacao/:id',
             (s) => AssessmentDetailPage(id: int.parse(s.pathParameters['id']!))),

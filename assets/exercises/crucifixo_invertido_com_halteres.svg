@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<path d="M16.0,186.0 L184.0,186.0" fill="none" stroke="#323C49" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110.0,112.0 L131.3,143.5 L118.0,178.0 L125.2,178.0" fill="none" stroke="#C6F432" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90.0,112.0 L68.7,143.5 L82.0,178.0 L74.8,178.0" fill="none" stroke="#C6F432" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.0,92.0 L117.0,92.0 L110.0,112.0 L90.0,112.0 Z" fill="#C6F432" stroke="#C6F432" stroke-width="7" stroke-linejoin="round"/>
+<path d="M100.0,92.0 L100.0,99.5" fill="none" stroke="#C6F432" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100.0" cy="99.5" r="10.5" fill="#C6F432"/>
+<path d="M117.0,92.0 L140.1,106.0 L152.0,84.0" fill="none" stroke="#C6F432" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.0,92.0 L59.9,106.0 L48.0,84.0" fill="none" stroke="#C6F432" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.0,73.6 L152.0,94.4" fill="none" stroke="#A9B3BF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146.4,76.0 L157.6,76.0 L157.6,71.2 L146.4,71.2 Z" fill="#3E4A59" stroke="#A9B3BF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M146.4,96.8 L157.6,96.8 L157.6,92.0 L146.4,92.0 Z" fill="#3E4A59" stroke="#A9B3BF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48.0,73.6 L48.0,94.4" fill="none" stroke="#A9B3BF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42.4,76.0 L53.6,76.0 L53.6,71.2 L42.4,71.2 Z" fill="#3E4A59" stroke="#A9B3BF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M42.4,96.8 L53.6,96.8 L53.6,92.0 L42.4,92.0 Z" fill="#3E4A59" stroke="#A9B3BF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M160.0,124.0 Q180.0,108.0 176.0,84.0" fill="none" stroke="#FF8A3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M181.1,90.2 L176.0,84.0 L173.2,91.5" fill="none" stroke="#FF8A3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40.0,124.0 Q20.0,108.0 24.0,84.0" fill="none" stroke="#FF8A3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.8,91.5 L24.0,84.0 L18.9,90.2" fill="none" stroke="#FF8A3D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

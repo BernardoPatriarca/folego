@@ -23,9 +23,16 @@ class LogResult {
 
 /// Recorde com o nome do exercício (para a linha do tempo).
 class RecordView {
-  const RecordView({required this.record, required this.exercise});
+  const RecordView({
+    required this.record,
+    required this.exercise,
+    this.isLoad = false,
+  });
   final PersonalRecord record;
   final Exercise exercise;
+
+  /// Recorde de carga (kg) vindo das séries da ficha, não de reps/segundos.
+  final bool isLoad;
 }
 
 class WorkoutRepository {
@@ -234,12 +241,13 @@ ORDER BY d.data DESC LIMIT ?''', [exerciseId, toIsoDate(before), limit]);
 
   // ---------- Consultas para Evolução, Extrato e Sequência ----------
 
-  /// Dias ativos: meta lançada, cardio ou descanso planejado.
+  /// Dias ativos: meta lançada, série da ficha, cardio ou descanso planejado.
   Future<Set<DateTime>> activeDays() async {
     final rows = await db.rawQuery('''
 SELECT d.data FROM treino_dia d
 WHERE d.descanso = 1
    OR EXISTS (SELECT 1 FROM meta m WHERE m.treino_dia_id = d.id AND m.realizado IS NOT NULL)
+   OR EXISTS (SELECT 1 FROM serie s WHERE s.treino_dia_id = d.id)
    OR EXISTS (SELECT 1 FROM cardio c WHERE c.treino_dia_id = d.id)''');
     return rows.map((r) => fromIsoDate(r['data'] as String)).toSet();
   }
@@ -310,6 +318,7 @@ WHERE d.data BETWEEN ? AND ?''', [toIsoDate(from), toIsoDate(to)]);
 SELECT MIN(x) AS m FROM (
   SELECT MIN(d.data) AS x FROM treino_dia d
   WHERE d.descanso = 1 OR EXISTS (SELECT 1 FROM meta m WHERE m.treino_dia_id = d.id)
+     OR EXISTS (SELECT 1 FROM serie s WHERE s.treino_dia_id = d.id)
      OR EXISTS (SELECT 1 FROM cardio c WHERE c.treino_dia_id = d.id)
   UNION ALL SELECT MIN(data) FROM avaliacao_corporal)''');
     final v = rows.first['m'] as String?;

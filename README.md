@@ -12,6 +12,11 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   (sem prints do app e conteúdo escondido no app switcher).
 - Já nasce com o perfil e a avaliação física de 08/09/2026 do dono
   (`lib/core/db/personal_seed.dart`).
+- **Ficha de treino semanal** (schema 3): treino de cada dia da semana com
+  exercícios principais e substitutos em ordem de preferência, séries, faixa de
+  reps e descanso, já com a ficha do dono (`lib/core/db/ficha_seed.dart`). A
+  tela "Treino de hoje" lança carga e reps por série, mostra a última sessão
+  como referência e sugere subir a carga quando todas as séries batem o teto.
 - Os dados só saem do celular pelo backup JSON que você exporta.
 
 ## Comandos
@@ -40,6 +45,7 @@ lib/
   core/           banco (schema, migrations, mappers), providers, formatação, widgets comuns
   features/
     today/        plano do dia + repositório de treinos/recordes
+    plan/         ficha semanal: Treino de hoje, editor, séries e pictogramas
     logging/      aba Lançar
     cardio/       formulário, card do dia, repositório e CardioSource (v2: Health Connect)
     body/         avaliações, comparador, metas corporais
@@ -48,6 +54,7 @@ lib/
     catalog/      exercícios e tipos de medida
     settings/     Mais, configurações, backup e importação CSV
   domain/         regras de negócio puras (sem Flutter), 100% testadas
+assets/exercises/ pictogramas SVG (gerados por tool/exercise_svgs/build.py)
 test/
   domain/         regra de ouro, cumprimento, recordes, sequência, extrato, corpo, CSV
   data/           repositórios com SQLite em memória (sqflite_common_ffi)
@@ -76,6 +83,20 @@ então as telas se atualizam sozinhas.
 - **Totais do extrato** separados por unidade (repetições e segundos), já que
   somar os dois não faz sentido.
 - **Cardio na Evolução**: minutos por semana; semanas sem cardio entram como 0.
+- **Ficha × metas diárias**: a ficha usa a mesma tabela `exercicio`. Os
+  exercícios novos da ficha entram com `ativo = 0` ("fora das metas diárias"),
+  para não lotar a aba Lançar e a regra de ouro, que continuam como antes.
+  Séries ficam em `serie`, ligadas a `treino_dia` (contam na sequência) e,
+  com carga, viram recordes de carga, gráfico "carga máx." e tonelagem do mês
+  na Evolução. Minutos e kcal dos dias de cardio vão para a tabela `cardio`.
+- **Progressão**: se a última sessão do exercício bateu `reps_max` em todas
+  as séries planejadas, sugere a menor carga usada + o incremento do item
+  (2,5 kg; 5 kg em agachamento, leg press, terra romeno e hip thrust; 1 kg em
+  elevação lateral e face pull), arredondado a 0,5 kg.
+- **Pictogramas**: `python3 tool/exercise_svgs/build.py` regera os SVGs (mesmo
+  boneco, proporções e paleta em todos). O arquivo vem do nome do exercício
+  sem acento (`Tríceps na polia` → `triceps_na_polia.svg`); sem desenho, o app
+  mostra o ícone do grupo muscular.
 - **CSV**: a pergunta "Substituir ou pular?" vale para todas as datas
   repetidas de uma vez, na pré-visualização. Colunas desconhecidas podem
   virar tipos de medida novos (categoria "outro", unidade escolhida).
