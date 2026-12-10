@@ -17,6 +17,8 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   reps e descanso, já com a ficha do dono (`lib/core/db/ficha_seed.dart`). A
   tela "Treino de hoje" lança carga e reps por série, mostra a última sessão
   como referência e sugere subir a carga quando todas as séries batem o teto.
+  Os substitutos aparecem como botões ("Faça este ou: …") e a meta do dia é
+  de 5 exercícios (schema 4 somou um 5º exercício aos dias de cardio + core).
 - Os dados só saem do celular pelo backup JSON que você exporta.
 
 ## Comandos

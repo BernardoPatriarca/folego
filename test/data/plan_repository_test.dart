@@ -40,7 +40,16 @@ void main() {
         PlanType.cardioCore,
         PlanType.rest,
       ]);
-      expect(all.map((p) => p.items.length), [6, 5, 4, 6, 5, 4, 0]);
+      expect(all.map((p) => p.items.length), [6, 5, 5, 6, 5, 5, 0]);
+      expect(all.map((p) => p.dailyGoal), [5, 5, 5, 5, 5, 5, 0]);
+      // pelo menos 10 opções (principal + substitutos) em todo dia de treino
+      for (final p in all.where((p) => p.type != PlanType.rest)) {
+        expect(p.items.fold(0, (n, i) => n + i.options.length),
+            greaterThanOrEqualTo(10), reason: p.name);
+        expect(p.items.every((i) => i.substitutes.length >= 2), isTrue,
+            reason: p.name);
+      }
+      expect(all[2].items.last.exercise.name, 'Russian twist');
       final supino = all[0].items.first;
       expect(supino.exercise.name, 'Supino reto');
       expect(supino.prescription, '4 × 6–10');
@@ -71,15 +80,15 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       final all = await plans.plans();
       await plans.deleteItem(all[2].items.first.id!);
       final again = await plans.plans();
-      expect(again[2].items, hasLength(3));
-      expect(again[5].items, hasLength(4));
+      expect(again[2].items, hasLength(4));
+      expect(again[5].items, hasLength(5));
     });
 
     test('não duplica se rodar de novo', () async {
       await seedFicha(db);
       expect(await plans.plans(), hasLength(7));
       final n = await db.rawQuery('SELECT COUNT(*) AS n FROM ficha_exercicio');
-      expect(n.first['n'], 30);
+      expect(n.first['n'], 32);
     });
 
     test('todo exercício da ficha tem pictograma empacotado', () async {
@@ -214,6 +223,38 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       expect(await plans.plans(), hasLength(7));
       expect(await plans.setsFor(mon1), hasLength(1));
     });
+  });
+
+  test('migração v3 → v4 soma o 5º exercício de core sem duplicar', () async {
+    sqfliteFfiInit();
+    final path = '${Directory.systemTemp.createTempSync().path}/v3.db';
+    final v3 = await databaseFactoryFfi.openDatabase(path,
+        options: OpenDatabaseOptions(
+            version: 3, onCreate: (d, _) => migrate(d, 0, 3)));
+    // simula a ficha antiga (4 itens nos dias de core) com uma série lançada
+    await v3.rawDelete('''
+DELETE FROM ficha_exercicio WHERE exercicio_id =
+  (SELECT id FROM exercicio WHERE nome = 'Russian twist')''');
+    final before = await PlanRepository(v3, WorkoutRepository(v3)).plans();
+    expect(before[2].items, hasLength(4));
+    final it = before[2].items.first;
+    await PlanRepository(v3, WorkoutRepository(v3)).saveSet(
+        date: DateTime(2026, 12, 9), planItemId: it.id,
+        exerciseId: it.exercise.id!, number: 1, loadKg: null, reps: 20);
+    await v3.close();
+
+    final v4 = await openWithFactory(databaseFactoryFfi, path);
+    final repo = PlanRepository(v4, WorkoutRepository(v4));
+    final after = await repo.plans();
+    expect(after[2].items.map((i) => i.exercise.name).last, 'Russian twist');
+    expect(after[2].items, hasLength(5));
+    expect(after[5].items, hasLength(5));
+    expect(after[2].items.last.substitutes.map((e) => e.name),
+        ['Escalador', 'Prancha com toque no ombro']);
+    expect(await repo.setsFor(DateTime(2026, 12, 9)), hasLength(1));
+    await addCoreFifthExercise(v4);
+    expect((await repo.plans())[2].items, hasLength(5));
+    await v4.close();
   });
 
   test('migração v2 → v3 mantém dados e grava a ficha', () async {

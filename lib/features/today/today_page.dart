@@ -236,7 +236,7 @@ class _PlanCard extends ConsumerWidget {
     final done = plan.items
         .where((i) => sets.any((s) => s.planItemId == i.id))
         .length;
-    final total = plan.items.length;
+    final total = plan.dailyGoal;
     return AppCard(
       onTap: rest ? null : () => context.push('/treino'),
       child: Row(
@@ -262,13 +262,15 @@ class _PlanCard extends ConsumerWidget {
                           if (plan.type == PlanType.cardioCore &&
                               plan.cardioLabel != null)
                             'cardio ${plan.cardioLabel}',
-                          '$done/$total exercícios',
+                          done >= total && total > 0
+                              ? 'meta de $total batida ✓'
+                              : '$done/$total exercícios (meta)',
                         ].join(' · '),
                   style: t.bodySmall,
                 ),
                 if (!rest && total > 0) ...[
                   const SizedBox(height: 8),
-                  ProgressBar(done / total, height: 6),
+                  ProgressBar((done / total).clamp(0, 1).toDouble(), height: 6),
                 ],
               ],
             ),

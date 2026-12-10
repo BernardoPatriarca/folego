@@ -1047,6 +1047,49 @@ def _v_up():
     return p
 
 
+@ex('russian_twist')
+def _russian_twist():
+    p = Pic()
+    _mat(p)
+    # sentado em V, tronco inclinado para trás, girando com o peso
+    hip, sh = pt(96, 164), pt(72, 122)
+    j = p.side(hip, sh, wrist=pt(106, 128), wrist2=pt(104, 130),
+               ankle=pt(162, 134), ankle2=pt(158, 136), eb=1, kb=-1, foot=-20)
+    p.plate(pt(110, 126), r=11)
+    p.arrow([pt(84, 92), pt(110, 84), pt(132, 100)])
+    return p
+
+
+@ex('escalador')
+def _mountain_climber():
+    p = Pic()
+    _mat(p)
+    sh, wr = pt(56, 124), pt(56, 170)
+    ank = pt(164, 164)
+    body = angle(ank, sh)
+    hip = polar(ank, body, 74)
+    sh = polar(hip, body, 48)
+    p.side(hip, sh, wrist=wr, ankle=ank, ankle2=pt(84, 158), eb=1, kb=-1,
+           kb2=1, foot=60, foot2=60)
+    p.arrow([pt(150, 116), pt(112, 116)])
+    return p
+
+
+@ex('prancha_com_toque_no_ombro')
+def _plank_tap():
+    p = Pic()
+    _mat(p)
+    sh, wr = pt(56, 124), pt(56, 170)
+    ank = pt(172, 164)
+    body = angle(ank, sh)
+    hip = polar(ank, body, 74)
+    sh = polar(hip, body, 48)
+    j = p.side(hip, sh, wrist=wr, wrist2=pt(sh[0] + 6, sh[1] - 4), ankle=ank,
+               eb=1, eb2=-1, foot=60)
+    p.arrow([pt(40, 96), pt(58, 84), pt(70, 100)])
+    return p
+
+
 # =====================================================================
 # OUTROS (catálogo original)
 # =====================================================================
