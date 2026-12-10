@@ -14,6 +14,7 @@ Exercise exerciseFromRow(Map<String, Object?> r) => Exercise(
       group: r['grupo'] as String?,
       active: _b(r['ativo']),
       order: _i(r['ordem']) ?? 0,
+      image: r['imagem'] as String?,
     );
 
 Map<String, Object?> exerciseToRow(Exercise e) => {
@@ -125,3 +126,52 @@ Map<String, Object?> bodyGoalToRow(BodyGoal g) => {
       'data_alvo': g.targetDate == null ? null : toIsoDate(g.targetDate!),
       'ativa': g.active ? 1 : 0,
     };
+
+WorkoutPlan planFromRow(Map<String, Object?> r, List<PlanItem> items) =>
+    WorkoutPlan(
+      id: r['id'] as int,
+      weekday: r['dia_semana'] as int,
+      name: r['nome'] as String,
+      type: PlanType.fromDb(r['tipo'] as String),
+      cardioMinMin: _i(r['cardio_min_min']),
+      cardioMinMax: _i(r['cardio_min_max']),
+      note: r['observacao'] as String?,
+      items: items,
+    );
+
+PlanItem planItemFromRow(
+        Map<String, Object?> r, Exercise exercise, List<Exercise> subs) =>
+    PlanItem(
+      id: r['id'] as int,
+      planId: r['ficha_treino_id'] as int,
+      exercise: exercise,
+      order: _i(r['ordem']) ?? 0,
+      sets: _i(r['series']) ?? 3,
+      repsMin: _i(r['reps_min']),
+      repsMax: _i(r['reps_max']),
+      perSide: _b(r['por_lado']),
+      restSec: _i(r['descanso_seg']),
+      incrementKg: _d(r['incremento_kg']) ?? 2.5,
+      note: r['observacao'] as String?,
+      substitutes: subs,
+    );
+
+Map<String, Object?> planItemToRow(PlanItem i) => {
+      'series': i.sets,
+      'reps_min': i.repsMin,
+      'reps_max': i.repsMax,
+      'por_lado': i.perSide ? 1 : 0,
+      'descanso_seg': i.restSec,
+      'incremento_kg': i.incrementKg,
+      'observacao': (i.note?.trim().isEmpty ?? true) ? null : i.note!.trim(),
+    };
+
+SetLog setFromRow(Map<String, Object?> r) => SetLog(
+      id: r['id'] as int,
+      dayId: r['treino_dia_id'] as int,
+      planItemId: _i(r['ficha_exercicio_id']),
+      exerciseId: r['exercicio_id'] as int,
+      number: r['numero'] as int,
+      loadKg: _d(r['carga_kg']),
+      reps: _d(r['reps'])!,
+    );

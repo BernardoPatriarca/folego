@@ -4,9 +4,10 @@
 // versão e suba [schemaVersion]. Nunca edite uma migration já publicada.
 import 'package:sqflite/sqflite.dart';
 
+import 'ficha_seed.dart';
 import 'personal_seed.dart';
 
-const schemaVersion = 2;
+const schemaVersion = 3;
 
 /// Ordem das tabelas respeitando as chaves estrangeiras (pais primeiro).
 /// Usada pelo backup para apagar (ordem inversa) e inserir.
@@ -23,6 +24,10 @@ const tablesInOrder = [
   'medida',
   'meta_corporal',
   'config',
+  'ficha_treino',
+  'ficha_exercicio',
+  'ficha_substituto',
+  'serie',
 ];
 
 final Map<int, List<String>> migrations = {
@@ -152,6 +157,57 @@ CREATE TABLE config (
   2: [
     'ALTER TABLE avaliacao_corporal ADD COLUMN massa_muscular_pct REAL',
   ],
+  // v3: ficha de treino semanal (principais + substitutos) e séries com carga.
+  3: [
+    'ALTER TABLE exercicio ADD COLUMN imagem TEXT',
+    '''
+CREATE TABLE ficha_treino (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  dia_semana INTEGER NOT NULL UNIQUE CHECK (dia_semana BETWEEN 1 AND 7),
+  nome TEXT NOT NULL,
+  tipo TEXT NOT NULL CHECK (tipo IN ('musculacao','cardio_core','descanso')),
+  cardio_min_min INTEGER,
+  cardio_min_max INTEGER,
+  observacao TEXT
+)''',
+    '''
+CREATE TABLE ficha_exercicio (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ficha_treino_id INTEGER NOT NULL REFERENCES ficha_treino(id) ON DELETE CASCADE,
+  exercicio_id INTEGER NOT NULL REFERENCES exercicio(id),
+  ordem INTEGER NOT NULL DEFAULT 0,
+  series INTEGER NOT NULL DEFAULT 3,
+  reps_min INTEGER,
+  reps_max INTEGER,
+  por_lado INTEGER NOT NULL DEFAULT 0,
+  descanso_seg INTEGER,
+  incremento_kg REAL NOT NULL DEFAULT 2.5,
+  observacao TEXT
+)''',
+    '''
+CREATE TABLE ficha_substituto (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ficha_exercicio_id INTEGER NOT NULL REFERENCES ficha_exercicio(id) ON DELETE CASCADE,
+  exercicio_id INTEGER NOT NULL REFERENCES exercicio(id),
+  ordem INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (ficha_exercicio_id, exercicio_id)
+)''',
+    '''
+CREATE TABLE serie (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  treino_dia_id INTEGER NOT NULL REFERENCES treino_dia(id) ON DELETE CASCADE,
+  ficha_exercicio_id INTEGER REFERENCES ficha_exercicio(id) ON DELETE SET NULL,
+  exercicio_id INTEGER NOT NULL REFERENCES exercicio(id),
+  numero INTEGER NOT NULL,
+  carga_kg REAL,
+  reps REAL NOT NULL,
+  UNIQUE (treino_dia_id, exercicio_id, numero)
+)''',
+    'CREATE INDEX idx_ficha_exercicio_treino ON ficha_exercicio(ficha_treino_id)',
+    'CREATE INDEX idx_ficha_substituto_item ON ficha_substituto(ficha_exercicio_id)',
+    'CREATE INDEX idx_serie_dia ON serie(treino_dia_id)',
+    'CREATE INDEX idx_serie_exercicio ON serie(exercicio_id)',
+  ],
 };
 
 /// Exercícios iniciais: (nome, unidade, grupo).
@@ -245,4 +301,5 @@ Future<void> migrate(DatabaseExecutor db, int from, int to,
     if (v == 1) await seedV1(db);
   }
   if (personalSeed && from < 2 && to >= 2) await seedPersonalData(db);
+  if (personalSeed && from < 3 && to >= 3) await seedFicha(db);
 }

@@ -10,6 +10,7 @@ import '../features/body/body_repository.dart';
 import '../features/cardio/cardio_repository.dart';
 import '../features/cardio/cardio_source.dart';
 import '../features/catalog/catalog_repository.dart';
+import '../features/plan/plan_repository.dart';
 import '../features/settings/backup_service.dart';
 import '../features/settings/config_repository.dart';
 import '../features/settings/csv_import_service.dart';
@@ -42,6 +43,9 @@ final workoutRepositoryProvider =
     Provider((ref) => WorkoutRepository(ref.watch(databaseProvider)));
 
 final cardioRepositoryProvider = Provider((ref) => CardioRepository(
+    ref.watch(databaseProvider), ref.watch(workoutRepositoryProvider)));
+
+final planRepositoryProvider = Provider((ref) => PlanRepository(
     ref.watch(databaseProvider), ref.watch(workoutRepositoryProvider)));
 
 final bodyRepositoryProvider =

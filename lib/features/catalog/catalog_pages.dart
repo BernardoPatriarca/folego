@@ -16,6 +16,8 @@ const exerciseGroups = [
   'core',
   'braços',
   'ombros',
+  'glúteos',
+  'panturrilha',
   'corpo todo',
 ];
 
@@ -50,7 +52,7 @@ class ExercisesPage extends ConsumerWidget {
                       subtitle: Text([
                         e.unit == ExerciseUnit.reps ? 'Repetições' : 'Segundos',
                         ?e.group,
-                        if (!e.active) 'desativado',
+                        if (!e.active) 'fora das metas diárias',
                       ].join(' · ')),
                       onTap: () => _edit(context, ref, e),
                       trailing: Switch(

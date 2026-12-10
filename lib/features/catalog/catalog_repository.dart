@@ -71,8 +71,11 @@ class CatalogRepository {
   Future<bool> exerciseHasHistory(int id) async {
     final n = Sqflite.firstIntValue(await db.rawQuery(
         'SELECT (SELECT COUNT(*) FROM meta WHERE exercicio_id = ?) + '
-        '(SELECT COUNT(*) FROM recorde WHERE exercicio_id = ?)',
-        [id, id]));
+        '(SELECT COUNT(*) FROM recorde WHERE exercicio_id = ?) + '
+        '(SELECT COUNT(*) FROM serie WHERE exercicio_id = ?) + '
+        '(SELECT COUNT(*) FROM ficha_exercicio WHERE exercicio_id = ?) + '
+        '(SELECT COUNT(*) FROM ficha_substituto WHERE exercicio_id = ?)',
+        [id, id, id, id, id]));
     return (n ?? 0) > 0;
   }
 

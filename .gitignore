@@ -50,3 +50,6 @@ app.*.map.json
 # APKs baixados/gerados localmente (os oficiais ficam nas releases do GitHub)
 /apk/
 *.apk
+
+# Gerador dos pictogramas
+__pycache__/

@@ -1,9 +1,11 @@
 // Percorre as telas em 320 dp com fonte 1,3x e falha em qualquer overflow
 // ou exceção de layout. Rode ao mexer em layouts.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folego/core/db/ficha_seed.dart';
 import 'package:folego/domain/models.dart';
 import 'package:folego/features/body/body_repository.dart';
 import 'package:folego/features/cardio/cardio_repository.dart';
+import 'package:folego/features/plan/plan_repository.dart';
 import 'package:folego/features/today/workout_repository.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,6 +60,23 @@ void main() {
       ));
     }
     await b.saveGoal(const BodyGoal(metric: 'peso_kg', target: 75));
+    // Ficha com séries numa segunda e numa quarta (o "hoje" do teste).
+    await seedFicha(db);
+    final plan = PlanRepository(db, w);
+    final plans = await plan.plans();
+    for (final (date, wd) in [(DateTime(2026, 11, 16), 1), (DateTime(2026, 11, 11), 3)]) {
+      for (final item in plans[wd - 1].items) {
+        for (var n = 1; n <= item.sets; n++) {
+          await plan.saveSet(
+              date: date,
+              planItemId: item.id,
+              exerciseId: item.exercise.id!,
+              number: n,
+              loadKg: wd == 1 ? 40 : null,
+              reps: (item.repsMax ?? 15).toDouble());
+        }
+      }
+    }
     await pumpApp(tester, db);
 
     for (final tab in ['Hoje', 'Lançar', 'Corpo', 'Evolução', 'Mais']) {
@@ -84,6 +103,8 @@ void main() {
       '/mais/semana',
       '/mais/backup',
       '/mais/sobre',
+      '/treino',
+      '/mais/ficha',
     ];
     for (final r in routes) {
       final ctx = tester.element(find.byType(Scaffold).first);
@@ -93,6 +114,37 @@ void main() {
       GoRouter.of(ctx).pop();
       await settle(tester);
     }
+
+    // Treino de uma segunda (musculação, com sugestão de carga) e o editor
+    // de um exercício da ficha.
+    var ctx = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 23));
+    await settle(tester);
+    expect(find.textContaining('Suba a carga'), findsWidgets);
+    await tapVisible(tester, find.text('Trocar').first);
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'trocar exercício');
+    await tester.tap(find.text('Supino com halteres').last);
+    await settle(tester);
+    expect(find.text('no lugar de Supino reto'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'treino de segunda');
+    GoRouter.of(ctx).pop();
+    await settle(tester);
+
+    ctx = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(ctx).push('/mais/ficha');
+    await settle(tester);
+    await tapVisible(tester, find.text('Seg'));
+    await settle(tester);
+    await tapVisible(tester, find.text('Supino reto'));
+    await settle(tester);
+    expect(find.text('Adicionar substituto'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'editor de item');
+    await tapVisible(tester, find.text('Salvar'));
+    await settle(tester);
+    expect(find.text('Adicionar substituto'), findsNothing);
+    GoRouter.of(ctx).pop();
+    await settle(tester);
 
     // Lançar cardio na aba Lançar.
     await tester.tap(find.text('Lançar').last);
