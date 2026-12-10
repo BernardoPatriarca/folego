@@ -104,6 +104,9 @@ const fichaExercises = <String, (String, String)>{
   'Elevação de pernas': ('reps', 'core'),
   'Elevação de pernas pendurado': ('reps', 'core'),
   'Abdominal canivete': ('reps', 'core'),
+  'Russian twist': ('reps', 'core'),
+  'Escalador': ('reps', 'core'),
+  'Prancha com toque no ombro': ('reps', 'core'),
 };
 
 /// Um exercício da ficha. `repsMax == null` = "perto da falha".
@@ -150,7 +153,13 @@ const _cardioCore = [
   _Item('Elevação de pernas', 3, 10, 15,
       ['Elevação de pernas pendurado', 'Abdominal canivete'],
       rest: 45, inc: 0),
+  _coreFifth,
 ];
+
+/// 5º exercício dos dias de cardio + core (schema 4).
+const _coreFifth = _Item('Russian twist', 3, 16, 20,
+    ['Escalador', 'Prancha com toque no ombro'],
+    rest: 45, inc: 0, note: 'Reps somando os dois lados.');
 
 const _cardioNote = 'Cardio moderado 25–35 min: bike, escada, elíptico, '
     'pular corda ou caminhada rápida.';
@@ -242,35 +251,8 @@ Future<void> seedFicha(DatabaseExecutor db) async {
   if (((existing.first['n'] as num?) ?? 0) > 0) return;
 
   final ids = <String, int>{};
-  Future<int> exerciseId(String name) async {
-    if (ids[name] case final id?) return id;
-    final (unit, group) = fichaExercises[name] ?? ('reps', null);
-    final rows = await db.query('exercicio',
-        columns: ['id', 'imagem'],
-        where: 'nome = ? COLLATE NOCASE',
-        whereArgs: [name]);
-    int id;
-    if (rows.isNotEmpty) {
-      id = rows.first['id'] as int;
-      if (rows.first['imagem'] == null) {
-        await db.update('exercicio', {'imagem': exerciseImageKey(name)},
-            where: 'id = ?', whereArgs: [id]);
-      }
-    } else {
-      final maxOrder = await db.rawQuery('SELECT MAX(ordem) AS m FROM exercicio');
-      // Entram desativados: "ativo" controla as metas diárias (regra de ouro)
-      // e a aba Lançar; na ficha eles aparecem de qualquer jeito.
-      id = await db.insert('exercicio', {
-        'nome': name,
-        'unidade': unit,
-        'grupo': group,
-        'ativo': 0,
-        'ordem': ((maxOrder.first['m'] as num?) ?? 0).toInt() + 1,
-        'imagem': exerciseImageKey(name),
-      });
-    }
-    return ids[name] = id;
-  }
+  Future<int> exerciseId(String name) async =>
+      ids[name] ??= await _ensureExercise(db, name);
 
   for (final day in fichaDays) {
     final planId = await db.insert('ficha_treino', {
@@ -283,25 +265,80 @@ Future<void> seedFicha(DatabaseExecutor db) async {
     });
     for (var i = 0; i < day.items.length; i++) {
       final it = day.items[i];
-      final itemId = await db.insert('ficha_exercicio', {
-        'ficha_treino_id': planId,
-        'exercicio_id': await exerciseId(it.name),
-        'ordem': i,
-        'series': it.sets,
-        'reps_min': it.repsMin,
-        'reps_max': it.repsMax,
-        'por_lado': it.perSide ? 1 : 0,
-        'descanso_seg': it.rest,
-        'incremento_kg': it.inc,
-        'observacao': it.note,
-      });
-      for (var j = 0; j < it.subs.length; j++) {
-        await db.insert('ficha_substituto', {
-          'ficha_exercicio_id': itemId,
-          'exercicio_id': await exerciseId(it.subs[j]),
-          'ordem': j,
-        });
-      }
+      await _insertItem(db, planId, i, it, exerciseId);
     }
+  }
+}
+
+Future<void> _insertItem(DatabaseExecutor db, int planId, int order, _Item it,
+    Future<int> Function(String) exerciseId) async {
+  final itemId = await db.insert('ficha_exercicio', {
+    'ficha_treino_id': planId,
+    'exercicio_id': await exerciseId(it.name),
+    'ordem': order,
+    'series': it.sets,
+    'reps_min': it.repsMin,
+    'reps_max': it.repsMax,
+    'por_lado': it.perSide ? 1 : 0,
+    'descanso_seg': it.rest,
+    'incremento_kg': it.inc,
+    'observacao': it.note,
+  });
+  for (var j = 0; j < it.subs.length; j++) {
+    await db.insert('ficha_substituto', {
+      'ficha_exercicio_id': itemId,
+      'exercicio_id': await exerciseId(it.subs[j]),
+      'ordem': j,
+    });
+  }
+}
+
+/// Id do exercício pelo nome, criando-o (fora das metas diárias) se faltar.
+Future<int> _ensureExercise(DatabaseExecutor db, String name) async {
+  final (unit, group) = fichaExercises[name] ?? ('reps', null);
+  final rows = await db.query('exercicio',
+      columns: ['id', 'imagem'],
+      where: 'nome = ? COLLATE NOCASE',
+      whereArgs: [name]);
+  if (rows.isNotEmpty) {
+    final id = rows.first['id'] as int;
+    if (rows.first['imagem'] == null) {
+      await db.update('exercicio', {'imagem': exerciseImageKey(name)},
+          where: 'id = ?', whereArgs: [id]);
+    }
+    return id;
+  }
+  final maxOrder = await db.rawQuery('SELECT MAX(ordem) AS m FROM exercicio');
+  // Entram desativados: "ativo" controla as metas diárias (regra de ouro)
+  // e a aba Lançar; na ficha eles aparecem de qualquer jeito.
+  return db.insert('exercicio', {
+    'nome': name,
+    'unidade': unit,
+    'grupo': group,
+    'ativo': 0,
+    'ordem': ((maxOrder.first['m'] as num?) ?? 0).toInt() + 1,
+    'imagem': exerciseImageKey(name),
+  });
+}
+
+/// Schema 4: dias de cardio + core ganham um 5º exercício (meta de 5 por
+/// dia). Só mexe em fichas que já existem e ainda não têm o exercício.
+Future<void> addCoreFifthExercise(DatabaseExecutor db) async {
+  final days = await db.query('ficha_treino',
+      columns: ['id'], where: "tipo = 'cardio_core'");
+  for (final d in days) {
+    final planId = d['id'] as int;
+    final items = await db.rawQuery('''
+SELECT e.nome, f.ordem FROM ficha_exercicio f
+JOIN exercicio e ON e.id = f.exercicio_id WHERE f.ficha_treino_id = ?''',
+        [planId]);
+    if (items.length >= 5 ||
+        items.any((r) => r['nome'] == _coreFifth.name)) {
+      continue;
+    }
+    final next = items.fold<int>(
+        -1, (m, r) => (r['ordem'] as int) > m ? r['ordem'] as int : m) + 1;
+    await _insertItem(
+        db, planId, next, _coreFifth, (n) => _ensureExercise(db, n));
   }
 }

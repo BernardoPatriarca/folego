@@ -308,6 +308,9 @@ enum PlanType {
       .firstWhere((t) => t.db == v, orElse: () => PlanType.strength);
 }
 
+/// Quantos exercícios por dia contam como meta cumprida.
+const dailyExerciseGoal = 5;
+
 const weekdayNames = [
   'Segunda',
   'Terça',
@@ -343,6 +346,11 @@ class WorkoutPlan {
   final List<PlanItem> items;
 
   String get weekdayName => weekdayNames[weekday - 1];
+
+  /// Meta de exercícios feitos no dia: 5 (ou todos, se o treino tiver menos).
+  int get dailyGoal => items.length < dailyExerciseGoal
+      ? items.length
+      : dailyExerciseGoal;
 
   /// "25–35 min" (ou `null` sem cardio planejado).
   String? get cardioLabel {

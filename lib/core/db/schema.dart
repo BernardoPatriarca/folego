@@ -7,7 +7,7 @@ import 'package:sqflite/sqflite.dart';
 import 'ficha_seed.dart';
 import 'personal_seed.dart';
 
-const schemaVersion = 3;
+const schemaVersion = 4;
 
 /// Ordem das tabelas respeitando as chaves estrangeiras (pais primeiro).
 /// Usada pelo backup para apagar (ordem inversa) e inserir.
@@ -208,6 +208,8 @@ CREATE TABLE serie (
     'CREATE INDEX idx_serie_dia ON serie(treino_dia_id)',
     'CREATE INDEX idx_serie_exercicio ON serie(exercicio_id)',
   ],
+  // v4: 5º exercício nos dias de cardio + core (sem SQL; ver migrate).
+  4: [],
 };
 
 /// Exercícios iniciais: (nome, unidade, grupo).
@@ -299,6 +301,7 @@ Future<void> migrate(DatabaseExecutor db, int from, int to,
       await db.execute(sql);
     }
     if (v == 1) await seedV1(db);
+    if (v == 4) await addCoreFifthExercise(db);
   }
   if (personalSeed && from < 2 && to >= 2) await seedPersonalData(db);
   if (personalSeed && from < 3 && to >= 3) await seedFicha(db);

@@ -121,11 +121,9 @@ void main() {
     GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 23));
     await settle(tester);
     expect(find.textContaining('Suba a carga'), findsWidgets);
-    await tapVisible(tester, find.text('Trocar').first);
+    await tapVisible(tester, find.text('Supino com halteres').first);
     await settle(tester);
     expect(tester.takeException(), isNull, reason: 'trocar exercício');
-    await tester.tap(find.text('Supino com halteres').last);
-    await settle(tester);
     expect(find.text('no lugar de Supino reto'), findsOneWidget);
     expect(tester.takeException(), isNull, reason: 'treino de segunda');
     GoRouter.of(ctx).pop();

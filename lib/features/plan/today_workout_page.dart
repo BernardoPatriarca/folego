@@ -82,10 +82,12 @@ class TodayWorkoutPage extends ConsumerWidget {
                           plan.type == PlanType.cardioCore
                               ? 'Core e flexão'
                               : 'Exercícios',
-                          trailing: Text(
-                              '${plan.items.where((i) => sets.any((s) => s.planItemId == i.id)).length}'
-                              '/${plan.items.length} feitos',
-                              style: t.bodySmall),
+                          trailing: _GoalCounter(
+                              done: plan.items
+                                  .where((i) =>
+                                      sets.any((s) => s.planItemId == i.id))
+                                  .length,
+                              goal: plan.dailyGoal),
                         ),
                         for (final item in plan.items) ...[
                           _ItemCard(
@@ -103,6 +105,27 @@ class TodayWorkoutPage extends ConsumerWidget {
                     ],
                   ),
       ),
+    );
+  }
+}
+
+/// "3/5 feitos" (verde ao bater a meta; o que passa da meta é bônus).
+class _GoalCounter extends StatelessWidget {
+  const _GoalCounter({required this.done, required this.goal});
+  final int done;
+  final int goal;
+
+  @override
+  Widget build(BuildContext context) {
+    final hit = goal > 0 && done >= goal;
+    final bonus = done - goal;
+    return Text(
+      hit
+          ? 'meta batida${bonus > 0 ? ' +$bonus' : ''} ✓'
+          : '$done/$goal feitos',
+      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: hit ? FolegoColors.lime : null,
+          fontWeight: hit ? FontWeight.w600 : null),
     );
   }
 }
@@ -139,22 +162,16 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
         orElse: () => item.exercise);
   }
 
-  Future<void> _swap() async {
+  Future<void> _choose(Exercise picked) async {
     final current = _chosen;
-    final picked = await showModalBottomSheet<Exercise>(
-      context: context,
-      useSafeArea: true,
-      isScrollControlled: true,
-      builder: (ctx) => _SwapSheet(item: item, current: current),
-    );
-    if (picked == null || picked.id == current.id || !mounted) return;
+    if (picked.id == current.id) return;
     if (widget.sets.isNotEmpty) {
       await ref
           .read(planRepositoryProvider)
           .moveSets(widget.date, item.id!, current.id!, picked.id!);
       ref.bumpData();
     }
-    setState(() => _chosenId = picked.id);
+    if (mounted) setState(() => _chosenId = picked.id);
   }
 
   @override
@@ -225,26 +242,34 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
             const SizedBox(height: 6),
             Text(item.note!, style: t.bodySmall),
           ],
+          if (item.substitutes.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('Faça este ou:', style: t.labelMedium),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final o in item.options)
+                  ChoiceChip(
+                    key: ValueKey('opcao-${item.id}-${o.id}'),
+                    label: Text(o.name),
+                    avatar: ExerciseImage(o, size: 22),
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    selected: o.id == ex.id,
+                    onSelected: (_) => _choose(o),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  last == null
-                      ? 'Primeira vez neste exercício.'
-                      : 'Última (${fmtDateShort(last.date)}): '
-                          '${_fmtSession(last.sets, ex.unit)}',
-                  style: t.bodySmall
-                      ?.copyWith(color: FolegoColors.textSecondary),
-                ),
-              ),
-              if (item.substitutes.isNotEmpty)
-                TextButton.icon(
-                  icon: const Icon(Icons.swap_horiz, size: 18),
-                  label: const Text('Trocar'),
-                  onPressed: _swap,
-                ),
-            ],
+          Text(
+            last == null
+                ? 'Primeira vez neste exercício.'
+                : 'Última (${fmtDateShort(last.date)}): '
+                    '${_fmtSession(last.sets, ex.unit)}',
+            style: t.bodySmall?.copyWith(color: FolegoColors.textSecondary),
           ),
           if (advice != null) ...[
             const SizedBox(height: 4),
@@ -463,7 +488,7 @@ class _SetRowState extends State<_SetRow> {
               textInputAction: TextInputAction.next,
               style: const TextStyle(fontFeatures: tabular),
               decoration: deco('Carga',
-                  hintLoad == null ? 'peso corp.' : numToField(hintLoad), 'kg'),
+                  hintLoad == null ? '–' : numToField(hintLoad), 'kg'),
               onChanged: (_) => setState(() => _dirty = true),
             ),
           ),
@@ -504,45 +529,6 @@ class _SetRowState extends State<_SetRow> {
                     }
                   },
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SwapSheet extends StatelessWidget {
-  const _SwapSheet({required this.item, required this.current});
-  final PlanItem item;
-  final Exercise current;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Text('TROCAR ${item.exercise.name.toUpperCase()}',
-                style: t.titleLarge),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            child: Text('Substitutos em ordem de preferência.',
-                style: t.bodySmall),
-          ),
-          for (final (i, e) in item.options.indexed)
-            ListTile(
-              leading: ExerciseImage(e, size: 48),
-              title: Text(e.name),
-              subtitle: Text(i == 0 ? 'Principal' : '$iª opção'),
-              trailing: e.id == current.id
-                  ? const Icon(Icons.check, color: FolegoColors.lime)
-                  : null,
-              onTap: () => Navigator.pop(context, e),
-            ),
         ],
       ),
     );
