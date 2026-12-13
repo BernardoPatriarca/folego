@@ -42,12 +42,56 @@ class StatementRecord {
     required this.exerciseName,
     required this.unit,
     required this.value,
+    this.isLoad = false,
   });
 
   final DateTime date;
   final String exerciseName;
   final ExerciseUnit unit;
   final double value;
+
+  /// Recorde de carga (kg), não de reps/segundos.
+  final bool isLoad;
+}
+
+/// Série da ficha lançada (para o extrato).
+class StatementSet {
+  const StatementSet({
+    required this.date,
+    required this.exerciseId,
+    required this.exerciseName,
+    required this.unit,
+    required this.reps,
+    this.planItemId,
+    this.loadKg,
+  });
+
+  final DateTime date;
+  final int exerciseId;
+  final String exerciseName;
+  final ExerciseUnit unit;
+  final int? planItemId;
+  final double? loadKg;
+  final double reps;
+}
+
+/// Linha por exercício da ficha no extrato: séries, maior carga e total.
+class SetLine {
+  const SetLine({
+    required this.name,
+    required this.unit,
+    required this.sets,
+    required this.total,
+    this.bestLoadKg,
+  });
+
+  final String name;
+  final ExerciseUnit unit;
+  final int sets;
+
+  /// Soma das reps (ou segundos).
+  final double total;
+  final double? bestLoadKg;
 }
 
 class StatementBodyPoint {
@@ -96,6 +140,12 @@ class WeeklyStatement {
     required this.activeDays,
     required this.restDays,
     required this.exercises,
+    this.trainingDays = 0,
+    this.plannedTrainingDays = 0,
+    this.goalDays = 0,
+    this.setCount = 0,
+    this.tonnageKg = 0,
+    this.setLines = const [],
     this.weightChange,
     this.fatChange,
     this.lastWeight,
@@ -122,6 +172,16 @@ class WeeklyStatement {
   final int restDays;
   final List<ExerciseLine> exercises;
 
+  /// Ficha: dias de treino (séries ou cardio) × dias previstos na ficha.
+  final int trainingDays;
+  final int plannedTrainingDays;
+
+  /// Dias em que a meta diária de exercícios (5) foi batida.
+  final int goalDays;
+  final int setCount;
+  final double tonnageKg;
+  final List<SetLine> setLines;
+
   /// Variação da última avaliação da semana contra a anterior a ela.
   final double? weightChange;
   final double? fatChange;
@@ -133,6 +193,7 @@ class WeeklyStatement {
 
   bool get isEmpty =>
       exercises.isEmpty &&
+      setLines.isEmpty &&
       cardioMinutes == 0 &&
       activeDays == 0 &&
       lastWeight == null &&
@@ -152,6 +213,9 @@ WeeklyStatement buildWeeklyStatement({
   required Set<DateTime> restDays,
   required List<StatementBodyPoint> bodyPoints,
   required int cardioGoalMinutes,
+  List<StatementSet> sets = const [],
+  Map<int, int> dailyGoals = const {},
+  int plannedTrainingDays = 0,
 }) {
   final from = dateOnly(start);
   final to = addDays(from, 6);
@@ -187,8 +251,43 @@ WeeklyStatement buildWeeklyStatement({
   final compliance = dayCompliance(
       weekGoals.map((g) => (done: g.done, target: g.target)));
 
+  // Ficha: séries da semana.
+  final weekSets = sets.where((x) => inWeek(x.date)).toList();
+  final setDays = {for (final x in weekSets) dateOnly(x.date)};
+  var goalDays = 0;
+  for (final d in setDays) {
+    final goal = dailyGoals[d.weekday] ?? 0;
+    final items = {
+      for (final x in weekSets)
+        if (dateOnly(x.date) == d && x.planItemId != null) x.planItemId
+    };
+    if (goal > 0 && items.length >= goal) goalDays++;
+  }
+  final byExercise = <int, List<StatementSet>>{};
+  for (final x in weekSets) {
+    (byExercise[x.exerciseId] ??= []).add(x);
+  }
+  final setLines = [
+    for (final l in byExercise.values)
+      SetLine(
+        name: l.first.exerciseName,
+        unit: l.first.unit,
+        sets: l.length,
+        total: l.fold(0.0, (t, x) => t + x.reps),
+        bestLoadKg: l
+            .map((x) => x.loadKg)
+            .whereType<double>()
+            .fold<double?>(null, (m, v) => m == null || v > m ? v : m),
+      ),
+  ]..sort((a, b) => a.name.compareTo(b.name));
+  final tonnage =
+      weekSets.fold(0.0, (t, x) => t + (x.loadKg ?? 0) * x.reps);
+  // Dia de treino = séries da ficha ou cardio lançado.
+  final trainingDays = {...setDays, for (final c in weekCardio) dateOnly(c.date)};
+
   final active = <DateTime>{
     ...weekRest,
+    ...setDays,
     for (final g in weekGoals)
       if (g.done != null) dateOnly(g.date),
     for (final c in weekCardio) dateOnly(c.date),
@@ -237,6 +336,12 @@ WeeklyStatement buildWeeklyStatement({
     activeDays: active.length,
     restDays: weekRest.length,
     exercises: lines.values.toList()..sort((a, b) => a.name.compareTo(b.name)),
+    trainingDays: trainingDays.length,
+    plannedTrainingDays: plannedTrainingDays,
+    goalDays: goalDays,
+    setCount: weekSets.length,
+    tonnageKg: tonnage,
+    setLines: setLines,
     weightChange: weightChange,
     fatChange: fatChange,
     lastWeight: lastWeight,

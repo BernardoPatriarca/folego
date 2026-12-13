@@ -19,6 +19,17 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   como referência e sugere subir a carga quando todas as séries batem o teto.
   Os substitutos aparecem como botões ("Faça este ou: …") e a meta do dia é
   de 5 exercícios (schema 4 somou um 5º exercício aos dias de cardio + core).
+- **Cronômetro**: o ✓ de uma série nova inicia o descanso da ficha (barra fixa
+  no rodapé, ±15 s, Pular). Exercícios por tempo têm ▶ no campo Tempo
+  (3-2-1, anel até o alvo). A tela do treino fica acesa e o fim do descanso
+  chega por notificação mesmo em segundo plano. Ajustes em Mais › Cronômetro.
+- **Catálogo extra** (schema 5): 35 exercícios de máquina, polia, halteres e
+  casa, fora da ficha, para adicionar no editor. O schema 5 também dobrou os
+  descansos padrão (4 min no 1º exercício, 2,5 min nos demais, 2 min na
+  flexão, 1,5 min no core), mantendo tempos ajustados à mão.
+- **Extrato e Evolução** contam os treinos da ficha: dias de treino ×
+  planejados, dias com a meta de 5, séries e tonelagem; gráfico de dias de
+  treino por semana e calendário do mês.
 - Os dados só saem do celular pelo backup JSON que você exporta.
 
 ## Comandos
@@ -106,6 +117,13 @@ então as telas se atualizam sozinhas.
   importar é atômico e recusa versão de schema mais nova.
 - **Android**: `allowBackup=false` (fora do backup automático do Google),
   retrato, `minSdk 24`, permissão `INTERNET` removida no manifest de release.
+  Permissões: notificações (pedida uma vez, ao abrir o treino), vibração e
+  alarme exato (`USE_EXACT_ALARM`) para o aviso do descanso. Sem permissão de
+  notificação o cronômetro funciona, só sem aviso em segundo plano.
+- **Cronômetro**: baseado no horário de término (não em ticks), então não
+  atrasa com a tela apagada. `flutter_local_notifications` exige compileSdk 37
+  e desugaring. Canais de notificação são imutáveis no Android: um canal por
+  combinação de som/vibração.
 - **Massa muscular** em % (`massa_muscular_pct`, schema v2), como na
   avaliação da academia; o campo em kg continua opcional. **Resíduos (%)**
   = 100 − gordura% − massa muscular% é calculado, nunca gravado.

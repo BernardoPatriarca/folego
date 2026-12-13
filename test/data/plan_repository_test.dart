@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folego/core/db/catalog_seed.dart';
 import 'package:folego/core/db/database.dart';
 import 'package:folego/core/db/ficha_seed.dart';
 import 'package:folego/core/db/schema.dart';
+import 'package:folego/domain/exercise_images.dart';
 import 'package:folego/domain/models.dart';
 import 'package:folego/features/catalog/catalog_repository.dart';
 import 'package:folego/features/plan/plan_repository.dart';
@@ -53,7 +55,7 @@ void main() {
       final supino = all[0].items.first;
       expect(supino.exercise.name, 'Supino reto');
       expect(supino.prescription, '4 × 6–10');
-      expect(supino.restSec, 150);
+      expect(supino.restSec, 240);
       expect(supino.substitutes.map((e) => e.name),
           ['Supino com halteres', 'Supino na máquina', 'Flexão com carga']);
       expect(all[2].cardioLabel, '25–35 min');
@@ -126,7 +128,7 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       await plans.updateItem(item.copyWith(sets: 5, repsMin: 5, repsMax: 8));
       final again = (await plans.plans()).first.items.first;
       expect(again.prescription, '5 × 5–8');
-      expect(again.restSec, 150);
+      expect(again.restSec, 240);
     });
 
     test('substitutos: adicionar, reordenar, remover e promover', () async {
@@ -279,5 +281,77 @@ DELETE FROM ficha_exercicio WHERE exercicio_id =
     expect(p, hasLength(7));
     expect(p[2].items.first.exercise.id, flexao);
     await v3.close();
+  });
+
+  test('migração v4 → v5 dobra só os descansos padrão e soma o catálogo extra',
+      () async {
+    sqfliteFfiInit();
+    final path = '${Directory.systemTemp.createTempSync().path}/v4.db';
+    final v4 = await databaseFactoryFfi.openDatabase(path,
+        options: OpenDatabaseOptions(
+            version: 4, onCreate: (d, _) => migrate(d, 0, 4)));
+    // a ficha da v4 tinha os descansos antigos; um deles mudado à mão
+    final items = await v4.query('ficha_exercicio', orderBy: 'id');
+    Future<void> rest(int i, int sec) => v4.update(
+        'ficha_exercicio', {'descanso_seg': sec},
+        where: 'id = ?', whereArgs: [items[i]['id']]);
+    await rest(0, 150);
+    await rest(1, 75);
+    await rest(2, 100);
+    await rest(3, 60);
+    await rest(4, 45);
+    await v4.update('ficha_treino', {'observacao': oldMondayNote},
+        where: 'dia_semana = 1');
+    expect(await v4.query('exercicio', where: "nome = 'Superman'"), isEmpty);
+    await v4.close();
+
+    final v5 = await openWithFactory(databaseFactoryFfi, path);
+    expect(await v5.getVersion(), schemaVersion);
+    final after = await v5.query('ficha_exercicio', orderBy: 'id');
+    expect([for (final r in after.take(5)) r['descanso_seg']],
+        [240, 150, 100, 120, 90]);
+    final monday = await v5.query('ficha_treino', where: 'dia_semana = 1');
+    expect(monday.first['observacao'], mondayNote);
+    for (final e in extraExercises.entries) {
+      final rows = await v5.query('exercicio',
+          where: 'nome = ?', whereArgs: [e.key]);
+      expect(rows, hasLength(1), reason: e.key);
+      expect(rows.first['ativo'], 0);
+      expect(rows.first['unidade'], e.value.$1);
+      expect(rows.first['imagem'], exerciseImageKey(e.key));
+    }
+    // fora da ficha: só aparecem para adicionar no editor
+    final inPlan = await v5.rawQuery('''
+SELECT COUNT(*) AS n FROM ficha_exercicio f JOIN exercicio e
+  ON e.id = f.exercicio_id WHERE e.nome = 'Superman' ''');
+    expect(inPlan.first['n'], 0);
+    await v5.close();
+  });
+
+  test('exercícios extras: 35, todos com pictograma próprio', () {
+    expect(extraExercises, hasLength(35));
+    for (final name in extraExercises.keys) {
+      final key = exerciseImageKey(name);
+      expect(File('assets/exercises/$key.svg').existsSync(), isTrue,
+          reason: '$key.svg');
+      expect(fichaExercises.containsKey(name), isFalse, reason: name);
+    }
+  });
+
+  test('séries do extrato no período', () async {
+    final monday = (await plans.plans()).first;
+    final it = monday.items.first;
+    await plans.saveSet(date: DateTime(2026, 11, 16), planItemId: it.id,
+        exerciseId: it.exercise.id!, number: 1, loadKg: 40, reps: 10);
+    await plans.saveSet(date: DateTime(2026, 11, 23), planItemId: it.id,
+        exerciseId: it.exercise.id!, number: 1, loadKg: 42, reps: 8);
+    final sets = await plans.statementSets(
+        DateTime(2026, 11, 16), DateTime(2026, 11, 22));
+    expect(sets, hasLength(1));
+    expect(sets.first.exerciseName, 'Supino reto');
+    expect(sets.first.loadKg, 40);
+    expect(sets.first.planItemId, it.id);
+    expect(await plans.trainingDates(),
+        [DateTime(2026, 11, 16), DateTime(2026, 11, 23)]);
   });
 }

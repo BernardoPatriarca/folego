@@ -22,6 +22,7 @@ import '../features/settings/csv_preview_page.dart';
 import '../features/settings/more_page.dart';
 import '../features/settings/settings_pages.dart';
 import '../features/statement/statement_pages.dart';
+import '../features/timer/timer_widgets.dart';
 import '../features/today/today_page.dart';
 import 'shell.dart';
 
@@ -53,6 +54,7 @@ GoRouter buildRouter() => GoRouter(
         _full('/treino',
             (s) => TodayWorkoutPage(date: s.extra is DateTime ? s.extra as DateTime : null)),
         _full('/mais/ficha', (_) => const PlanEditorPage()),
+        _full('/mais/cronometro', (_) => const TimerSettingsPage()),
         _full('/avaliacao/nova', (_) => const AssessmentFormPage()),
         _full('/avaliacao/:id',
             (s) => AssessmentDetailPage(id: int.parse(s.pathParameters['id']!))),

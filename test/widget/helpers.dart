@@ -5,6 +5,7 @@ import 'package:folego/core/db/database.dart';
 import 'package:folego/core/providers.dart';
 import 'package:folego/domain/models.dart';
 import 'package:folego/features/settings/config_repository.dart';
+import 'package:folego/features/timer/timer_alerts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -25,13 +26,16 @@ Future<Database> openWidgetDb() async {
   return db;
 }
 
-Future<void> pumpApp(WidgetTester tester, Database db) async {
+Future<void> pumpApp(WidgetTester tester, Database db,
+    {TimerAlerts alerts = const NoopTimerAlerts(),
+    DateTime Function()? now}) async {
   Intl.defaultLocale = 'pt_BR';
   await initializeDateFormatting('pt_BR');
   await tester.pumpWidget(ProviderScope(
     overrides: [
       databaseProvider.overrideWithValue(db),
-      clockProvider.overrideWithValue(() => fixedNow),
+      clockProvider.overrideWithValue(now ?? () => fixedNow),
+      timerAlertsProvider.overrideWithValue(alerts),
     ],
     child: const FolegoApp(),
   ));

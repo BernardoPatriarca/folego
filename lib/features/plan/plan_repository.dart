@@ -4,6 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import '../../core/db/mappers.dart';
 import '../../domain/dates.dart';
 import '../../domain/models.dart';
+import '../../domain/weekly_statement.dart';
 import '../today/workout_repository.dart';
 
 class PlanRepository {
@@ -252,6 +253,38 @@ GROUP BY d.data ORDER BY d.data''', [exerciseId]);
       for (final r in rows)
         (fromIsoDate(r['data'] as String), (r['c'] as num).toDouble()),
     ];
+  }
+
+  /// Séries lançadas entre [from] e [to] (inclusive), para o extrato.
+  Future<List<StatementSet>> statementSets(DateTime from, DateTime to) async {
+    final rows = await db.rawQuery('''
+SELECT d.data, s.exercicio_id, s.ficha_exercicio_id, s.carga_kg, s.reps,
+       e.nome, e.unidade
+FROM serie s JOIN treino_dia d ON d.id = s.treino_dia_id
+JOIN exercicio e ON e.id = s.exercicio_id
+WHERE d.data BETWEEN ? AND ?
+ORDER BY d.data, s.ficha_exercicio_id, s.numero''',
+        [toIsoDate(from), toIsoDate(to)]);
+    return [
+      for (final r in rows)
+        StatementSet(
+          date: fromIsoDate(r['data'] as String),
+          exerciseId: r['exercicio_id'] as int,
+          exerciseName: r['nome'] as String,
+          unit: ExerciseUnit.fromDb(r['unidade'] as String),
+          planItemId: r['ficha_exercicio_id'] as int?,
+          loadKg: (r['carga_kg'] as num?)?.toDouble(),
+          reps: (r['reps'] as num).toDouble(),
+        ),
+    ];
+  }
+
+  /// Datas (distintas, em ordem) com séries da ficha lançadas.
+  Future<List<DateTime>> trainingDates() async {
+    final rows = await db.rawQuery('''
+SELECT DISTINCT d.data FROM serie s JOIN treino_dia d ON d.id = s.treino_dia_id
+ORDER BY d.data''');
+    return [for (final r in rows) fromIsoDate(r['data'] as String)];
   }
 
   /// Tonelagem (carga × reps) entre [from] e [to], inclusive.

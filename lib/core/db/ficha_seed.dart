@@ -112,7 +112,7 @@ const fichaExercises = <String, (String, String)>{
 /// Um exercício da ficha. `repsMax == null` = "perto da falha".
 class _Item {
   const _Item(this.name, this.sets, this.repsMin, this.repsMax, this.subs,
-      {this.rest = 75, this.inc = 2.5, this.perSide = false, this.note});
+      {this.rest = 150, this.inc = 2.5, this.perSide = false, this.note});
 
   final String name;
   final int sets;
@@ -141,25 +141,30 @@ class _Day {
 const _cardioCore = [
   _Item('Flexão', 4, null, null,
       ['Flexão inclinada ou de joelhos', 'Flexão declinada'],
-      rest: 60,
+      rest: 120,
       inc: 0,
       note: 'Perto da falha. Inclinada/joelho = mais fácil; '
           'declinada = mais difícil.'),
   _Item('Prancha', 3, 30, 60, ['Prancha lateral', 'Dead bug'],
-      rest: 45, inc: 0),
+      rest: 90, inc: 0),
   _Item('Abdominal crunch', 3, 15, 20,
       ['Abdominal na polia', 'Abdominal bicicleta'],
-      rest: 45, inc: 0),
+      rest: 90, inc: 0),
   _Item('Elevação de pernas', 3, 10, 15,
       ['Elevação de pernas pendurado', 'Abdominal canivete'],
-      rest: 45, inc: 0),
+      rest: 90, inc: 0),
   _coreFifth,
 ];
 
 /// 5º exercício dos dias de cardio + core (schema 4).
 const _coreFifth = _Item('Russian twist', 3, 16, 20,
     ['Escalador', 'Prancha com toque no ombro'],
-    rest: 45, inc: 0, note: 'Reps somando os dois lados.');
+    rest: 90, inc: 0, note: 'Reps somando os dois lados.');
+
+/// Observação da segunda (schema 5 troca a antiga por esta).
+const mondayNote = 'Descanso: 4 min no 1º exercício, 2,5 min nos demais.';
+const oldMondayNote =
+    'Descanso: 2–3 min no 1º exercício, 60–90 s nos demais.';
 
 const _cardioNote = 'Cardio moderado 25–35 min: bike, escada, elíptico, '
     'pular corda ou caminhada rápida.';
@@ -168,7 +173,7 @@ const fichaDays = <_Day>[
   _Day(1, 'Superior A (empurrar)', 'musculacao', [
     _Item('Supino reto', 4, 6, 10,
         ['Supino com halteres', 'Supino na máquina', 'Flexão com carga'],
-        rest: 150),
+        rest: 240),
     _Item('Supino inclinado com halteres', 3, 8, 12, [
       'Supino inclinado com barra',
       'Supino inclinado na máquina',
@@ -189,11 +194,11 @@ const fichaDays = <_Day>[
       'Tríceps na polia acima da cabeça',
       'Coice com halter'
     ]),
-  ], note: 'Descanso: 2–3 min no 1º exercício, 60–90 s nos demais.'),
+  ], note: mondayNote),
   _Day(2, 'Inferior A (quadríceps)', 'musculacao', [
     _Item('Agachamento livre', 4, 6, 10,
         ['Agachamento no Smith', 'Hack squat', 'Agachamento goblet'],
-        rest: 150, inc: 5),
+        rest: 240, inc: 5),
     _Item('Leg press', 3, 10, 12, ['Hack squat', 'Agachamento sumô com halter'],
         inc: 5),
     _Item('Cadeira extensora', 3, 12, 15, ['Agachamento sissy', 'Step-up']),
@@ -211,7 +216,7 @@ const fichaDays = <_Day>[
   _Day(4, 'Superior B (puxar)', 'musculacao', [
     _Item('Puxada na frente', 4, 6, 10,
         ['Barra fixa', 'Barra fixa assistida', 'Puxada pegada neutra'],
-        rest: 150, note: 'Ou barra fixa (assistida com elástico/graviton).'),
+        rest: 240, note: 'Ou barra fixa (assistida com elástico/graviton).'),
     _Item('Remada curvada', 3, 8, 12, [
       'Remada cavalinho',
       'Remada unilateral com halter',
@@ -229,7 +234,7 @@ const fichaDays = <_Day>[
   _Day(5, 'Inferior B (posterior/glúteo)', 'musculacao', [
     _Item('Levantamento terra romeno', 4, 8, 10,
         ['Stiff com halteres', 'Good morning', 'Hiperextensão com carga'],
-        rest: 150, inc: 5),
+        rest: 240, inc: 5),
     _Item('Hip thrust', 3, 8, 12,
         ['Glute bridge', 'Hip thrust na máquina', 'Coice na polia'],
         inc: 5),
@@ -294,8 +299,14 @@ Future<void> _insertItem(DatabaseExecutor db, int planId, int order, _Item it,
 }
 
 /// Id do exercício pelo nome, criando-o (fora das metas diárias) se faltar.
-Future<int> _ensureExercise(DatabaseExecutor db, String name) async {
-  final (unit, group) = fichaExercises[name] ?? ('reps', null);
+Future<int> _ensureExercise(DatabaseExecutor db, String name) =>
+    ensureExercise(db, name, fichaExercises[name]);
+
+/// Id do exercício pelo nome; cria (fora das metas diárias, com pictograma)
+/// se não existir. [info] = (unidade, grupo).
+Future<int> ensureExercise(
+    DatabaseExecutor db, String name, (String, String)? info) async {
+  final (unit, group) = info ?? ('reps', null);
   final rows = await db.query('exercicio',
       columns: ['id', 'imagem'],
       where: 'nome = ? COLLATE NOCASE',
@@ -341,4 +352,21 @@ JOIN exercicio e ON e.id = f.exercicio_id WHERE f.ficha_treino_id = ?''',
     await _insertItem(
         db, planId, next, _coreFifth, (n) => _ensureExercise(db, n));
   }
+}
+
+/// Schema 5: descansos padrão dobrados (pedido do dono: "tem que ter
+/// bastante descanso"). Só altera os valores que ainda são os padrões antigos;
+/// tempos ajustados à mão ficam como estão.
+const restDoubling = {150: 240, 75: 150, 60: 120, 45: 90};
+
+Future<void> doubleDefaultRests(DatabaseExecutor db) async {
+  await db.update('ficha_treino', {'observacao': mondayNote},
+      where: 'observacao = ?', whereArgs: [oldMondayNote]);
+  // Uma passada com CASE para não encadear (75 → 150 → 240).
+  final cases = restDoubling.entries
+      .map((e) => 'WHEN ${e.key} THEN ${e.value}')
+      .join(' ');
+  await db.rawUpdate('UPDATE ficha_exercicio SET descanso_seg = '
+      'CASE descanso_seg $cases END '
+      'WHERE descanso_seg IN (${restDoubling.keys.join(', ')})');
 }

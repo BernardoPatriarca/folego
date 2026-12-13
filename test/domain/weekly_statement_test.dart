@@ -128,4 +128,63 @@ void main() {
         startsOnSunday: true);
     expect(sunday, [DateTime(2026, 11, 8)]);
   });
+
+  test('séries da ficha contam como dias de treino, meta de 5 e tonelagem',
+      () {
+    final monday = DateTime(2026, 11, 9);
+    StatementSet set(int day, int item, String name, double reps,
+            {double? load}) =>
+        StatementSet(
+            date: DateTime(2026, 11, day),
+            exerciseId: item,
+            exerciseName: name,
+            unit: ExerciseUnit.reps,
+            planItemId: item,
+            loadKg: load,
+            reps: reps);
+    final s = buildWeeklyStatement(
+      start: monday,
+      goals: const [],
+      cardio: [StatementCardio(date: DateTime(2026, 11, 11), minutes: 30)],
+      records: [
+        StatementRecord(
+            date: DateTime(2026, 11, 9),
+            exerciseName: 'Supino reto',
+            unit: ExerciseUnit.reps,
+            value: 42,
+            isLoad: true),
+      ],
+      restDays: const {},
+      cardioGoalMinutes: 150,
+      bodyPoints: const [],
+      plannedTrainingDays: 5,
+      dailyGoals: const {1: 5, 2: 5},
+      sets: [
+        // segunda: 5 exercícios (meta batida)
+        set(9, 1, 'Supino reto', 10, load: 40),
+        set(9, 1, 'Supino reto', 8, load: 42),
+        set(9, 2, 'Supino inclinado', 10, load: 20),
+        set(9, 3, 'Desenvolvimento', 10, load: 20),
+        set(9, 4, 'Elevação lateral', 12, load: 8),
+        set(9, 5, 'Tríceps na polia', 12, load: 25),
+        // terça: 2 exercícios
+        set(10, 6, 'Agachamento livre', 8, load: 60),
+        set(10, 7, 'Leg press', 12, load: 100),
+        // fora da semana
+        set(16, 1, 'Supino reto', 10, load: 45),
+      ],
+    );
+    expect(s.trainingDays, 3, reason: 'seg e ter com séries + qua com cardio');
+    expect(s.plannedTrainingDays, 5);
+    expect(s.goalDays, 1);
+    expect(s.setCount, 8);
+    expect(s.activeDays, 3);
+    expect(s.tonnageKg,
+        400 + 336 + 200 + 200 + 96 + 300 + 480 + 1200);
+    final supino = s.setLines.firstWhere((l) => l.name == 'Supino reto');
+    expect(supino.sets, 2);
+    expect(supino.bestLoadKg, 42);
+    expect(s.records.single.isLoad, isTrue);
+    expect(s.isEmpty, isFalse);
+  });
 }

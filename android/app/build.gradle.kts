@@ -16,12 +16,15 @@ val keyProperties = Properties().apply {
 
 android {
     namespace = "com.bernardopatriarca.folego"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 exige compileSdk 37.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // Necessário para flutter_local_notifications (agendamento com java.time).
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -31,6 +34,7 @@ android {
         // Vem do pubspec.yaml (version: 1.0.0+1).
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        multiDexEnabled = true
     }
 
     signingConfigs {
@@ -65,4 +69,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

@@ -15,6 +15,8 @@ import '../../domain/models.dart';
 import '../../domain/numbers.dart';
 import '../../domain/progression.dart';
 import '../cardio/cardio_card.dart';
+import '../timer/timer_widgets.dart';
+import '../timer/workout_timer.dart';
 import 'exercise_image.dart';
 
 class TodayWorkoutPage extends ConsumerWidget {
@@ -31,82 +33,101 @@ class TodayWorkoutPage extends ConsumerWidget {
     final sets = ref.watch(setsForDateProvider(day)).value ?? const <SetLog>[];
     final t = Theme.of(context).textTheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('TREINO DE HOJE'),
-        actions: [
-          IconButton(
-            tooltip: 'Editar ficha',
-            icon: const Icon(Icons.edit_note),
-            onPressed: () => context.push('/mais/ficha'),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: planAsync.isLoading && !planAsync.hasValue
-            ? const LoadingView()
-            : plan == null
-                ? EmptyState(
-                    icon: Icons.event_note_outlined,
-                    message: 'Nenhum treino na ficha para '
-                        '${weekdayNames[day.weekday - 1].toLowerCase()}.',
-                    actionLabel: 'Editar ficha',
-                    onAction: () => context.push('/mais/ficha'),
-                  )
-                : ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                    children: [
-                      Text(capitalize(fmtDateLong(day)),
-                          style: t.bodyMedium?.copyWith(
-                              color: FolegoColors.textSecondary)),
-                      const SizedBox(height: 4),
-                      Text(plan.name.toUpperCase(), style: t.headlineSmall),
-                      if (plan.note != null) ...[
-                        const SizedBox(height: 6),
-                        Text(plan.note!, style: t.bodySmall),
-                      ],
-                      if (plan.type == PlanType.rest) ...[
-                        const SizedBox(height: 16),
-                        const EmptyState(
-                          icon: Icons.bedtime_outlined,
-                          message: 'Dia de descanso. Recuperar também é treino.',
-                        ),
-                      ],
-                      if (plan.type == PlanType.cardioCore) ...[
-                        SectionTitle(
-                            'Cardio${plan.cardioLabel == null ? '' : ' · ${plan.cardioLabel}'}'),
-                        CardioDayCard(date: day),
-                      ],
-                      if (plan.items.isNotEmpty) ...[
-                        SectionTitle(
-                          plan.type == PlanType.cardioCore
-                              ? 'Core e flexão'
-                              : 'Exercícios',
-                          trailing: _GoalCounter(
-                              done: plan.items
-                                  .where((i) =>
-                                      sets.any((s) => s.planItemId == i.id))
-                                  .length,
-                              goal: plan.dailyGoal),
-                        ),
-                        for (final item in plan.items) ...[
-                          _ItemCard(
-                            key: ValueKey('item-${item.id}'),
-                            item: item,
-                            date: day,
-                            sets: [
-                              for (final s in sets)
-                                if (s.planItemId == item.id) s
-                            ],
+    return KeepAwake(
+      child: Scaffold(
+        bottomNavigationBar: const RestBar(),
+        appBar: AppBar(
+          title: const Text('TREINO DE HOJE'),
+          actions: [
+            IconButton(
+              tooltip: 'Editar ficha',
+              icon: const Icon(Icons.edit_note),
+              onPressed: () => context.push('/mais/ficha'),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: planAsync.isLoading && !planAsync.hasValue
+              ? const LoadingView()
+              : plan == null
+                  ? EmptyState(
+                      icon: Icons.event_note_outlined,
+                      message: 'Nenhum treino na ficha para '
+                          '${weekdayNames[day.weekday - 1].toLowerCase()}.',
+                      actionLabel: 'Editar ficha',
+                      onAction: () => context.push('/mais/ficha'),
+                    )
+                  : ListView(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                      children: [
+                        Text(capitalize(fmtDateLong(day)),
+                            style: t.bodyMedium?.copyWith(
+                                color: FolegoColors.textSecondary)),
+                        const SizedBox(height: 4),
+                        Text(plan.name.toUpperCase(), style: t.headlineSmall),
+                        if (plan.note != null) ...[
+                          const SizedBox(height: 6),
+                          Text(plan.note!, style: t.bodySmall),
+                        ],
+                        if (plan.type == PlanType.rest) ...[
+                          const SizedBox(height: 16),
+                          const EmptyState(
+                            icon: Icons.bedtime_outlined,
+                            message: 'Dia de descanso. Recuperar também é treino.',
                           ),
-                          const SizedBox(height: 10),
+                        ],
+                        if (plan.type == PlanType.cardioCore) ...[
+                          SectionTitle(
+                              'Cardio${plan.cardioLabel == null ? '' : ' · ${plan.cardioLabel}'}'),
+                          CardioDayCard(date: day),
+                        ],
+                        if (plan.items.isNotEmpty) ...[
+                          SectionTitle(
+                            plan.type == PlanType.cardioCore
+                                ? 'Core e flexão'
+                                : 'Exercícios',
+                            trailing: _GoalCounter(
+                                done: plan.items
+                                    .where((i) =>
+                                        sets.any((s) => s.planItemId == i.id))
+                                    .length,
+                                goal: plan.dailyGoal),
+                          ),
+                          for (final (i, item) in plan.items.indexed) ...[
+                            _ItemCard(
+                              key: ValueKey('item-${item.id}'),
+                              item: item,
+                              date: day,
+                              nextName: _nextPending(plan.items, i, sets),
+                              sets: [
+                                for (final s in sets)
+                                  if (s.planItemId == item.id) s
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                          ],
                         ],
                       ],
-                    ],
-                  ),
+                    ),
+        ),
       ),
     );
   }
+}
+
+/// Próximo exercício da lista (depois de [index], dando a volta) que ainda
+/// não teve todas as séries lançadas.
+String? _nextPending(List<PlanItem> items, int index, List<SetLog> sets) {
+  for (var k = 1; k < items.length; k++) {
+    final it = items[(index + k) % items.length];
+    final logged = sets.where((s) => s.planItemId == it.id).toList();
+    if (logged.length >= it.sets) continue;
+    final exId = logged.firstOrNull?.exerciseId;
+    return it.options
+        .firstWhere((e) => e.id == exId, orElse: () => it.exercise)
+        .name;
+  }
+  return null;
 }
 
 /// "3/5 feitos" (verde ao bater a meta; o que passa da meta é bônus).
@@ -136,10 +157,14 @@ class _ItemCard extends ConsumerStatefulWidget {
     required this.item,
     required this.date,
     required this.sets,
+    this.nextName,
   });
 
   final PlanItem item;
   final DateTime date;
+
+  /// Próximo exercício pendente (para o texto do descanso).
+  final String? nextName;
 
   /// Séries já lançadas hoje para este item.
   final List<SetLog> sets;
@@ -172,6 +197,21 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
       ref.bumpData();
     }
     if (mounted) setState(() => _chosenId = picked.id);
+  }
+
+  /// Descanso automático depois de lançar uma série nova.
+  Future<void> _startRest(Exercise ex, int number) async {
+    final cfg = await ref.read(timerSettingsProvider.future);
+    if (!cfg.autoRest) return;
+    final total = number > item.sets ? number : item.sets;
+    final next = number < item.sets
+        ? 'Próxima: série ${number + 1} de $total · ${ex.name}'
+        : widget.nextName != null
+            ? 'Próximo exercício: ${widget.nextName}'
+            : 'Todos os exercícios da lista lançados.';
+    await ref
+        .read(restTimerProvider.notifier)
+        .start(item.restSec ?? 90, next: next);
   }
 
   @override
@@ -284,7 +324,10 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
               existing: byNumber[n],
               hint: byNumber[n] == null ? lastByNumber[n] : null,
               suggestedLoad: advice?.nextLoadKg,
+              timerTitle: ex.name,
+              targetSec: (lastByNumber[n]?.reps ?? item.repsMin ?? 30).round(),
               onSave: (load, reps) async {
+                final isNew = byNumber[n] == null;
                 await ref.read(planRepositoryProvider).saveSet(
                       date: widget.date,
                       planItemId: item.id,
@@ -294,6 +337,7 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
                       reps: reps,
                     );
                 ref.bumpData();
+                if (isNew) await _startRest(ex, n);
               },
               onDelete: () async {
                 await ref
@@ -376,7 +420,13 @@ class _SetRow extends StatefulWidget {
     this.existing,
     this.hint,
     this.suggestedLoad,
+    this.timerTitle = '',
+    this.targetSec = 30,
   });
+
+  /// Para exercícios por tempo: nome no cronômetro e alvo inicial.
+  final String timerTitle;
+  final int targetSec;
 
   final int number;
   final ExerciseUnit unit;
@@ -445,17 +495,32 @@ class _SetRowState extends State<_SetRow> {
     });
   }
 
+  Future<void> _runTimer() async {
+    final secs = await showExecutionTimer(context,
+        title: widget.timerTitle, targetSec: widget.targetSec);
+    if (secs == null || !mounted) return;
+    setState(() {
+      _reps.text = '$secs';
+      _dirty = true;
+    });
+    await _save();
+  }
+
   @override
   Widget build(BuildContext context) {
     final saved = widget.existing != null && !_dirty;
     final hintLoad = widget.suggestedLoad ?? widget.hint?.loadKg;
     final secs = widget.unit == ExerciseUnit.seconds;
 
-    InputDecoration deco(String label, String? hint, String suffix) =>
+    InputDecoration deco(String label, String? hint, String suffix,
+            {Widget? action}) =>
         InputDecoration(
           labelText: label,
           hintText: hint,
-          suffixText: suffix,
+          suffixText: action == null ? suffix : null,
+          suffixIcon: action,
+          suffixIconConstraints:
+              const BoxConstraints(minWidth: 36, minHeight: 36),
           floatingLabelBehavior: FloatingLabelBehavior.always,
           hintStyle: TextStyle(
               color: FolegoColors.textSecondary.withValues(alpha: 0.55)),
@@ -503,7 +568,18 @@ class _SetRowState extends State<_SetRow> {
               style: const TextStyle(fontFeatures: tabular),
               decoration: deco(secs ? 'Tempo' : 'Reps',
                   widget.hint == null ? null : numToField(widget.hint!.reps),
-                  secs ? 's' : ''),
+                  secs ? 's' : '',
+                  action: secs
+                      ? IconButton(
+                          key: Key('cronometro-${widget.number}'),
+                          tooltip: 'Cronometrar série ${widget.number}',
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          icon: const Icon(Icons.play_circle_fill,
+                              color: FolegoColors.lime),
+                          onPressed: _runTimer,
+                        )
+                      : null),
               onChanged: (_) => setState(() => _dirty = true),
               onSubmitted: (_) => _save(),
             ),

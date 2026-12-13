@@ -15,7 +15,8 @@ import '../../domain/dates.dart';
 import '../../domain/models.dart';
 import '../body/metric_info.dart';
 
-/// Chave da métrica: `ex:<id>`, `carga:<id>`, `cardio` ou `body:<métrica>`.
+/// Chave da métrica: `treinos`, `ex:<id>`, `carga:<id>`, `cardio` ou
+/// `body:<métrica>`.
 typedef MetricKey = String;
 
 enum Period {
@@ -30,9 +31,41 @@ enum Period {
   final int? days;
 }
 
+/// Dias de treino: com séries da ficha lançadas ou com cardio.
+final trainingDaysProvider = FutureProvider<Set<DateTime>>((ref) async {
+  ref.watch(dataRevisionProvider);
+  final sets = await ref.watch(planRepositoryProvider).trainingDates();
+  final cardio = await ref.watch(cardioRepositoryProvider).all();
+  return {...sets.map(dateOnly), ...cardio.map((c) => dateOnly(c.date))};
+});
+
+/// Soma semanal (com semanas vazias como zero, até a semana atual).
+List<(DateTime, double)> _weekly(
+    Map<DateTime, double> byWeek, DateTime today, bool sunday) {
+  if (byWeek.isEmpty) return const [];
+  final out = <(DateTime, double)>[];
+  var cursor = byWeek.keys.reduce((a, b) => a.isBefore(b) ? a : b);
+  final last = weekStart(today, startsOnSunday: sunday);
+  while (!cursor.isAfter(last)) {
+    out.add((cursor, byWeek[cursor] ?? 0));
+    cursor = addDays(cursor, 7);
+  }
+  return out;
+}
+
 final progressSeriesProvider =
     FutureProvider.family<List<(DateTime, double)>, MetricKey>((ref, key) async {
   ref.watch(dataRevisionProvider);
+  if (key == 'treinos') {
+    final sunday = await ref.watch(weekStartsOnSundayProvider.future);
+    final days = await ref.watch(trainingDaysProvider.future);
+    final byWeek = <DateTime, double>{};
+    for (final d in days) {
+      final w = weekStart(d, startsOnSunday: sunday);
+      byWeek[w] = (byWeek[w] ?? 0) + 1;
+    }
+    return _weekly(byWeek, ref.watch(todayProvider), sunday);
+  }
   if (key.startsWith('ex:')) {
     return ref
         .watch(workoutRepositoryProvider)
@@ -53,14 +86,7 @@ final progressSeriesProvider =
       byWeek[w] = (byWeek[w] ?? 0) + c.session.durationMin;
     }
     // Semanas sem cardio entram como zero, até a semana atual.
-    final out = <(DateTime, double)>[];
-    var cursor = byWeek.keys.reduce((a, b) => a.isBefore(b) ? a : b);
-    final last = weekStart(ref.watch(todayProvider), startsOnSunday: sunday);
-    while (!cursor.isAfter(last)) {
-      out.add((cursor, byWeek[cursor] ?? 0));
-      cursor = addDays(cursor, 7);
-    }
-    return out;
+    return _weekly(byWeek, ref.watch(todayProvider), sunday);
   }
   final metric = key.substring(5);
   final list = await ref.watch(assessmentsProvider.future);
@@ -133,6 +159,7 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
     final types = ref.watch(measureTypesProvider).value ?? const [];
     final withSets = ref.watch(exercisesWithSetsProvider).value ?? const {};
     final options = <(MetricKey, String, String)>[
+      ('treinos', 'Dias de treino por semana', 'dias'),
       for (final e in exercises.where((e) => e.active))
         ('ex:${e.id}', e.name, e.unit.short),
       for (final e in exercises.where((e) => withSets.contains(e.id)))
@@ -195,6 +222,8 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
               ),
             ],
             const SectionTitle('Este mês'),
+            const _TrainingCalendar(),
+            const SizedBox(height: 8),
             const _MonthCards(),
             const SectionTitle('Recordes · os dividendos'),
             const _RecordsTimeline(),
@@ -369,6 +398,91 @@ class _ChartCard extends ConsumerWidget {
 
 const _axis = TextStyle(
     fontSize: 11, color: FolegoColors.textSecondary, fontFeatures: tabular);
+
+/// Calendário do mês com os dias de treino marcados.
+class _TrainingCalendar extends ConsumerWidget {
+  const _TrainingCalendar();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final days = ref.watch(trainingDaysProvider).value;
+    final sunday = ref.watch(weekStartsOnSundayProvider).value ?? false;
+    final today = ref.watch(todayProvider);
+    if (days == null) return const SizedBox(height: 200, child: LoadingView());
+    final first = DateTime(today.year, today.month, 1);
+    final daysInMonth = DateTime(today.year, today.month + 1, 0).day;
+    final lead = first.difference(weekStart(first, startsOnSunday: sunday)).inDays;
+    final heads = sunday
+        ? const ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
+        : const ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+    final trained = [
+      for (var d = 1; d <= daysInMonth; d++)
+        if (days.contains(DateTime(today.year, today.month, d))) d
+    ];
+    final t = Theme.of(context).textTheme;
+
+    Widget cell(int d) {
+      final date = DateTime(today.year, today.month, d);
+      final done = trained.contains(d);
+      final isToday = date == today;
+      return Semantics(
+        label: '$d${done ? ', treinou' : ''}',
+        excludeSemantics: true,
+        child: Container(
+          margin: const EdgeInsets.all(3),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: done ? FolegoColors.lime : null,
+            border: isToday
+                ? Border.all(color: FolegoColors.lime, width: 2)
+                : null,
+          ),
+          child: Text('$d',
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: done ? FontWeight.w700 : null,
+                  color: done
+                      ? FolegoColors.background
+                      : date.isAfter(today)
+                          ? FolegoColors.textSecondary.withValues(alpha: 0.5)
+                          : FolegoColors.textSecondary)),
+        ),
+      );
+    }
+
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '${capitalize(fmtMonthYear(today))} · '
+            '${trained.length} ${trained.length == 1 ? 'dia' : 'dias'} de treino',
+            style: t.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          GridView.count(
+            crossAxisCount: 7,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            childAspectRatio: 1.1,
+            children: [
+              for (final h in heads)
+                Center(
+                    child: Text(h,
+                        style: t.labelSmall
+                            ?.copyWith(color: FolegoColors.textSecondary))),
+              for (var i = 0; i < lead; i++) const SizedBox.shrink(),
+              for (var d = 1; d <= daysInMonth; d++) cell(d),
+            ],
+          ),
+          Text('Dia de treino = séries da ficha ou cardio lançados.',
+              style: t.bodySmall),
+        ],
+      ),
+    );
+  }
+}
 
 class _MonthCards extends ConsumerWidget {
   const _MonthCards();

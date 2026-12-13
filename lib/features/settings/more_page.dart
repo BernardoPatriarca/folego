@@ -38,6 +38,8 @@ class MorePage extends ConsumerWidget {
             const SectionTitle('Treino'),
             tile(Icons.event_note_outlined, 'Ficha de treino', '/mais/ficha',
                 sub: 'Treinos da semana, séries e substitutos'),
+            tile(Icons.timer_outlined, 'Cronômetro', '/mais/cronometro',
+                sub: 'Descanso automático, som e vibração'),
             tile(Icons.fitness_center, 'Exercícios', '/mais/exercicios'),
             tile(Icons.straighten, 'Tipos de medida', '/mais/medidas'),
             tile(Icons.trending_up, 'Regra de ouro', '/mais/regra',

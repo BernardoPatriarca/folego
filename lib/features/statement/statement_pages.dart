@@ -9,6 +9,7 @@ import '../../core/providers.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../domain/dates.dart';
+import '../../domain/models.dart';
 import '../../domain/weekly_statement.dart';
 
 final closedWeeksProvider = FutureProvider<List<DateTime>>((ref) async {
@@ -34,8 +35,12 @@ final weeklyStatementProvider =
           date: r.record.date,
           exerciseName: r.exercise.name,
           unit: r.exercise.unit,
-          value: r.record.value))
+          value: r.record.value,
+          isLoad: r.isLoad))
       .toList();
+  final sets =
+      await ref.watch(planRepositoryProvider).statementSets(start, end);
+  final plans = await ref.watch(plansProvider.future);
   final rest = await workouts.restDays();
   final assessments = await ref.watch(assessmentsProvider.future);
   final goal = await ref.watch(cardioWeeklyGoalProvider.future);
@@ -46,6 +51,9 @@ final weeklyStatementProvider =
     records: records,
     restDays: rest,
     cardioGoalMinutes: goal,
+    sets: sets,
+    dailyGoals: {for (final p in plans) p.weekday: p.dailyGoal},
+    plannedTrainingDays: plans.where((p) => p.type != PlanType.rest).length,
     bodyPoints: [
       for (final a in assessments)
         StatementBodyPoint(
@@ -109,7 +117,10 @@ class _WeekTile extends ConsumerWidget {
                       : s.isEmpty
                           ? 'Semana sem lançamentos'
                           : [
-                              '${s.activeDays} dias ativos',
+                              if (s.plannedTrainingDays > 0)
+                                '${s.trainingDays}/${s.plannedTrainingDays} treinos'
+                              else
+                                '${s.activeDays} dias ativos',
                               fmtMinutes(s.cardioMinutes),
                               if (s.records.isNotEmpty)
                                 '${s.records.length} ${s.records.length == 1 ? 'recorde' : 'recordes'}',
@@ -147,6 +158,29 @@ class StatementDetailPage extends ConsumerWidget {
             _Line('Cumprimento médio',
                 s.compliance == null ? '–' : fmtPct(s.compliance),
                 big: true),
+            if (s.plannedTrainingDays > 0 || s.setLines.isNotEmpty) ...[
+              const SectionTitle('Ficha de treino'),
+              AppCard(
+                child: Column(children: [
+                  _Line('Dias de treino',
+                      '${s.trainingDays} de ${s.plannedTrainingDays} planejados'),
+                  _Line('Dias com a meta de $dailyExerciseGoal batida',
+                      '${s.goalDays}'),
+                  _Line('Séries', '${s.setCount}'),
+                  if (s.tonnageKg > 0)
+                    _Line('Tonelagem',
+                        '${fmtNum(s.tonnageKg / 1000, decimals: 1)} t'),
+                ]),
+              ),
+              if (s.setLines.isNotEmpty) ...[
+                const SectionTitle('Exercícios feitos'),
+                AppCard(
+                  child: Column(children: [
+                    for (final l in s.setLines) _Line(l.name, _fmtSetLine(l)),
+                  ]),
+                ),
+              ],
+            ],
             const SectionTitle('Treino'),
             AppCard(
               child: Column(children: [
@@ -201,7 +235,9 @@ class StatementDetailPage extends ConsumerWidget {
                 child: Column(children: [
                   for (final r in s.records)
                     _Line('${r.exerciseName} · ${fmtDateShort(r.date)}',
-                        fmtExercise(r.value, r.unit)),
+                        r.isLoad
+                            ? '${fmtNum(r.value)} kg'
+                            : fmtExercise(r.value, r.unit)),
                 ]),
               ),
             const SectionTitle('Corpo'),
@@ -233,6 +269,13 @@ class StatementDetailPage extends ConsumerWidget {
   }
 }
 
+/// "4 séries · até 40 kg" ou "3 séries · 36 reps".
+String _fmtSetLine(SetLine l) {
+  final sets = '${l.sets} ${l.sets == 1 ? 'série' : 'séries'}';
+  if (l.bestLoadKg != null) return '$sets · até ${fmtNum(l.bestLoadKg)} kg';
+  return '$sets · ${fmtExercise(l.total, l.unit)}';
+}
+
 class _Line extends StatelessWidget {
   const _Line(this.label, this.value, {this.big = false});
   final String label;
@@ -249,12 +292,17 @@ class _Line extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
+                flex: 3,
                 child: Text(label,
                     style: big ? Theme.of(context).textTheme.titleMedium : null)),
             const SizedBox(width: 8),
-            Text(value,
-                style: numberStyle(big ? 32 : 16,
-                    color: big ? FolegoColors.lime : FolegoColors.text)),
+            Expanded(
+              flex: 2,
+              child: Text(value,
+                  textAlign: TextAlign.end,
+                  style: numberStyle(big ? 32 : 16,
+                      color: big ? FolegoColors.lime : FolegoColors.text)),
+            ),
           ],
         ),
       ),

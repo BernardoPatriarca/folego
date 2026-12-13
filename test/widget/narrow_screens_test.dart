@@ -105,6 +105,7 @@ void main() {
       '/mais/sobre',
       '/treino',
       '/mais/ficha',
+      '/mais/cronometro',
     ];
     for (final r in routes) {
       final ctx = tester.element(find.byType(Scaffold).first);
@@ -125,6 +126,12 @@ void main() {
     await settle(tester);
     expect(tester.takeException(), isNull, reason: 'trocar exercício');
     expect(find.text('no lugar de Supino reto'), findsOneWidget);
+    // Lançar a 1ª série abre a barra de descanso no rodapé.
+    await tester.enterText(find.byKey(const Key('reps-1')).first, '10');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settle(tester);
+    expect(find.textContaining('DESCANSO'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: 'barra de descanso');
     expect(tester.takeException(), isNull, reason: 'treino de segunda');
     GoRouter.of(ctx).pop();
     await settle(tester);

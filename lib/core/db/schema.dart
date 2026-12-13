@@ -4,10 +4,11 @@
 // versão e suba [schemaVersion]. Nunca edite uma migration já publicada.
 import 'package:sqflite/sqflite.dart';
 
+import 'catalog_seed.dart';
 import 'ficha_seed.dart';
 import 'personal_seed.dart';
 
-const schemaVersion = 4;
+const schemaVersion = 5;
 
 /// Ordem das tabelas respeitando as chaves estrangeiras (pais primeiro).
 /// Usada pelo backup para apagar (ordem inversa) e inserir.
@@ -210,6 +211,8 @@ CREATE TABLE serie (
   ],
   // v4: 5º exercício nos dias de cardio + core (sem SQL; ver migrate).
   4: [],
+  // v5: descansos padrão dobrados e exercícios extras no catálogo (sem SQL).
+  5: [],
 };
 
 /// Exercícios iniciais: (nome, unidade, grupo).
@@ -302,7 +305,9 @@ Future<void> migrate(DatabaseExecutor db, int from, int to,
     }
     if (v == 1) await seedV1(db);
     if (v == 4) await addCoreFifthExercise(db);
+    if (v == 5) await doubleDefaultRests(db);
   }
   if (personalSeed && from < 2 && to >= 2) await seedPersonalData(db);
   if (personalSeed && from < 3 && to >= 3) await seedFicha(db);
+  if (personalSeed && from < 5 && to >= 5) await seedExtraExercises(db);
 }
