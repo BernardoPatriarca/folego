@@ -13,6 +13,7 @@ import '../../domain/dates.dart';
 import '../../domain/models.dart';
 import '../cardio/cardio_card.dart';
 import '../logging/log_request.dart';
+import '../plan/swap_sheet.dart';
 import 'goal_sheet.dart';
 
 class TodayPage extends ConsumerWidget {
@@ -233,6 +234,7 @@ class _PlanCard extends ConsumerWidget {
       );
     }
     final rest = plan.type == PlanType.rest;
+    final swapped = swapLabel(plan, date);
     final done = plan.items
         .where((i) => sets.any((s) => s.planItemId == i.id))
         .length;
@@ -254,6 +256,9 @@ class _PlanCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(plan.name, style: t.titleMedium),
+                if (swapped != null)
+                  Text(swapped,
+                      style: t.bodySmall?.copyWith(color: FolegoColors.bold)),
                 const SizedBox(height: 2),
                 Text(
                   rest
@@ -274,6 +279,12 @@ class _PlanCard extends ConsumerWidget {
                 ],
               ],
             ),
+          ),
+          IconButton(
+            key: const Key('trocar-treino'),
+            tooltip: 'Trocar treino de hoje',
+            icon: const Icon(Icons.swap_horiz),
+            onPressed: () => showSwapSheet(context, date),
           ),
           if (!rest) const Icon(Icons.chevron_right),
         ],

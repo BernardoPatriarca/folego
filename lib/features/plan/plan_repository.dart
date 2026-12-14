@@ -43,10 +43,35 @@ class PlanRepository {
     ];
   }
 
-  /// Treino do dia da semana de [date] (ou `null` se a ficha não tiver).
+  /// Treino de [date]: o do dia da semana ou o da troca feita para a data
+  /// (`null` se a ficha não tiver).
   Future<WorkoutPlan?> planFor(DateTime date) async {
     final all = await plans();
-    return all.where((p) => p.weekday == date.weekday).firstOrNull;
+    final weekday = await swapFor(date) ?? date.weekday;
+    return all.where((p) => p.weekday == weekday).firstOrNull;
+  }
+
+  // ---------- Troca de treino (só para uma data) ----------
+
+  static String _swapKey(DateTime date) => 'troca_treino:${toIsoDate(date)}';
+
+  /// Dia da semana cujo treino vale em [date], se houve troca.
+  Future<int?> swapFor(DateTime date) async {
+    final rows = await db.query('config',
+        where: 'chave = ?', whereArgs: [_swapKey(date)]);
+    return rows.isEmpty ? null : int.tryParse(rows.first['valor'] as String);
+  }
+
+  /// Faz o treino de [weekday] em [date] (`null` ou o próprio dia da semana
+  /// desfaz a troca). A ficha não muda.
+  Future<void> setSwap(DateTime date, int? weekday) async {
+    if (weekday == null || weekday == date.weekday) {
+      await db.delete('config',
+          where: 'chave = ?', whereArgs: [_swapKey(date)]);
+      return;
+    }
+    await db.insert('config', {'chave': _swapKey(date), 'valor': '$weekday'},
+        conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   /// Cria ou atualiza o treino do dia da semana (cabeçalho).

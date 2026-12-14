@@ -18,6 +18,7 @@ import '../cardio/cardio_card.dart';
 import '../timer/timer_widgets.dart';
 import '../timer/workout_timer.dart';
 import 'exercise_image.dart';
+import 'swap_sheet.dart';
 
 class TodayWorkoutPage extends ConsumerWidget {
   const TodayWorkoutPage({super.key, this.date});
@@ -39,6 +40,11 @@ class TodayWorkoutPage extends ConsumerWidget {
         appBar: AppBar(
           title: const Text('TREINO DE HOJE'),
           actions: [
+            IconButton(
+              tooltip: 'Trocar treino de hoje',
+              icon: const Icon(Icons.swap_horiz),
+              onPressed: () => showSwapSheet(context, day),
+            ),
             IconButton(
               tooltip: 'Editar ficha',
               icon: const Icon(Icons.edit_note),
@@ -65,6 +71,10 @@ class TodayWorkoutPage extends ConsumerWidget {
                                 color: FolegoColors.textSecondary)),
                         const SizedBox(height: 4),
                         Text(plan.name.toUpperCase(), style: t.headlineSmall),
+                        if (swapLabel(plan, day) case final swapped?)
+                          Text(swapped,
+                              style: t.bodySmall
+                                  ?.copyWith(color: FolegoColors.bold)),
                         if (plan.note != null) ...[
                           const SizedBox(height: 6),
                           Text(plan.note!, style: t.bodySmall),

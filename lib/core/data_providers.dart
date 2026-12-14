@@ -108,10 +108,13 @@ final plansProvider = FutureProvider<List<WorkoutPlan>>((ref) {
 });
 
 /// Treino da ficha para o dia da semana de [date].
+/// Treino da data: o do dia da semana ou o da troca feita para ela.
 final planForDateProvider =
     FutureProvider.family<WorkoutPlan?, DateTime>((ref, date) async {
   final all = await ref.watch(plansProvider.future);
-  return all.where((p) => p.weekday == date.weekday).firstOrNull;
+  final weekday =
+      await ref.watch(planRepositoryProvider).swapFor(date) ?? date.weekday;
+  return all.where((p) => p.weekday == weekday).firstOrNull;
 });
 
 final setsForDateProvider =

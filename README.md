@@ -23,6 +23,10 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   no rodapé, ±15 s, Pular). Exercícios por tempo têm ▶ no campo Tempo
   (3-2-1, anel até o alvo). A tela do treino fica acesa e o fim do descanso
   chega por notificação mesmo em segundo plano. Ajustes em Mais › Cronômetro.
+- **Trocar treino**: o botão ⇄ no card "Treino de hoje" (ou na tela do
+  treino) faz numa data o treino de outro dia da semana, sem mudar a ficha, e
+  pode marcar a troca inversa no outro dia da mesma semana. Fica em `config`
+  (`troca_treino:AAAA-MM-DD`), então entra no backup.
 - **Catálogo extra** (schema 5): 35 exercícios de máquina, polia, halteres e
   casa, fora da ficha, para adicionar no editor. O schema 5 também dobrou os
   descansos padrão (4 min no 1º exercício, 2,5 min nos demais, 2 min na

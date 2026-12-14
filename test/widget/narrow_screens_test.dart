@@ -151,6 +151,18 @@ void main() {
     GoRouter.of(ctx).pop();
     await settle(tester);
 
+    // Folha de troca de treino (Hoje).
+    await tester.tap(find.text('Hoje').last);
+    await settle(tester);
+    await tapVisible(tester, find.byKey(const Key('trocar-treino')));
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'trocar treino');
+    await tester.tap(find.byKey(const ValueKey('troca-1')));
+    await settle(tester);
+    expect(tester.takeException(), isNull, reason: 'troca inversa');
+    await tester.tapAt(const Offset(10, 10));
+    await settle(tester);
+
     // Lançar cardio na aba Lançar.
     await tester.tap(find.text('Lançar').last);
     await settle(tester);
