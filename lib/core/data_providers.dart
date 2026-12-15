@@ -9,10 +9,17 @@ import '../domain/streak.dart';
 import '../features/today/workout_repository.dart';
 import 'providers.dart';
 
-/// "Hoje" sem hora. Recalcula a cada revisão (e ao voltar ao app).
+/// O dia do app só vira às 3h da manhã: um treino que passa da meia-noite
+/// continua valendo para o dia em que começou.
+const dayTurnHour = 3;
+
+/// "Hoje" sem hora (virando às [dayTurnHour]h). Recalcula a cada revisão (e
+/// ao voltar ao app).
 final todayProvider = Provider<DateTime>((ref) {
   ref.watch(dataRevisionProvider);
-  return dateOnly(ref.watch(clockProvider)());
+  return dateOnly(ref
+      .watch(clockProvider)()
+      .subtract(const Duration(hours: dayTurnHour)));
 });
 
 final goldenRuleProvider = FutureProvider<GoldenRuleConfig>((ref) {

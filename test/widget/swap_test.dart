@@ -55,4 +55,14 @@ void main() {
     expect(find.text('Superior A (empurrar)'), findsOneWidget);
     await db.close();
   });
+
+  testWidgets('depois da meia-noite (até 3h) ainda vale o treino de ontem',
+      (tester) async {
+    final db = await openWidgetDb();
+    await seedFicha(db);
+    // terça 00:40 → ainda é segunda no app
+    await pumpApp(tester, db, now: () => DateTime(2026, 11, 17, 0, 40));
+    expect(find.text('Superior A (empurrar)'), findsOneWidget);
+    await db.close();
+  });
 }
