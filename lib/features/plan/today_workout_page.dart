@@ -38,7 +38,7 @@ class TodayWorkoutPage extends ConsumerWidget {
       child: Scaffold(
         bottomNavigationBar: const RestBar(),
         appBar: AppBar(
-          title: const Text('TREINO DE HOJE'),
+          title: const Text('Treino de hoje'),
           actions: [
             IconButton(
               tooltip: 'Trocar treino de hoje',
@@ -70,11 +70,11 @@ class TodayWorkoutPage extends ConsumerWidget {
                             style: t.bodyMedium?.copyWith(
                                 color: FolegoColors.textSecondary)),
                         const SizedBox(height: 4),
-                        Text(plan.name.toUpperCase(), style: t.headlineSmall),
+                        Text(plan.name, style: t.headlineSmall),
                         if (swapLabel(plan, day) case final swapped?)
                           Text(swapped,
                               style: t.bodySmall
-                                  ?.copyWith(color: FolegoColors.bold)),
+                                  ?.copyWith(color: FolegoColors.ember)),
                         if (plan.note != null) ...[
                           const SizedBox(height: 6),
                           Text(plan.note!, style: t.bodySmall),
@@ -155,7 +155,7 @@ class _GoalCounter extends StatelessWidget {
           ? 'meta batida${bonus > 0 ? ' +$bonus' : ''} ✓'
           : '$done/$goal feitos',
       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: hit ? FolegoColors.lime : null,
+          color: hit ? FolegoColors.accent : null,
           fontWeight: hit ? FontWeight.w600 : null),
     );
   }
@@ -267,13 +267,13 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
                       Expanded(child: Text(ex.name, style: t.titleMedium)),
                       if (done)
                         const Icon(Icons.check_circle,
-                            color: FolegoColors.lime, size: 20,
+                            color: FolegoColors.accent, size: 20,
                             semanticLabel: 'Exercício feito'),
                     ]),
                     if (isSub)
                       Text('no lugar de ${item.exercise.name}',
                           style: t.bodySmall
-                              ?.copyWith(color: FolegoColors.bold)),
+                              ?.copyWith(color: FolegoColors.ember)),
                     const SizedBox(height: 2),
                     Text(
                       [
@@ -399,19 +399,19 @@ class _AdviceLine extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: FolegoColors.lime.withValues(alpha: 0.12),
+        color: FolegoColors.accent.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          const Icon(Icons.trending_up, color: FolegoColors.lime, size: 20),
+          const Icon(Icons.trending_up, color: FolegoColors.accent, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               advice.nextLoadKg == null
                   ? advice.message
                   : '${advice.message} Sugestão: ${fmtNum(advice.nextLoadKg)} kg.',
-              style: const TextStyle(color: FolegoColors.lime, fontSize: 13),
+              style: const TextStyle(color: FolegoColors.accent, fontSize: 13),
             ),
           ),
         ],
@@ -548,7 +548,7 @@ class _SetRowState extends State<_SetRow> {
             child: Text('${widget.number}',
                 style: numberStyle(18,
                     color: saved
-                        ? FolegoColors.lime
+                        ? FolegoColors.accent
                         : FolegoColors.textSecondary)),
           ),
           Expanded(
@@ -586,7 +586,7 @@ class _SetRowState extends State<_SetRow> {
                           visualDensity: VisualDensity.compact,
                           padding: EdgeInsets.zero,
                           icon: const Icon(Icons.play_circle_fill,
-                              color: FolegoColors.lime),
+                              color: FolegoColors.accent),
                           onPressed: _runTimer,
                         )
                       : null),
@@ -600,7 +600,7 @@ class _SetRowState extends State<_SetRow> {
                 ? 'Série ${widget.number} lançada (segure para apagar)'
                 : 'Lançar série ${widget.number}',
             icon: Icon(saved ? Icons.check_circle : Icons.check_circle_outline,
-                color: saved ? FolegoColors.lime : FolegoColors.textSecondary),
+                color: saved ? FolegoColors.accent : FolegoColors.textSecondary),
             onPressed: _save,
             onLongPress: widget.existing == null
                 ? null

@@ -26,7 +26,7 @@ class PlanEditorPage extends ConsumerWidget {
       initialIndex: today.weekday - 1,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('FICHA DE TREINO'),
+          title: const Text('Ficha de treino'),
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
@@ -248,7 +248,7 @@ class _HeaderFormState extends ConsumerState<_HeaderForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(weekdayNames[widget.plan.weekday - 1].toUpperCase(),
+            Text(weekdayNames[widget.plan.weekday - 1],
                 style: t.titleLarge),
             const SizedBox(height: 16),
             TextField(
@@ -386,7 +386,7 @@ class _ItemEditorState extends ConsumerState<_ItemEditor> {
               ExerciseImage(item.exercise, size: 56),
               const SizedBox(width: 12),
               Expanded(
-                  child: Text(item.exercise.name.toUpperCase(),
+                  child: Text(item.exercise.name,
                       style: t.titleLarge)),
             ]),
             const SizedBox(height: 16),
@@ -515,7 +515,7 @@ class _ItemEditorState extends ConsumerState<_ItemEditor> {
                 onPressed: () => _save(item), child: const Text('Salvar')),
             const SizedBox(height: 8),
             TextButton.icon(
-              style: TextButton.styleFrom(foregroundColor: FolegoColors.bold),
+              style: TextButton.styleFrom(foregroundColor: FolegoColors.ember),
               icon: const Icon(Icons.delete_outline),
               label: const Text('Remover da ficha'),
               onPressed: () async {
@@ -661,7 +661,7 @@ class _ExercisePickerState extends ConsumerState<_ExercisePicker> {
             if (q.isNotEmpty && !exact)
               ListTile(
                 leading: const Icon(Icons.add_circle_outline,
-                    color: FolegoColors.lime),
+                    color: FolegoColors.accent),
                 title: Text('Criar "${_query.text.trim()}"'),
                 onTap: () => _create(_query.text.trim()),
               ),

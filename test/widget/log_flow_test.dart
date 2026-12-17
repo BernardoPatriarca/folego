@@ -21,7 +21,7 @@ void main() {
     await pumpApp(tester, db);
 
     // Abre direto na tela Hoje, sem PIN.
-    expect(find.text('BORA, BERNARDO'), findsOneWidget);
+    expect(find.text('Bora, Marina'), findsOneWidget);
 
     // Aba Lançar.
     await tester.tap(find.text('Lançar'));

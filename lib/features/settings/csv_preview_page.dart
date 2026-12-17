@@ -66,7 +66,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
     final sorted = [...r.rows]..sort((a, b) => a.date.compareTo(b.date));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('PRÉ-VISUALIZAÇÃO')),
+      appBar: AppBar(title: const Text('Pré-visualização')),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,7 +82,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                             child: BigStat(
                                 label: 'Válidas',
                                 value: '${r.rows.length}',
-                                color: FolegoColors.lime),
+                                color: FolegoColors.accent),
                           ),
                           Expanded(
                             child: BigStat(
@@ -90,7 +90,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                                 value: '${r.errors.length}',
                                 color: r.errors.isEmpty
                                     ? FolegoColors.text
-                                    : FolegoColors.bold),
+                                    : FolegoColors.ember),
                           ),
                         ]),
                       ),
@@ -110,8 +110,8 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                             contentPadding: EdgeInsets.zero,
                             value: _create.contains(c),
                             title: Text('Criar "$c"'),
-                            activeColor: FolegoColors.lime,
-                            checkColor: FolegoColors.onLime,
+                            activeColor: FolegoColors.accent,
+                            checkColor: FolegoColors.onAccent,
                             onChanged: (v) => setState(
                                 () => v! ? _create.add(c) : _create.remove(c)),
                           ),
@@ -165,7 +165,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Icon(Icons.error_outline,
-                                    size: 18, color: FolegoColors.bold),
+                                    size: 18, color: FolegoColors.ember),
                                 const SizedBox(width: 8),
                                 Expanded(child: Text(e.toString())),
                               ],
@@ -202,7 +202,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                                       ? 'já existe · pular'
                                       : 'já existe · substituir',
                                   style: const TextStyle(
-                                      color: FolegoColors.bold, fontSize: 12))
+                                      color: FolegoColors.ember, fontSize: 12))
                               : null,
                         );
                       },

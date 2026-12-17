@@ -79,7 +79,7 @@ class _RestBarState extends ConsumerState<RestBar> {
         );
 
     return Material(
-      color: done ? FolegoColors.lime : FolegoColors.surfaceHigh,
+      color: done ? FolegoColors.accent : FolegoColors.surfaceHigh,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -104,7 +104,7 @@ class _RestBarState extends ConsumerState<RestBar> {
                               textBaseline: TextBaseline.alphabetic,
                               children: [
                                 Text(
-                                  'DESCANSO ',
+                                  'Descanso ',
                                   style: TextStyle(
                                     color: fg.withValues(alpha: 0.7),
                                     fontSize: 12,
@@ -144,7 +144,7 @@ class _RestBarState extends ConsumerState<RestBar> {
                   child: LinearProgressIndicator(
                     value: progress.clamp(0.0, 1.0),
                     minHeight: 4,
-                    color: FolegoColors.lime,
+                    color: FolegoColors.accent,
                     backgroundColor: FolegoColors.surface,
                   ),
                 ),
@@ -311,7 +311,7 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title.toUpperCase())),
+      appBar: AppBar(title: Text(widget.title)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -320,7 +320,7 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
             _Phase.countdown => Center(
               child: Text(
                 '${3 - _now.difference(_countdownStart!).inSeconds.clamp(0, 2)}',
-                style: numberStyle(120, color: FolegoColors.lime),
+                style: numberStyle(120, color: FolegoColors.accent),
               ),
             ),
             _Phase.running => _running(t),
@@ -350,7 +350,7 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
           '$_target s',
           key: const Key('alvo-segundos'),
           textAlign: TextAlign.center,
-          style: numberStyle(64, color: FolegoColors.lime),
+          style: numberStyle(64, color: FolegoColors.accent),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -400,14 +400,14 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
                         key: const Key('execucao-segundos'),
                         style: numberStyle(
                           88,
-                          color: hit ? FolegoColors.lime : FolegoColors.text,
+                          color: hit ? FolegoColors.accent : FolegoColors.text,
                         ),
                       ),
                       Text(
                         hit ? 'alvo batido ✓' : 'de $_target s',
                         style: t.titleMedium?.copyWith(
                           color: hit
-                              ? FolegoColors.lime
+                              ? FolegoColors.accent
                               : FolegoColors.textSecondary,
                         ),
                       ),
@@ -450,7 +450,7 @@ class _RingPainter extends CustomPainter {
       ..strokeWidth = stroke;
     canvas.drawArc(rect, 0, 2 * math.pi, false, base);
     final fg = Paint()
-      ..color = hit ? FolegoColors.lime : FolegoColors.bold
+      ..color = hit ? FolegoColors.accent : FolegoColors.ember
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = stroke;
@@ -481,7 +481,7 @@ class TimerSettingsPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('CRONÔMETRO')),
+      appBar: AppBar(title: const Text('Cronômetro')),
       body: SafeArea(
         child: s == null
             ? const Center(child: CircularProgressIndicator())

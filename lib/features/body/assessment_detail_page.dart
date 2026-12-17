@@ -69,7 +69,7 @@ class AssessmentDetailPage extends ConsumerWidget {
                     if (key == 'imc')
                       Text(bmiCategory(v).label,
                           style: const TextStyle(
-                              fontSize: 12, color: FolegoColors.lime)),
+                              fontSize: 12, color: FolegoColors.accent)),
                   ],
                 ),
               ),

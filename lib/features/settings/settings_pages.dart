@@ -35,7 +35,7 @@ class _GoldenRulePageState extends ConsumerState<GoldenRulePage> {
     final example = suggestedTarget(30, factor, ExerciseUnit.reps);
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('REGRA DE OURO')),
+      appBar: AppBar(title: const Text('Regra de ouro')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -48,7 +48,7 @@ class _GoldenRulePageState extends ConsumerState<GoldenRulePage> {
             ),
             const SectionTitle('Fator'),
             Text('+$pct% sobre o melhor recente',
-                style: numberStyle(28, color: FolegoColors.lime)),
+                style: numberStyle(28, color: FolegoColors.accent)),
             Slider(
               value: factor,
               min: 1.0,
@@ -125,7 +125,7 @@ class _WeekCardioPageState extends ConsumerState<WeekCardioPage> {
       _sunday = sunday;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('SEMANA E CARDIO')),
+      appBar: AppBar(title: const Text('Semana e cardio')),
       body: SafeArea(
         child: Form(
           key: _form,
@@ -213,7 +213,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       _sex = p?.sex;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('PERFIL')),
+      appBar: AppBar(title: const Text('Perfil')),
       body: SafeArea(
         child: Form(
           key: _form,
@@ -294,7 +294,7 @@ class AboutPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('SOBRE')),
+      appBar: AppBar(title: const Text('Sobre')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),
@@ -306,7 +306,7 @@ class AboutPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text('FÔLEGO', textAlign: TextAlign.center, style: t.displaySmall),
+            Text('Fôlego', textAlign: TextAlign.center, style: t.displaySmall),
             Text('O Lastro do seu corpo · versão $version',
                 textAlign: TextAlign.center, style: t.bodySmall),
             const SizedBox(height: 24),
@@ -324,7 +324,7 @@ class AboutPage extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.check, size: 18, color: FolegoColors.lime),
+                    const Icon(Icons.check, size: 18, color: FolegoColors.accent),
                     const SizedBox(width: 8),
                     Expanded(child: Text(line)),
                   ],

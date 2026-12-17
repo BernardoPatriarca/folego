@@ -126,8 +126,8 @@ class _GoalSheetState extends ConsumerState<_GoalSheet> {
             children: [
               Text(
                   widget.existing == null
-                      ? 'ADICIONAR EXERCÍCIO'
-                      : 'EDITAR META',
+                      ? 'Adicionar exercício'
+                      : 'Editar meta',
                   style: t.titleLarge),
               const SizedBox(height: 16),
               if (available.isEmpty)

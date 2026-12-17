@@ -128,7 +128,7 @@ class _LogPageState extends ConsumerState<LogPage> {
     });
     final today = ref.watch(todayProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('LANÇAR')),
+      appBar: AppBar(title: const Text('Lançar')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -215,7 +215,7 @@ class _LogPageState extends ConsumerState<LogPage> {
               icon: Icons.touch_app_outlined,
               message: 'Escolha o exercício para lançar o que você fez.')
         else ...[
-          Text(selected.name.toUpperCase(),
+          Text(selected.name,
               textAlign: TextAlign.center, style: t.titleLarge),
           const SizedBox(height: 4),
           Text(

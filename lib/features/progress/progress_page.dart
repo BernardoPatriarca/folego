@@ -175,7 +175,7 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('EVOLUÇÃO'),
+        title: const Text('Evolução'),
         actions: [
           TextButton.icon(
             icon: const Icon(Icons.receipt_long_outlined),
@@ -375,14 +375,14 @@ class _ChartCard extends ConsumerWidget {
                   lineBarsData: [
                     LineChartBarData(
                       spots: spots,
-                      color: FolegoColors.lime,
+                      color: FolegoColors.accent,
                       barWidth: 3,
                       isCurved: spots.length > 2,
                       preventCurveOverShooting: true,
                       dotData: FlDotData(show: spots.length <= 30),
                       belowBarData: BarAreaData(
                         show: true,
-                        color: FolegoColors.lime.withValues(alpha: 0.12),
+                        color: FolegoColors.accent.withValues(alpha: 0.06),
                       ),
                     ),
                   ],
@@ -433,9 +433,9 @@ class _TrainingCalendar extends ConsumerWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: done ? FolegoColors.lime : null,
+            color: done ? FolegoColors.accent : null,
             border: isToday
-                ? Border.all(color: FolegoColors.lime, width: 2)
+                ? Border.all(color: FolegoColors.accent, width: 2)
                 : null,
           ),
           child: Text('$d',
@@ -578,7 +578,7 @@ class _RecordsTimeline extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const CircleAvatar(
               backgroundColor: FolegoColors.surfaceHigh,
-              child: Icon(Icons.emoji_events, color: FolegoColors.lime),
+              child: Icon(Icons.emoji_events, color: FolegoColors.ember),
             ),
             title: Text(r.exercise.name),
             subtitle: Text(fmtDate(r.record.date)),
@@ -586,7 +586,7 @@ class _RecordsTimeline extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(value, style: numberStyle(18, color: FolegoColors.lime)),
+                Text(value, style: numberStyle(18, color: FolegoColors.ember)),
                 if (gain != null)
                   Text('+${fmtNum(gain, decimals: r.isLoad ? 1 : 0)} $gainUnit',
                       style: const TextStyle(

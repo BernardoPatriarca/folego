@@ -31,7 +31,7 @@ class CardioDayCard extends ConsumerWidget {
             )
           else ...[
             Text('${fmtMinutes(total)} no total',
-                style: numberStyle(22, color: FolegoColors.lime)),
+                style: numberStyle(22, color: FolegoColors.accent)),
             const SizedBox(height: 4),
             for (final c in list) _CardioLine(c),
           ],

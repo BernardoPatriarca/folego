@@ -94,7 +94,7 @@ class _SwapSheetState extends ConsumerState<_SwapSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('TROCAR TREINO', style: t.titleLarge),
+            Text('Trocar treino', style: t.titleLarge),
             const SizedBox(height: 4),
             Text(
               '${capitalize(fmtDateLong(date))}: escolha o treino que vai '
@@ -140,7 +140,7 @@ class _SwapSheetState extends ConsumerState<_SwapSheet> {
                 subtitle: otherHasSwap != null
                     ? const Text(
                         'Substitui a troca já marcada nesse dia.',
-                        style: TextStyle(color: FolegoColors.bold),
+                        style: TextStyle(color: FolegoColors.ember),
                       )
                     : null,
               ),

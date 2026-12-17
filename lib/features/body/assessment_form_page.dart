@@ -170,8 +170,8 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
     return Card(
       child: ExpansionTile(
         initiallyExpanded: expanded,
-        leading: Icon(icon, color: FolegoColors.lime),
-        title: Text(title.toUpperCase(),
+        leading: Icon(icon, color: FolegoColors.accent),
+        title: Text(title,
             style: const TextStyle(fontFamily: headingFont, fontSize: 16)),
         shape: const Border(),
         collapsedShape: const Border(),
@@ -203,7 +203,7 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.editId == null ? 'NOVA AVALIAÇÃO' : 'EDITAR AVALIAÇÃO'),
+        title: Text(widget.editId == null ? 'Nova avaliação' : 'Editar avaliação'),
       ),
       body: _loading
           ? const LoadingView()

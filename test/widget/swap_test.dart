@@ -39,7 +39,7 @@ void main() {
     final ctx = tester.element(find.byType(Scaffold).first);
     GoRouter.of(ctx).push('/treino');
     await settle(tester);
-    expect(find.text('CARDIO + CORE'), findsOneWidget);
+    expect(find.text('Cardio + core'), findsOneWidget);
     GoRouter.of(ctx).pop();
     await settle(tester);
 

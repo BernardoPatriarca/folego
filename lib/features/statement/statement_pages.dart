@@ -72,7 +72,7 @@ class StatementListPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final weeks = ref.watch(closedWeeksProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('EXTRATO SEMANAL')),
+      appBar: AppBar(title: const Text('Extrato semanal')),
       body: weeks.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(e),
@@ -131,7 +131,7 @@ class _WeekTile extends ConsumerWidget {
             ),
           ),
           Text(s?.compliance == null ? '–' : fmtPct(s!.compliance),
-              style: numberStyle(22, color: FolegoColors.lime)),
+              style: numberStyle(22, color: FolegoColors.accent)),
           const Icon(Icons.chevron_right, color: FolegoColors.textSecondary),
         ],
       ),
@@ -301,7 +301,7 @@ class _Line extends StatelessWidget {
               child: Text(value,
                   textAlign: TextAlign.end,
                   style: numberStyle(big ? 32 : 16,
-                      color: big ? FolegoColors.lime : FolegoColors.text)),
+                      color: big ? FolegoColors.accent : FolegoColors.text)),
             ),
           ],
         ),

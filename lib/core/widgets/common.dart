@@ -21,7 +21,7 @@ class SectionTitle extends StatelessWidget {
             child: Semantics(
               header: true,
               child: Text(
-                text.toUpperCase(),
+                text,
                 style: const TextStyle(
                   fontFamily: headingFont,
                   fontSize: 15,
@@ -100,7 +100,7 @@ class BigStat extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(label.toUpperCase(),
+          Text(label,
               style: Theme.of(context)
                   .textTheme
                   .labelSmall
@@ -139,7 +139,7 @@ class ProgressBar extends StatelessWidget {
       child: LinearProgressIndicator(
         value: value.clamp(0.0, 1.0),
         minHeight: height,
-        color: color ?? FolegoColors.lime,
+        color: color ?? FolegoColors.accent,
         backgroundColor: FolegoColors.surfaceHigh,
       ),
     );
@@ -155,21 +155,21 @@ class BoldTag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: FolegoColors.bold.withValues(alpha: 0.15),
+        color: FolegoColors.ember.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: FolegoColors.bold),
+        border: Border.all(color: FolegoColors.ember),
       ),
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.local_fire_department, size: 14, color: FolegoColors.bold),
+          Icon(Icons.local_fire_department, size: 14, color: FolegoColors.ember),
           SizedBox(width: 4),
-          Text('OUSADA',
+          Text('Ousada',
               style: TextStyle(
                   fontFamily: headingFont,
                   fontSize: 12,
                   letterSpacing: 1,
-                  color: FolegoColors.bold)),
+                  color: FolegoColors.ember)),
         ],
       ),
     );
@@ -187,11 +187,11 @@ class WarningLine extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Icon(Icons.warning_amber_rounded,
-            color: FolegoColors.bold, size: 20),
+            color: FolegoColors.ember, size: 20),
         const SizedBox(width: 8),
         Expanded(
           child: Text(text,
-              style: const TextStyle(color: FolegoColors.bold, fontSize: 14)),
+              style: const TextStyle(color: FolegoColors.ember, fontSize: 14)),
         ),
       ],
     );
@@ -403,8 +403,8 @@ Future<bool> confirmDialog(
         FilledButton(
           style: destructive
               ? FilledButton.styleFrom(
-                  backgroundColor: FolegoColors.bold,
-                  foregroundColor: FolegoColors.onLime)
+                  backgroundColor: FolegoColors.ember,
+                  foregroundColor: FolegoColors.onAccent)
               : null,
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmLabel),
@@ -433,7 +433,7 @@ void showMessage(BuildContext context, String message, {IconData? icon}) {
     content: Row(
       children: [
         if (icon != null) ...[
-          Icon(icon, color: FolegoColors.lime),
+          Icon(icon, color: FolegoColors.accent),
           const SizedBox(width: 12),
         ],
         Expanded(child: Text(message)),

@@ -28,7 +28,7 @@ class BodyPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('CORPO'),
+        title: const Text('Corpo'),
         actions: [
           if (list.length >= 2)
             IconButton(
@@ -39,8 +39,8 @@ class BodyPage extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: FolegoColors.lime,
-        foregroundColor: FolegoColors.onLime,
+        backgroundColor: FolegoColors.accent,
+        foregroundColor: FolegoColors.onAccent,
         icon: const Icon(Icons.add),
         label: const Text('Nova avaliação'),
         onPressed: () => context.push('/avaliacao/nova'),
@@ -181,7 +181,7 @@ class _Summary extends StatelessWidget {
               if (extra != null)
                 Text(extra,
                     style: const TextStyle(
-                        fontSize: 12, color: FolegoColors.lime)),
+                        fontSize: 12, color: FolegoColors.accent)),
               VariationText(
                   delta: delta,
                   unit: info.unit,

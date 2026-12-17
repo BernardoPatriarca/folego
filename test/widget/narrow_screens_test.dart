@@ -130,7 +130,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('reps-1')).first, '10');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
-    expect(find.textContaining('DESCANSO'), findsOneWidget);
+    expect(find.byKey(const Key('descanso-tempo')), findsOneWidget);
     expect(tester.takeException(), isNull, reason: 'barra de descanso');
     expect(tester.takeException(), isNull, reason: 'treino de segunda');
     GoRouter.of(ctx).pop();

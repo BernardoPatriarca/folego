@@ -249,7 +249,7 @@ class CardioFormPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: Text(existing == null ? 'LANÇAR CARDIO' : 'EDITAR CARDIO')),
+          title: Text(existing == null ? 'Lançar cardio' : 'Editar cardio')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),

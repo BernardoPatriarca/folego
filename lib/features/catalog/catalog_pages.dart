@@ -28,7 +28,7 @@ class ExercisesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(exercisesProvider).value;
     return Scaffold(
-      appBar: AppBar(title: const Text('EXERCÍCIOS')),
+      appBar: AppBar(title: const Text('Exercícios')),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Novo exercício',
         onPressed: () => _edit(context, ref, null),
@@ -167,7 +167,7 @@ class _ExerciseFormState extends ConsumerState<_ExerciseForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.existing == null ? 'NOVO EXERCÍCIO' : 'EDITAR EXERCÍCIO',
+            Text(widget.existing == null ? 'Novo exercício' : 'Editar exercício',
                 style: t.titleLarge),
             const SizedBox(height: 16),
             TextField(
@@ -234,7 +234,7 @@ class MeasureTypesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(measureTypesProvider).value;
     return Scaffold(
-      appBar: AppBar(title: const Text('TIPOS DE MEDIDA')),
+      appBar: AppBar(title: const Text('Tipos de medida')),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Nova medida',
         onPressed: () => _edit(context, null),
@@ -381,7 +381,7 @@ class _MeasureTypeFormState extends ConsumerState<_MeasureTypeForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.existing == null ? 'NOVA MEDIDA' : 'EDITAR MEDIDA',
+            Text(widget.existing == null ? 'Nova medida' : 'Editar medida',
                 style: t.titleLarge),
             const SizedBox(height: 16),
             TextField(

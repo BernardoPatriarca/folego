@@ -31,7 +31,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
     }
     if (list.length < 2) {
       return Scaffold(
-        appBar: AppBar(title: const Text('COMPARAR')),
+        appBar: AppBar(title: const Text('Comparar')),
         body: const EmptyState(
             icon: Icons.compare_arrows,
             message: 'São precisas pelo menos duas avaliações para comparar.'),
@@ -91,7 +91,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
                   style: numberStyle(15,
                       color: delta == null || delta == 0
                           ? FolegoColors.textSecondary
-                          : FolegoColors.lime),
+                          : FolegoColors.accent),
                 ),
               ),
             ],
@@ -119,7 +119,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('COMPARAR')),
+      appBar: AppBar(title: const Text('Comparar')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -140,7 +140,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Row(children: [
-                      Expanded(flex: 4, child: Text('MÉTRICA', style: _h)),
+                      Expanded(flex: 4, child: Text('Métrica', style: _h)),
                       Expanded(
                           flex: 2,
                           child: Text('A', textAlign: TextAlign.end, style: _h)),

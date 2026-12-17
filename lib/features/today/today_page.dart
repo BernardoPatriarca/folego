@@ -46,8 +46,8 @@ class TodayPage extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Text(
                     profile == null
-                        ? 'HOJE'
-                        : 'BORA, ${profile.name.split(' ').first.toUpperCase()}',
+                        ? 'Hoje'
+                        : 'Bora, ${profile.name.split(' ').first}',
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 16),
@@ -194,7 +194,7 @@ class _Header extends StatelessWidget {
             child: BigStat(
               label: 'Cumprimento',
               value: compliance == null ? '–' : fmtPct(compliance),
-              color: FolegoColors.lime,
+              color: FolegoColors.accent,
               semanticsLabel: compliance == null
                   ? 'Cumprimento do dia: nada lançado ainda'
                   : 'Cumprimento do dia, ${fmtPct(compliance)}',
@@ -249,7 +249,7 @@ class _PlanCard extends ConsumerWidget {
                   : plan.type == PlanType.cardioCore
                       ? Icons.directions_run
                       : Icons.fitness_center,
-              color: FolegoColors.lime),
+              color: FolegoColors.accent),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -258,7 +258,7 @@ class _PlanCard extends ConsumerWidget {
                 Text(plan.name, style: t.titleMedium),
                 if (swapped != null)
                   Text(swapped,
-                      style: t.bodySmall?.copyWith(color: FolegoColors.bold)),
+                      style: t.bodySmall?.copyWith(color: FolegoColors.ember)),
                 const SizedBox(height: 2),
                 Text(
                   rest
@@ -302,7 +302,7 @@ class _RestBanner extends StatelessWidget {
     return AppCard(
       child: Row(
         children: [
-          const Icon(Icons.bedtime, color: FolegoColors.lime),
+          const Icon(Icons.bedtime, color: FolegoColors.accent),
           const SizedBox(width: 12),
           const Expanded(child: Text('Dia de descanso planejado.')),
           TextButton(onPressed: onUndo, child: const Text('Desmarcar')),
@@ -364,7 +364,7 @@ class _GoalTile extends ConsumerWidget {
                             text: g.isLogged ? fmtNum(done, decimals: 0) : '–',
                             style: numberStyle(26,
                                 color: c >= 1
-                                    ? FolegoColors.lime
+                                    ? FolegoColors.accent
                                     : FolegoColors.text)),
                         TextSpan(
                             text: ' / ${fmtExercise(g.target, e.unit)}',

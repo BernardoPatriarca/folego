@@ -84,7 +84,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('reps-1')).first, '11');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
-    expect(find.textContaining('DESCANSO'), findsNothing);
+    expect(find.byKey(const Key('descanso-tempo')), findsNothing);
   });
 
   testWidgets('descanso automático desligado não abre a barra', (tester) async {
@@ -93,7 +93,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('reps-1')).first, '10');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
-    expect(find.textContaining('DESCANSO'), findsNothing);
+    expect(find.byKey(const Key('descanso-tempo')), findsNothing);
     expect(alerts.scheduled, isEmpty);
   });
 
@@ -129,6 +129,6 @@ void main() {
     final rows = await db.query('serie');
     expect(rows, hasLength(1));
     expect(rows.first['reps'], 70);
-    expect(find.textContaining('DESCANSO'), findsOneWidget);
+    expect(find.byKey(const Key('descanso-tempo')), findsOneWidget);
   });
 }
