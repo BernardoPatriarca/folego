@@ -33,21 +33,27 @@ class TodayWorkoutPage extends ConsumerWidget {
     final plan = planAsync.value;
     final sets = ref.watch(setsForDateProvider(day)).value ?? const <SetLog>[];
     final t = Theme.of(context).textTheme;
+    final doneItems = plan == null
+        ? 0
+        : plan.items.where((i) => sets.any((s) => s.planItemId == i.id)).length;
 
     return KeepAwake(
       child: Scaffold(
         bottomNavigationBar: const RestBar(),
-        appBar: AppBar(
-          title: const Text('Treino de hoje'),
+        appBar: screenAppBar(
+          subtitle: plan == null || plan.items.isEmpty
+              ? capitalize(fmtDateLong(day))
+              : 'Treino de hoje · $doneItems de ${plan.dailyGoal}',
+          title: plan?.name ?? 'Treino de hoje',
           actions: [
-            IconButton(
+            HeaderAction(
               tooltip: 'Trocar treino de hoje',
-              icon: const Icon(Icons.swap_horiz),
+              icon: Icons.swap_horiz,
               onPressed: () => showSwapSheet(context, day),
             ),
-            IconButton(
+            HeaderAction(
               tooltip: 'Editar ficha',
-              icon: const Icon(Icons.edit_note),
+              icon: Icons.edit_note,
               onPressed: () => context.push('/mais/ficha'),
             ),
           ],
@@ -56,69 +62,73 @@ class TodayWorkoutPage extends ConsumerWidget {
           child: planAsync.isLoading && !planAsync.hasValue
               ? const LoadingView()
               : plan == null
-                  ? EmptyState(
-                      icon: Icons.event_note_outlined,
-                      message: 'Nenhum treino na ficha para '
-                          '${weekdayNames[day.weekday - 1].toLowerCase()}.',
-                      actionLabel: 'Editar ficha',
-                      onAction: () => context.push('/mais/ficha'),
-                    )
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                      children: [
-                        Text(capitalize(fmtDateLong(day)),
-                            style: t.bodyMedium?.copyWith(
-                                color: FolegoColors.textSecondary)),
-                        const SizedBox(height: 4),
-                        Text(plan.name, style: t.headlineSmall),
-                        if (swapLabel(plan, day) case final swapped?)
-                          Text(swapped,
-                              style: t.bodySmall
-                                  ?.copyWith(color: FolegoColors.ember)),
-                        if (plan.note != null) ...[
-                          const SizedBox(height: 6),
-                          Text(plan.note!, style: t.bodySmall),
-                        ],
-                        if (plan.type == PlanType.rest) ...[
-                          const SizedBox(height: 16),
-                          const EmptyState(
-                            icon: Icons.bedtime_outlined,
-                            message: 'Dia de descanso. Recuperar também é treino.',
-                          ),
-                        ],
-                        if (plan.type == PlanType.cardioCore) ...[
-                          SectionTitle(
-                              'Cardio${plan.cardioLabel == null ? '' : ' · ${plan.cardioLabel}'}'),
-                          CardioDayCard(date: day),
-                        ],
-                        if (plan.items.isNotEmpty) ...[
-                          SectionTitle(
-                            plan.type == PlanType.cardioCore
-                                ? 'Core e flexão'
-                                : 'Exercícios',
-                            trailing: _GoalCounter(
-                                done: plan.items
-                                    .where((i) =>
-                                        sets.any((s) => s.planItemId == i.id))
-                                    .length,
-                                goal: plan.dailyGoal),
-                          ),
-                          for (final (i, item) in plan.items.indexed) ...[
-                            _ItemCard(
-                              key: ValueKey('item-${item.id}'),
-                              item: item,
-                              date: day,
-                              nextName: _nextPending(plan.items, i, sets),
-                              sets: [
-                                for (final s in sets)
-                                  if (s.planItemId == item.id) s
-                              ],
-                            ),
-                            const SizedBox(height: 10),
+              ? EmptyState(
+                  icon: Icons.event_note_outlined,
+                  message:
+                      'Nenhum treino na ficha para '
+                      '${weekdayNames[day.weekday - 1].toLowerCase()}.',
+                  actionLabel: 'Editar ficha',
+                  onAction: () => context.push('/mais/ficha'),
+                )
+              : ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 32),
+                  children: [
+                    if (plan.items.isNotEmpty)
+                      Text(capitalize(fmtDateLong(day)), style: t.bodySmall),
+                    if (swapLabel(plan, day) case final swapped?)
+                      Text(
+                        swapped,
+                        style: t.bodySmall?.copyWith(
+                          color: FolegoColors.accentStrong,
+                        ),
+                      ),
+                    if (plan.note != null) ...[
+                      const SizedBox(height: 6),
+                      Text(plan.note!, style: t.bodySmall),
+                    ],
+                    if (plan.type == PlanType.rest) ...[
+                      const SizedBox(height: 16),
+                      const EmptyState(
+                        icon: Icons.bedtime_outlined,
+                        message: 'Dia de descanso. Recuperar também é treino.',
+                      ),
+                    ],
+                    if (plan.type == PlanType.cardioCore) ...[
+                      SectionTitle(
+                        'Cardio${plan.cardioLabel == null ? '' : ' · ${plan.cardioLabel}'}',
+                      ),
+                      CardioDayCard(date: day),
+                    ],
+                    if (plan.items.isNotEmpty) ...[
+                      SectionTitle(
+                        plan.type == PlanType.cardioCore
+                            ? 'Core e flexão'
+                            : 'Exercícios',
+                        trailing: _GoalCounter(
+                          done: plan.items
+                              .where(
+                                (i) => sets.any((s) => s.planItemId == i.id),
+                              )
+                              .length,
+                          goal: plan.dailyGoal,
+                        ),
+                      ),
+                      for (final (i, item) in plan.items.indexed) ...[
+                        _ItemCard(
+                          key: ValueKey('item-${item.id}'),
+                          item: item,
+                          date: day,
+                          nextName: _nextPending(plan.items, i, sets),
+                          sets: [
+                            for (final s in sets)
+                              if (s.planItemId == item.id) s,
                           ],
-                        ],
+                        ),
+                        const SizedBox(height: 12),
                       ],
-                    ),
+                    ],
+                  ],
+                ),
         ),
       ),
     );
@@ -150,13 +160,11 @@ class _GoalCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     final hit = goal > 0 && done >= goal;
     final bonus = done - goal;
-    return Text(
+    return InfoChip(
       hit
           ? 'meta batida${bonus > 0 ? ' +$bonus' : ''} ✓'
           : '$done/$goal feitos',
-      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: hit ? FolegoColors.accent : null,
-          fontWeight: hit ? FontWeight.w600 : null),
+      tone: hit ? ChipTone.accent : ChipTone.neutral,
     );
   }
 }
@@ -193,8 +201,10 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
   Exercise get _chosen {
     final logged = widget.sets.firstOrNull?.exerciseId;
     final id = logged ?? _chosenId ?? item.exercise.id;
-    return item.options.firstWhere((e) => e.id == id,
-        orElse: () => item.exercise);
+    return item.options.firstWhere(
+      (e) => e.id == id,
+      orElse: () => item.exercise,
+    );
   }
 
   Future<void> _choose(Exercise picked) async {
@@ -217,8 +227,8 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
     final next = number < item.sets
         ? 'Próxima: série ${number + 1} de $total · ${ex.name}'
         : widget.nextName != null
-            ? 'Próximo exercício: ${widget.nextName}'
-            : 'Todos os exercícios da lista lançados.';
+        ? 'Próximo exercício: ${widget.nextName}'
+        : 'Todos os exercícios da lista lançados.';
     await ref
         .read(restTimerProvider.notifier)
         .start(item.restSec ?? 90, next: next);
@@ -240,13 +250,20 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
             unit: ex.unit,
           );
     final byNumber = {for (final s in widget.sets) s.number: s};
-    final maxLogged = widget.sets.fold(0, (m, s) => s.number > m ? s.number : m);
-    final rows = [item.sets + _extraSets, maxLogged].reduce((a, b) => a > b ? a : b);
+    final maxLogged = widget.sets.fold(
+      0,
+      (m, s) => s.number > m ? s.number : m,
+    );
+    final rows = [
+      item.sets + _extraSets,
+      maxLogged,
+    ].reduce((a, b) => a > b ? a : b);
     final done = widget.sets.length >= item.sets;
-    final lastByNumber = {for (final s in last?.sets ?? const <SetLog>[]) s.number: s};
+    final lastByNumber = {
+      for (final s in last?.sets ?? const <SetLog>[]) s.number: s,
+    };
 
     return AppCard(
-      color: done ? FolegoColors.surface : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -254,78 +271,80 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(18),
                 onTap: () => showExerciseImage(context, ex),
-                child: ExerciseImage(ex, size: 60),
+                child: ExerciseImage(ex, size: 72),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [
-                      Expanded(child: Text(ex.name, style: t.titleMedium)),
-                      if (done)
-                        const Icon(Icons.check_circle,
-                            color: FolegoColors.accent, size: 20,
-                            semanticLabel: 'Exercício feito'),
-                    ]),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            ex.name,
+                            style: t.titleLarge?.copyWith(fontSize: 20),
+                          ),
+                        ),
+                        if (done)
+                          const Icon(
+                            Icons.check_circle,
+                            color: FolegoColors.accent,
+                            size: 20,
+                            semanticLabel: 'Exercício feito',
+                          ),
+                      ],
+                    ),
                     if (isSub)
-                      Text('no lugar de ${item.exercise.name}',
-                          style: t.bodySmall
-                              ?.copyWith(color: FolegoColors.ember)),
-                    const SizedBox(height: 2),
+                      Text(
+                        'no lugar de ${item.exercise.name}',
+                        style: t.bodySmall?.copyWith(
+                          color: FolegoColors.accentStrong,
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Text('Meta', style: t.bodySmall),
                     Text(
                       [
                         item.prescription,
                         if (item.restSec != null)
                           'descanso ${_fmtRest(item.restSec!)}',
                       ].join(' · '),
-                      style: t.bodySmall,
+                      style: t.titleSmall?.copyWith(fontSize: 15),
                     ),
+                    if (advice?.nextLoadKg != null) ...[
+                      const SizedBox(height: 8),
+                      InfoChip(
+                        'Suba para ${fmtNum(advice!.nextLoadKg)} kg',
+                        icon: Icons.emoji_events_outlined,
+                        tone: ChipTone.ember,
+                      ),
+                    ],
                   ],
                 ),
               ),
             ],
           ),
           if (item.note != null) ...[
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(item.note!, style: t.bodySmall),
           ],
-          if (item.substitutes.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text('Faça este ou:', style: t.labelMedium),
-            const SizedBox(height: 4),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final o in item.options)
-                  ChoiceChip(
-                    key: ValueKey('opcao-${item.id}-${o.id}'),
-                    label: Text(o.name),
-                    avatar: ExerciseImage(o, size: 22),
-                    showCheckmark: false,
-                    visualDensity: VisualDensity.compact,
-                    selected: o.id == ex.id,
-                    onSelected: (_) => _choose(o),
-                  ),
-              ],
-            ),
+          if (advice != null) ...[
+            const SizedBox(height: 8),
+            Text(advice.message, style: t.bodySmall),
           ],
           const SizedBox(height: 8),
           Text(
             last == null
                 ? 'Primeira vez neste exercício.'
                 : 'Última (${fmtDateShort(last.date)}): '
-                    '${_fmtSession(last.sets, ex.unit)}',
-            style: t.bodySmall?.copyWith(color: FolegoColors.textSecondary),
+                      '${_fmtSession(last.sets, ex.unit)}',
+            style: t.bodySmall,
           ),
-          if (advice != null) ...[
-            const SizedBox(height: 4),
-            _AdviceLine(advice),
-          ],
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          const _SetHeader(),
           for (var n = 1; n <= rows; n++)
             _SetRow(
               key: ValueKey('set-${item.id}-${ex.id}-$n'),
@@ -333,12 +352,15 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
               unit: ex.unit,
               existing: byNumber[n],
               hint: byNumber[n] == null ? lastByNumber[n] : null,
+              lastRef: lastByNumber[n],
               suggestedLoad: advice?.nextLoadKg,
               timerTitle: ex.name,
               targetSec: (lastByNumber[n]?.reps ?? item.repsMin ?? 30).round(),
               onSave: (load, reps) async {
                 final isNew = byNumber[n] == null;
-                await ref.read(planRepositoryProvider).saveSet(
+                await ref
+                    .read(planRepositoryProvider)
+                    .saveSet(
                       date: widget.date,
                       planItemId: item.id,
                       exerciseId: ex.id!,
@@ -358,13 +380,63 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
             ),
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(Icons.add, size: 18),
-              label: const Text('Série extra'),
+            child: TextButton(
               onPressed: () => setState(() => _extraSets++),
+              child: const Text('+ Série extra'),
             ),
           ),
+          if (item.substitutes.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text('Faça este ou:', style: t.bodySmall),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final o in item.options)
+                  ChoiceChip(
+                    key: ValueKey('opcao-${item.id}-${o.id}'),
+                    label: Text(o.name),
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    selected: o.id == ex.id,
+                    onSelected: (_) => _choose(o),
+                  ),
+              ],
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// Cabeçalho da grade de séries: nº, carga, reps, última, ✓.
+class _SetHeader extends StatelessWidget {
+  const _SetHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    const style = TextStyle(
+      fontFamily: bodyFont,
+      fontSize: 11.5,
+      fontWeight: FontWeight.w600,
+      color: FolegoColors.textFaint,
+    );
+    return const ExcludeSemantics(
+      child: Padding(
+        padding: EdgeInsets.only(bottom: 4),
+        child: Row(
+          children: [
+            SizedBox(width: 34, child: Text('#', style: style)),
+            Expanded(flex: 4, child: Text('Carga', style: style)),
+            SizedBox(width: 6),
+            Expanded(flex: 4, child: Text('Reps', style: style)),
+            SizedBox(width: 6),
+            Expanded(flex: 3, child: Text('Última', style: style)),
+            SizedBox(width: 44),
+          ],
+        ),
       ),
     );
   }
@@ -380,44 +452,19 @@ String _fmtRest(int sec) {
 String _fmtSession(List<SetLog> sets, ExerciseUnit unit) {
   if (sets.isEmpty) return '–';
   final suffix = unit == ExerciseUnit.seconds ? ' s' : '';
-  final reps = sets.map((s) => '${fmtNum(s.reps, decimals: 0)}$suffix').join(' · ');
+  final reps = sets
+      .map((s) => '${fmtNum(s.reps, decimals: 0)}$suffix')
+      .join(' · ');
   final loads = sets.map((s) => s.loadKg).whereType<double>().toSet();
   if (loads.isEmpty) return reps;
   if (loads.length == 1) return '${fmtNum(loads.first)} kg × $reps';
   return sets
-      .map((s) => '${s.loadKg == null ? 'PC' : fmtNum(s.loadKg)}×'
-          '${fmtNum(s.reps, decimals: 0)}')
+      .map(
+        (s) =>
+            '${s.loadKg == null ? 'PC' : fmtNum(s.loadKg)}×'
+            '${fmtNum(s.reps, decimals: 0)}',
+      )
       .join(' · ');
-}
-
-class _AdviceLine extends StatelessWidget {
-  const _AdviceLine(this.advice);
-  final ProgressionAdvice advice;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: FolegoColors.accent.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          const Icon(Icons.trending_up, color: FolegoColors.accent, size: 20),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              advice.nextLoadKg == null
-                  ? advice.message
-                  : '${advice.message} Sugestão: ${fmtNum(advice.nextLoadKg)} kg.',
-              style: const TextStyle(color: FolegoColors.accent, fontSize: 13),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _SetRow extends StatefulWidget {
@@ -429,6 +476,7 @@ class _SetRow extends StatefulWidget {
     required this.onDelete,
     this.existing,
     this.hint,
+    this.lastRef,
     this.suggestedLoad,
     this.timerTitle = '',
     this.targetSec = 30,
@@ -444,6 +492,9 @@ class _SetRow extends StatefulWidget {
 
   /// Mesma série da última sessão (aparece como dica nos campos).
   final SetLog? hint;
+
+  /// Mesma série da última sessão (coluna "Última").
+  final SetLog? lastRef;
   final double? suggestedLoad;
   final Future<void> Function(double? load, double reps) onSave;
   final Future<void> Function() onDelete;
@@ -487,11 +538,15 @@ class _SetRowState extends State<_SetRow> {
 
   Future<void> _save() async {
     final hintLoad = widget.suggestedLoad ?? widget.hint?.loadKg;
-    final load = _load.text.trim().isEmpty ? hintLoad : parseDecimal(_load.text);
+    final load = _load.text.trim().isEmpty
+        ? hintLoad
+        : parseDecimal(_load.text);
     final reps = parseDecimal(_reps.text) ?? widget.hint?.reps;
     if (reps == null || reps <= 0) {
-      showMessage(context,
-          'Informe ${widget.unit == ExerciseUnit.seconds ? 'os segundos' : 'as repetições'} da série ${widget.number}.');
+      showMessage(
+        context,
+        'Informe ${widget.unit == ExerciseUnit.seconds ? 'os segundos' : 'as repetições'} da série ${widget.number}.',
+      );
       return;
     }
     if (load != null && load < 0) return;
@@ -506,8 +561,11 @@ class _SetRowState extends State<_SetRow> {
   }
 
   Future<void> _runTimer() async {
-    final secs = await showExecutionTimer(context,
-        title: widget.timerTitle, targetSec: widget.targetSec);
+    final secs = await showExecutionTimer(
+      context,
+      title: widget.timerTitle,
+      targetSec: widget.targetSec,
+    );
     if (secs == null || !mounted) return;
     setState(() {
       _reps.text = '$secs';
@@ -521,62 +579,123 @@ class _SetRowState extends State<_SetRow> {
     final saved = widget.existing != null && !_dirty;
     final hintLoad = widget.suggestedLoad ?? widget.hint?.loadKg;
     final secs = widget.unit == ExerciseUnit.seconds;
+    final fieldBg = saved ? FolegoColors.accentSoft : FolegoColors.surfaceHigh;
+    final fieldFg = saved ? FolegoColors.accentStrong : FolegoColors.text;
+    final ref = widget.lastRef;
+    final refText = ref == null
+        ? '–'
+        : secs
+        ? '${fmtNum(ref.reps, decimals: 0)} s'
+        : ref.loadKg == null
+        ? fmtNum(ref.reps, decimals: 0)
+        : '${fmtNum(ref.loadKg)}×${fmtNum(ref.reps, decimals: 0)}';
 
-    InputDecoration deco(String label, String? hint, String suffix,
-            {Widget? action}) =>
-        InputDecoration(
-          labelText: label,
-          hintText: hint,
-          suffixText: action == null ? suffix : null,
-          suffixIcon: action,
-          suffixIconConstraints:
-              const BoxConstraints(minWidth: 36, minHeight: 36),
-          floatingLabelBehavior: FloatingLabelBehavior.always,
-          hintStyle: TextStyle(
-              color: FolegoColors.textSecondary.withValues(alpha: 0.55)),
-          isDense: true,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        );
+    InputDecoration deco(
+      String? hint,
+      String suffix, {
+      Widget? action,
+    }) => InputDecoration(
+      hintText: hint,
+      suffixText: action == null && suffix.isNotEmpty ? suffix : null,
+      suffixIcon: action,
+      suffixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      filled: true,
+      fillColor: fieldBg,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(11),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(11),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(11),
+        borderSide: const BorderSide(color: FolegoColors.accent, width: 1.5),
+      ),
+      hintStyle: numberStyle(17, color: FolegoColors.textFaint),
+      suffixStyle: const TextStyle(
+        fontFamily: bodyFont,
+        fontSize: 12,
+        color: FolegoColors.textSecondary,
+      ),
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+    );
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
           SizedBox(
-            width: 28,
-            child: Text('${widget.number}',
-                style: numberStyle(18,
+            width: 34,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                width: 26,
+                height: 26,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: saved
+                      ? FolegoColors.accentSoft
+                      : FolegoColors.surfaceHigh,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '${widget.number}',
+                  style: TextStyle(
+                    fontFamily: bodyFont,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    fontFeatures: tabular,
                     color: saved
-                        ? FolegoColors.accent
-                        : FolegoColors.textSecondary)),
-          ),
-          Expanded(
-            child: TextField(
-              key: Key('carga-${widget.number}'),
-              controller: _load,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))
-              ],
-              textInputAction: TextInputAction.next,
-              style: const TextStyle(fontFeatures: tabular),
-              decoration: deco('Carga',
-                  hintLoad == null ? '–' : numToField(hintLoad), 'kg'),
-              onChanged: (_) => setState(() => _dirty = true),
+                        ? FolegoColors.accentStrong
+                        : FolegoColors.textSecondary,
+                  ),
+                ),
+              ),
             ),
           ),
-          const SizedBox(width: 8),
           Expanded(
-            child: TextField(
-              key: Key('reps-${widget.number}'),
-              controller: _reps,
-              keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              textInputAction: TextInputAction.done,
-              style: const TextStyle(fontFeatures: tabular),
-              decoration: deco(secs ? 'Tempo' : 'Reps',
+            flex: 4,
+            child: Semantics(
+              label: 'Carga da série ${widget.number}, em kg',
+              child: TextField(
+                key: Key('carga-${widget.number}'),
+                controller: _load,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                ],
+                textInputAction: TextInputAction.next,
+                textAlign: TextAlign.center,
+                style: numberStyle(17, color: fieldFg),
+                decoration: deco(
+                  hintLoad == null ? '–' : numToField(hintLoad),
+                  '',
+                ),
+                onChanged: (_) => setState(() => _dirty = true),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            flex: 4,
+            child: Semantics(
+              label: secs
+                  ? 'Tempo da série ${widget.number}, em segundos'
+                  : 'Repetições da série ${widget.number}',
+              child: TextField(
+                key: Key('reps-${widget.number}'),
+                controller: _reps,
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                textInputAction: TextInputAction.done,
+                textAlign: TextAlign.center,
+                style: numberStyle(17, color: fieldFg),
+                decoration: deco(
                   widget.hint == null ? null : numToField(widget.hint!.reps),
                   secs ? 's' : '',
                   action: secs
@@ -585,35 +704,85 @@ class _SetRowState extends State<_SetRow> {
                           tooltip: 'Cronometrar série ${widget.number}',
                           visualDensity: VisualDensity.compact,
                           padding: EdgeInsets.zero,
-                          icon: const Icon(Icons.play_circle_fill,
-                              color: FolegoColors.accent),
+                          icon: const Icon(
+                            Icons.play_circle_fill,
+                            color: FolegoColors.accent,
+                          ),
                           onPressed: _runTimer,
                         )
-                      : null),
-              onChanged: (_) => setState(() => _dirty = true),
-              onSubmitted: (_) => _save(),
+                      : null,
+                ),
+                onChanged: (_) => setState(() => _dirty = true),
+                onSubmitted: (_) => _save(),
+              ),
             ),
           ),
-          const SizedBox(width: 4),
-          IconButton(
-            tooltip: saved
-                ? 'Série ${widget.number} lançada (segure para apagar)'
-                : 'Lançar série ${widget.number}',
-            icon: Icon(saved ? Icons.check_circle : Icons.check_circle_outline,
-                color: saved ? FolegoColors.accent : FolegoColors.textSecondary),
-            onPressed: _save,
-            onLongPress: widget.existing == null
-                ? null
-                : () async {
-                    await widget.onDelete();
-                    if (mounted) {
-                      setState(() {
-                        _dirty = false;
-                        _load.clear();
-                        _reps.clear();
-                      });
-                    }
-                  },
+          const SizedBox(width: 6),
+          Expanded(
+            flex: 3,
+            child: Semantics(
+              label: ref == null
+                  ? 'Sem referência da última vez'
+                  : 'Última vez: $refText',
+              excludeSemantics: true,
+              child: Container(
+                height: 40,
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  color: FolegoColors.surfaceHigh,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    refText,
+                    style: const TextStyle(
+                      fontFamily: bodyFont,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFeatures: tabular,
+                      color: FolegoColors.textFaint,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 44,
+            child: Tooltip(
+              message: saved
+                  ? 'Série ${widget.number} lançada (segure para apagar)'
+                  : 'Lançar série ${widget.number}',
+              child: Semantics(
+                button: true,
+                label: saved
+                    ? 'Série ${widget.number} lançada (segure para apagar)'
+                    : 'Lançar série ${widget.number}',
+                excludeSemantics: true,
+                child: InkResponse(
+                  radius: 24,
+                  onTap: _save,
+                  onLongPress: widget.existing == null
+                      ? null
+                      : () async {
+                          await widget.onDelete();
+                          if (mounted) {
+                            setState(() {
+                              _dirty = false;
+                              _load.clear();
+                              _reps.clear();
+                            });
+                          }
+                        },
+                  child: SizedBox(
+                    height: 48,
+                    child: Center(child: SquareCheck(checked: saved)),
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),

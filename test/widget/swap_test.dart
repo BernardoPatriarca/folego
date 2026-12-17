@@ -24,7 +24,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('troca-3')));
     await settle(tester);
     expect(find.byKey(const Key('troca-inversa')), findsOneWidget);
-    await tester.tap(find.text('Trocar'));
+    await tester.tap(find.text('Trocar').last);
     await settle(tester);
 
     expect(await repo.swapFor(monday), 3);
@@ -48,7 +48,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('troca-1')));
     await settle(tester);
-    await tester.tap(find.text('Trocar'));
+    await tester.tap(find.text('Trocar').last);
     await settle(tester);
     expect(await repo.swapFor(monday), isNull);
     expect(await repo.swapFor(wednesday), isNull);

@@ -335,7 +335,7 @@ class BigStat extends StatelessWidget {
                 ),
                 if (unit != null && unit!.isNotEmpty)
                   TextSpan(
-                    text: ' $unit',
+                    text: unit == '%' ? '%' : ' $unit', // "60%" colado
                     style: numberStyle(
                       size >= 30 ? 16 : size * 0.5,
                       color: FolegoColors.textSecondary,

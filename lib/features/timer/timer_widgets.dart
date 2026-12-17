@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/common.dart';
 import 'timer_alerts.dart';
 import 'workout_timer.dart';
 
@@ -16,7 +17,7 @@ String fmtClock(Duration d) {
   return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
 }
 
-/// Rodapé "DESCANSO 1:12 [−15s] [+15s] [Pular]".
+/// Rodapé em brasa: "Descanso 1:12 [−15] [+15] [Pular]".
 class RestBar extends ConsumerStatefulWidget {
   const RestBar({super.key});
 
@@ -56,34 +57,80 @@ class _RestBarState extends ConsumerState<RestBar> {
     final left = s.remaining(now);
     final done = s.rung || left <= Duration.zero;
     final notifier = ref.read(restTimerProvider.notifier);
-    final fg = done ? FolegoColors.background : FolegoColors.text;
     final progress = s.total.inMilliseconds <= 0
         ? 1.0
         : 1 - left.inMilliseconds / s.total.inMilliseconds;
+    // Terminou: vira um aviso em ar ("Bora, próxima série!"). Correndo: brasa.
+    final fg = done ? FolegoColors.onAccent : FolegoColors.ember;
 
-    Widget btn(String label, VoidCallback onTap, {String? semantics}) =>
+    Widget small(String label, VoidCallback onTap, {String? semantics}) =>
         Padding(
-          padding: const EdgeInsets.only(left: 4),
-          child: OutlinedButton(
+          padding: const EdgeInsets.only(left: 6),
+          child: TextButton(
             onPressed: onTap,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: fg,
-              side: BorderSide(color: fg.withValues(alpha: 0.4)),
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              minimumSize: const Size(40, 40),
+            style: TextButton.styleFrom(
+              backgroundColor: FolegoColors.ember.withValues(alpha: 0.15),
+              foregroundColor: FolegoColors.ember,
+              minimumSize: const Size(44, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              textStyle: const TextStyle(
+                fontFamily: bodyFont,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                fontFeatures: tabular,
+              ),
             ),
             child: Text(label, semanticsLabel: semantics),
           ),
         );
 
-    return Material(
-      color: done ? FolegoColors.accent : FolegoColors.surfaceHigh,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
+    Widget solid(
+      String label,
+      VoidCallback onTap,
+      Color bg, {
+      Color fg = FolegoColors.onAccent,
+    }) => Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: FilledButton(
+        onPressed: onTap,
+        style: FilledButton.styleFrom(
+          backgroundColor: bg,
+          foregroundColor: fg,
+          minimumSize: const Size(48, 40),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          textStyle: const TextStyle(
+            fontFamily: bodyFont,
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        child: Text(label),
+      ),
+    );
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          decoration: BoxDecoration(
+            color: done ? FolegoColors.accent : FolegoColors.emberSoft,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: done
+                  ? FolegoColors.accent
+                  : FolegoColors.ember.withValues(alpha: 0.35),
+            ),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -91,71 +138,92 @@ class _RestBarState extends ConsumerState<RestBar> {
               Row(
                 children: [
                   Expanded(
+                    flex: 2,
                     child: done
                         ? Text(
                             'Bora, próxima série!',
                             style: numberStyle(22, color: fg),
                           )
-                        : FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.baseline,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Text(
-                                  'Descanso ',
-                                  style: TextStyle(
-                                    color: fg.withValues(alpha: 0.7),
-                                    fontSize: 12,
-                                    letterSpacing: 1,
-                                  ),
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text(
+                                'Descanso',
+                                style: TextStyle(
+                                  fontFamily: bodyFont,
+                                  color: FolegoColors.ember,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w500,
                                 ),
-                                Text(
+                              ),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
                                   fmtClock(left),
                                   key: const Key('descanso-tempo'),
-                                  style: numberStyle(32, color: fg),
+                                  style: numberStyle(30, color: fg),
                                 ),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(height: 6),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(2),
+                                child: LinearProgressIndicator(
+                                  value: progress.clamp(0.0, 1.0),
+                                  minHeight: 4,
+                                  color: FolegoColors.ember,
+                                  backgroundColor: FolegoColors.ember
+                                      .withValues(alpha: 0.2),
+                                ),
+                              ),
+                            ],
                           ),
                   ),
                   if (done)
-                    btn('OK', notifier.stop)
-                  else ...[
-                    btn(
-                      '−15',
-                      () => notifier.adjust(-15),
-                      semantics: 'Menos 15 segundos',
+                    solid(
+                      'OK',
+                      notifier.stop,
+                      FolegoColors.background,
+                      fg: FolegoColors.text,
+                    )
+                  else
+                    // Em telas estreitas os botões encolhem em vez de vazar.
+                    Flexible(
+                      flex: 3,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            small(
+                              '−15',
+                              () => notifier.adjust(-15),
+                              semantics: 'Menos 15 segundos',
+                            ),
+                            small(
+                              '+15',
+                              () => notifier.adjust(15),
+                              semantics: 'Mais 15 segundos',
+                            ),
+                            solid('Pular', notifier.stop, FolegoColors.ember),
+                          ],
+                        ),
+                      ),
                     ),
-                    btn(
-                      '+15',
-                      () => notifier.adjust(15),
-                      semantics: 'Mais 15 segundos',
-                    ),
-                    btn('Pular', notifier.stop),
-                  ],
                 ],
               ),
-              if (!done) ...[
-                const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: progress.clamp(0.0, 1.0),
-                    minHeight: 4,
-                    color: FolegoColors.accent,
-                    backgroundColor: FolegoColors.surface,
-                  ),
-                ),
-              ],
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
               Text(
                 s.next,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: fg.withValues(alpha: done ? 0.9 : 0.75),
+                  fontFamily: bodyFont,
+                  color: done
+                      ? FolegoColors.onAccent
+                      : FolegoColors.textSecondary,
                   fontSize: 13,
                 ),
               ),
@@ -311,7 +379,7 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: screenAppBar(title: widget.title),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -331,7 +399,12 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
   }
 
   Widget _setup(TextTheme t) {
-    Widget adj(String label, int delta) => OutlinedButton(
+    Widget adj(String label, int delta) => FilledButton.tonal(
+      style: FilledButton.styleFrom(
+        backgroundColor: FolegoColors.surfaceHigh,
+        foregroundColor: FolegoColors.text,
+        minimumSize: const Size(64, 48),
+      ),
       onPressed: () =>
           setState(() => _target = (_target + delta).clamp(5, 3600)),
       child: Text(label),
@@ -389,7 +462,8 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
               child: CustomPaint(
                 painter: _RingPainter(
                   progress: _target == 0 ? 1 : e / _target,
-                  hit: hit,
+                  // Brasa nos últimos 3 s antes do alvo.
+                  ending: !hit && _target - e <= 3,
                 ),
                 child: Center(
                   child: Column(
@@ -431,9 +505,9 @@ class _ExecutionTimerState extends ConsumerState<ExecutionTimerPage> {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress, required this.hit});
+  _RingPainter({required this.progress, required this.ending});
   final double progress;
-  final bool hit;
+  final bool ending;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -445,12 +519,12 @@ class _RingPainter extends CustomPainter {
       size.height - stroke,
     );
     final base = Paint()
-      ..color = FolegoColors.surfaceHigh
+      ..color = FolegoColors.surfaceHighest
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke;
     canvas.drawArc(rect, 0, 2 * math.pi, false, base);
     final fg = Paint()
-      ..color = hit ? FolegoColors.accent : FolegoColors.ember
+      ..color = ending ? FolegoColors.ember : FolegoColors.accent
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = stroke;
@@ -465,7 +539,7 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.progress != progress || old.hit != hit;
+      old.progress != progress || old.ending != ending;
 }
 
 /// Mais › Cronômetro: descanso automático, som e vibração.
@@ -481,7 +555,7 @@ class TimerSettingsPage extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cronômetro')),
+      appBar: screenAppBar(title: 'Cronômetro'),
       body: SafeArea(
         child: s == null
             ? const Center(child: CircularProgressIndicator())
