@@ -457,7 +457,7 @@ def _pullup(assisted=False):
     if assisted:
         k = j['ankle']
         p.line([pt(96, 20), pt(k[0] - 2, k[1] + 6), pt(k[0] + 8, k[1] + 6), pt(106, 20)],
-               '#FF8A3D', 3)
+               '#F27C4A', 3)
     p.arrow([pt(132, 84), pt(132, 58)])
     return p
 
@@ -879,7 +879,7 @@ def _band_walk():
     p = Pic()
     j = p.front_fig(100, 118, 72, wr_r=pt(120, 108), an_r=pt(136, 178), eb=1, kb=-1)
     kr, kl = j['knee_r'], j['knee_l']
-    p.line([kl, kr], '#FF8A3D', 4, layer='front')
+    p.line([kl, kr], '#F27C4A', 4, layer='front')
     p.arrow([pt(150, 40), pt(184, 40)])
     return p
 

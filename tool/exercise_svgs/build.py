@@ -30,10 +30,10 @@ def main():
             f'<figure><div class="pic"><img src="file://{OUT}/{k}.svg"></div>'
             f'<figcaption>{k}</figcaption></figure>' for k in REGISTRY)
         html = f'''<html><head><style>
-body {{ background:#12161C; color:#A9B3BF; font:11px sans-serif; margin:12px;
+body {{ background:#0D0F12; color:#98A2AE; font:11px sans-serif; margin:12px;
   display:grid; grid-template-columns:repeat(8, 150px); gap:10px; }}
 figure {{ margin:0; }}
-.pic {{ width:150px; height:150px; background:#2A333F; border-radius:30px;
+.pic {{ width:150px; height:150px; background:#1E2229; border-radius:30px;
   overflow:hidden; }}
 img {{ width:150px; height:150px; }}
 figcaption {{ margin-top:3px; text-align:center; }}

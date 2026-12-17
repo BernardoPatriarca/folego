@@ -131,4 +131,4 @@ então as telas se atualizam sozinhas.
 - **Massa muscular** em % (`massa_muscular_pct`, schema v2), como na
   avaliação da academia; o campo em kg continua opcional. **Resíduos (%)**
   = 100 − gordura% − massa muscular% é calculado, nunca gravado.
-- **Fontes** Oswald e Rubik empacotadas em `assets/fonts/` (OFL 1.1).
+- **Fontes** Barlow Semi Condensed (títulos e números) e Barlow (texto) empacotadas em `assets/fonts/` (OFL 1.1).

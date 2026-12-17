@@ -6,7 +6,7 @@ from core import EQ, EQD, EQF, FL, LIME, Pic, angle, lerp, polar, pt
 from poses import (REGISTRY, _front_seated, _lying_press, _mat, ex,
                    register)
 
-BAND = '#FF8A3D'
+BAND = '#F27C4A'
 
 
 # =====================================================================

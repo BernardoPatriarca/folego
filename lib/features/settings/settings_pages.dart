@@ -1,6 +1,7 @@
 // Configurações: regra de ouro, semana/cardio, perfil e sobre.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
@@ -298,7 +299,12 @@ class AboutPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Icon(Icons.bolt, size: 72, color: FolegoColors.lime),
+            Center(
+              child: ExcludeSemantics(
+                child: SvgPicture.asset('assets/branding/icon.svg',
+                    width: 72, height: 72),
+              ),
+            ),
             const SizedBox(height: 8),
             Text('FÔLEGO', textAlign: TextAlign.center, style: t.displaySmall),
             Text('O Lastro do seu corpo · versão $version',
@@ -326,7 +332,7 @@ class AboutPage extends StatelessWidget {
               ),
             const HealthDisclaimer(),
             const SizedBox(height: 8),
-            Text('Fontes Oswald e Rubik sob a SIL Open Font License 1.1.',
+            Text('Fontes Barlow e Barlow Semi Condensed sob a SIL Open Font License 1.1.',
                 style: t.bodySmall),
             const SizedBox(height: 8),
             TextButton(

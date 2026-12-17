@@ -7,13 +7,13 @@ para baixo. Ângulos em graus: 0 = direita, 90 = para baixo, -90 = para cima.
 import math
 
 # Paleta (tema escuro do app).
-LIME = '#C6F432'      # corpo (lado de perto)
-DIM = '#7E9628'       # membros do lado de longe
-EQ = '#A9B3BF'        # contorno de equipamento
-EQF = '#3E4A59'       # preenchimento de equipamento
-EQD = '#56657A'       # estofado / partes médias
-ACC = '#FF8A3D'       # seta de movimento
-FLOOR = '#323C49'
+LIME = '#A9D2F5'      # corpo (lado de perto)
+DIM = '#5F8FBF'       # membros do lado de longe
+EQ = '#98A2AE'        # contorno de equipamento
+EQF = '#353B45'       # preenchimento de equipamento
+EQD = '#5F6873'       # estofado / partes médias
+ACC = '#F27C4A'       # seta de movimento
+FLOOR = '#272C34'
 
 # Proporções do boneco.
 T = 48     # quadril -> ombro
