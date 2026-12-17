@@ -25,18 +25,24 @@ class CardioDayCard extends ConsumerWidget {
           if (list.isEmpty)
             const Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('Nenhum cardio hoje. Copie os números do relógio '
-                  'depois do treino.',
-                  style: TextStyle(color: FolegoColors.textSecondary)),
+              child: Text(
+                'Nenhum cardio hoje. Copie os números do relógio '
+                'depois do treino.',
+                style: TextStyle(color: FolegoColors.textSecondary),
+              ),
             )
           else ...[
-            Text('${fmtMinutes(total)} no total',
-                style: numberStyle(22, color: FolegoColors.accent)),
+            Text('${fmtMinutes(total)} no total', style: numberStyle(26)),
             const SizedBox(height: 4),
             for (final c in list) _CardioLine(c),
           ],
           const SizedBox(height: 4),
-          OutlinedButton.icon(
+          FilledButton.tonalIcon(
+            style: FilledButton.styleFrom(
+              backgroundColor: FolegoColors.surfaceHighest,
+              foregroundColor: FolegoColors.text,
+              minimumSize: const Size(48, 48),
+            ),
             icon: const Icon(Icons.directions_run),
             label: const Text('Lançar cardio'),
             onPressed: () => context.push('/cardio', extra: date),
@@ -58,23 +64,47 @@ class _CardioLine extends ConsumerWidget {
       fmtMinutes(s.durationMin),
       if (s.distanceKm != null) '${fmtNum(s.distanceKm, decimals: 2)} km',
       if (s.kcal != null) '${fmtNum(s.kcal, decimals: 0)} kcal',
-      if (s.avgHr != null) 'FC ${s.avgHr}${s.maxHr != null ? '/${s.maxHr}' : ''}',
+      if (s.avgHr != null)
+        'FC ${s.avgHr}${s.maxHr != null ? '/${s.maxHr}' : ''}',
       if (s.steps != null) '${fmtNum(s.steps, decimals: 0)} passos',
     ].join(' · ');
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.monitor_heart_outlined),
+      leading: Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          color: FolegoColors.surfaceHigh,
+          borderRadius: BorderRadius.circular(13),
+        ),
+        child: const Icon(
+          Icons.monitor_heart_outlined,
+          color: FolegoColors.accent,
+        ),
+      ),
       title: Text(capitalize(s.type)),
-      subtitle: Text(details),
+      subtitle: Text(
+        details,
+        style: const TextStyle(
+          fontFamily: headingFont,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          fontFeatures: tabular,
+          color: FolegoColors.textSecondary,
+        ),
+      ),
       onTap: () => context.push('/cardio/editar', extra: view),
       trailing: IconButton(
         tooltip: 'Excluir cardio',
         icon: const Icon(Icons.delete_outline),
         onPressed: () async {
-          final ok = await confirmDialog(context,
-              title: 'Excluir cardio?',
-              message: '${capitalize(s.type)} de ${fmtMinutes(s.durationMin)} '
-                  'será apagado.');
+          final ok = await confirmDialog(
+            context,
+            title: 'Excluir cardio?',
+            message:
+                '${capitalize(s.type)} de ${fmtMinutes(s.durationMin)} '
+                'será apagado.',
+          );
           if (!ok) return;
           final repo = ref.read(cardioRepositoryProvider);
           final row = await repo.delete(s.id!);

@@ -66,14 +66,30 @@ class CardioFormState extends ConsumerState<CardioForm> {
 
   @override
   void dispose() {
-    for (final c in [_duration, _kcal, _avgHr, _maxHr, _distance, _steps, _note]) {
+    for (final c in [
+      _duration,
+      _kcal,
+      _avgHr,
+      _maxHr,
+      _distance,
+      _steps,
+      _note,
+    ]) {
       c.dispose();
     }
     super.dispose();
   }
 
   void _clear() {
-    for (final c in [_duration, _kcal, _avgHr, _maxHr, _distance, _steps, _note]) {
+    for (final c in [
+      _duration,
+      _kcal,
+      _avgHr,
+      _maxHr,
+      _distance,
+      _steps,
+      _note,
+    ]) {
       c.clear();
     }
     setState(() => _type = null);
@@ -104,10 +120,11 @@ class CardioFormState extends ConsumerState<CardioForm> {
     if (!mounted) return;
     setState(() => _saving = false);
     showMessage(
-        context,
-        '${capitalize(session.type)} · ${fmtMinutes(session.durationMin)} '
-        'lançado em ${fmtDateShort(_date)}.',
-        icon: Icons.check_circle);
+      context,
+      '${capitalize(session.type)} · ${fmtMinutes(session.durationMin)} '
+      'lançado em ${fmtDateShort(_date)}.',
+      icon: Icons.check_circle,
+    );
     if (widget.existing == null) _clear();
     widget.onSaved?.call();
   }
@@ -127,107 +144,134 @@ class CardioFormState extends ConsumerState<CardioForm> {
             Align(
               alignment: Alignment.centerLeft,
               child: DateButton(
-                  date: _date,
-                  lastDate: ref.read(todayProvider),
-                  onChanged: setDate),
+                date: _date,
+                lastDate: ref.read(todayProvider),
+                onChanged: setDate,
+              ),
             ),
             const SizedBox(height: 16),
           ],
-          Text('Tipo', style: t.labelLarge),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final type in cardioTypes)
-                ChoiceChip(
-                  label: Text(capitalize(type)),
-                  selected: _type == type,
-                  onSelected: (_) => setState(() {
-                    _type = type;
-                    _typeError = false;
-                  }),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Tipo', style: t.bodySmall),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final type in cardioTypes)
+                      ChoiceChip(
+                        label: Text(capitalize(type)),
+                        showCheckmark: false,
+                        selected: _type == type,
+                        onSelected: (_) => setState(() {
+                          _type = type;
+                          _typeError = false;
+                        }),
+                      ),
+                  ],
                 ),
-            ],
-          ),
-          if (_typeError)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: WarningLine('Escolha o tipo de cardio'),
+                if (_typeError)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: WarningLine('Escolha o tipo de cardio'),
+                  ),
+              ],
             ),
+          ),
+          const SizedBox(height: 12),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                NumberField(
+                  controller: _duration,
+                  label: 'Duração *',
+                  suffix: 'min',
+                  validator: (v) => validateNumber(
+                    v,
+                    required: true,
+                    min: 1,
+                    max: 1440,
+                    unit: 'min',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: NumberField(
+                        controller: _kcal,
+                        label: 'Calorias',
+                        suffix: 'kcal',
+                        validator: (v) => validateNumber(v, max: 20000),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: NumberField(
+                        controller: _distance,
+                        label: 'Distância',
+                        suffix: 'km',
+                        validator: (v) => validateNumber(v, max: 1000),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: NumberField(
+                        controller: _avgHr,
+                        label: 'FC média',
+                        suffix: 'bpm',
+                        decimal: false,
+                        validator: _hr,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: NumberField(
+                        controller: _maxHr,
+                        label: 'FC máx.',
+                        suffix: 'bpm',
+                        decimal: false,
+                        validator: (v) {
+                          final e = _hr(v);
+                          if (e != null) return e;
+                          final max = parseDecimal(v),
+                              avg = parseDecimal(_avgHr.text);
+                          if (max != null && avg != null && max < avg) {
+                            return 'Menor que a média';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                NumberField(
+                  controller: _steps,
+                  label: 'Passos',
+                  decimal: false,
+                  validator: (v) =>
+                      validateNumber(v, max: 200000, integer: true),
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _note,
+                  decoration: const InputDecoration(labelText: 'Observação'),
+                  maxLines: 2,
+                  textCapitalization: TextCapitalization.sentences,
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 16),
-          NumberField(
-            controller: _duration,
-            label: 'Duração *',
-            suffix: 'min',
-            validator: (v) =>
-                validateNumber(v, required: true, min: 1, max: 1440, unit: 'min'),
-          ),
-          const SizedBox(height: 12),
-          Row(children: [
-            Expanded(
-              child: NumberField(
-                controller: _kcal,
-                label: 'Calorias',
-                suffix: 'kcal',
-                validator: (v) => validateNumber(v, max: 20000),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: NumberField(
-                controller: _distance,
-                label: 'Distância',
-                suffix: 'km',
-                validator: (v) => validateNumber(v, max: 1000),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 12),
-          Row(children: [
-            Expanded(
-              child: NumberField(
-                controller: _avgHr,
-                label: 'FC média',
-                suffix: 'bpm',
-                decimal: false,
-                validator: _hr,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: NumberField(
-                controller: _maxHr,
-                label: 'FC máx.',
-                suffix: 'bpm',
-                decimal: false,
-                validator: (v) {
-                  final e = _hr(v);
-                  if (e != null) return e;
-                  final max = parseDecimal(v), avg = parseDecimal(_avgHr.text);
-                  if (max != null && avg != null && max < avg) {
-                    return 'Menor que a média';
-                  }
-                  return null;
-                },
-              ),
-            ),
-          ]),
-          const SizedBox(height: 12),
-          NumberField(
-            controller: _steps,
-            label: 'Passos',
-            decimal: false,
-            validator: (v) => validateNumber(v, max: 200000, integer: true),
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _note,
-            decoration: const InputDecoration(labelText: 'Observação'),
-            maxLines: 2,
-            textCapitalization: TextCapitalization.sentences,
-          ),
-          const SizedBox(height: 20),
           FilledButton.icon(
             icon: const Icon(Icons.check),
             onPressed: _saving ? null : _save,
@@ -248,11 +292,12 @@ class CardioFormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          title: Text(existing == null ? 'Lançar cardio' : 'Editar cardio')),
+      appBar: screenAppBar(
+        title: existing == null ? 'Lançar cardio' : 'Editar cardio',
+      ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
             CardioForm(
               existing: existing,

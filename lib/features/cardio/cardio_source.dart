@@ -32,15 +32,15 @@ class CardioSample {
   final String? sourceId;
 
   CardioSession toSession() => CardioSession(
-        dayId: 0,
-        type: type,
-        durationMin: durationMin,
-        kcal: kcal,
-        avgHr: avgHr,
-        maxHr: maxHr,
-        distanceKm: distanceKm,
-        steps: steps,
-      );
+    dayId: 0,
+    type: type,
+    durationMin: durationMin,
+    kcal: kcal,
+    avgHr: avgHr,
+    maxHr: maxHr,
+    distanceKm: distanceKm,
+    steps: steps,
+  );
 }
 
 abstract interface class CardioSource {

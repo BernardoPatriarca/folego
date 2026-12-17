@@ -584,7 +584,8 @@ class NumberField extends StatelessWidget {
           decimal ? RegExp(r'[0-9.,]') : RegExp(r'[0-9]'),
         ),
       ],
-      style: const TextStyle(fontFeatures: tabular),
+      // Números em Barlow Semi Condensed, algarismos tabulares.
+      style: numberStyle(18, weight: FontWeight.w500),
       decoration: InputDecoration(
         labelText: label,
         suffixText: suffix,

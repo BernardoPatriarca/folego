@@ -11,6 +11,7 @@ import '../../core/widgets/common.dart';
 import '../../domain/models.dart';
 import '../../domain/numbers.dart';
 import '../cardio/cardio_form.dart';
+import '../plan/exercise_image.dart';
 import 'log_request.dart';
 
 class LogPage extends ConsumerStatefulWidget {
@@ -103,21 +104,30 @@ class _LogPageState extends ConsumerState<LogPage> {
       return;
     }
     setState(() => _saving = true);
-    final r = await ref.read(workoutRepositoryProvider).logDone(
-        date: _date, exerciseId: exercise.id!, done: v, effort: _effort);
+    final r = await ref
+        .read(workoutRepositoryProvider)
+        .logDone(
+          date: _date,
+          exerciseId: exercise.id!,
+          done: v,
+          effort: _effort,
+        );
     ref.bumpData();
     if (!mounted) return;
     setState(() => _saving = false);
     if (r.isRecord) {
-      showMessage(context,
-          'Novo recorde: ${exercise.name.toLowerCase()} ${fmtExercise(v, exercise.unit).replaceAll(' s', 's')}',
-          icon: Icons.emoji_events);
+      showMessage(
+        context,
+        'Novo recorde: ${exercise.name.toLowerCase()} ${fmtExercise(v, exercise.unit).replaceAll(' s', 's')}',
+        icon: Icons.emoji_events,
+      );
     } else {
       showMessage(
-          context,
-          '${exercise.name}: ${fmtExercise(v, exercise.unit)} lançado '
-          'em ${fmtDateShort(_date)}.',
-          icon: Icons.check_circle);
+        context,
+        '${exercise.name}: ${fmtExercise(v, exercise.unit)} lançado '
+        'em ${fmtDateShort(_date)}.',
+        icon: Icons.check_circle,
+      );
     }
   }
 
@@ -128,36 +138,61 @@ class _LogPageState extends ConsumerState<LogPage> {
     });
     final today = ref.watch(todayProvider);
     return Scaffold(
-      appBar: screenAppBar(title: 'Lançar'),
+      appBar: screenAppBar(
+        title: 'Lançar',
+        actions: [
+          // Chip do dia: abre o seletor de data (mesmo limite de antes).
+          Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: TextButton(
+              key: const Key('dia-lancamento'),
+              onPressed: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: _date,
+                  firstDate: DateTime(1900),
+                  lastDate: today,
+                );
+                if (picked != null) _changeDate(picked);
+              },
+              style: TextButton.styleFrom(
+                backgroundColor: FolegoColors.surfaceHigh,
+                foregroundColor: FolegoColors.textSecondary,
+                minimumSize: const Size(48, 36),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                tapTargetSize: MaterialTapTargetSize.padded,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                textStyle: const TextStyle(
+                  fontFamily: bodyFont,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              child: Text(
+                _date == today ? 'Hoje' : fmtDateShort(_date),
+                semanticsLabel: 'Dia do lançamento: ${fmtDate(_date)}',
+              ),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
             SegmentedButton<bool>(
               segments: const [
-                ButtonSegment(
-                    value: false,
-                    icon: Icon(Icons.fitness_center),
-                    label: Text('Força')),
-                ButtonSegment(
-                    value: true,
-                    icon: Icon(Icons.directions_run),
-                    label: Text('Cardio')),
+                ButtonSegment(value: false, label: Text('Força')),
+                ButtonSegment(value: true, label: Text('Cardio')),
               ],
+              showSelectedIcon: false,
+              expandedInsets: EdgeInsets.zero,
               selected: {_cardio},
               onSelectionChanged: (s) => setState(() => _cardio = s.first),
             ),
             const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: DateButton(
-                date: _date,
-                label: _date == today ? 'Hoje' : 'Dia',
-                lastDate: today,
-                onChanged: _changeDate,
-              ),
-            ),
-            const SizedBox(height: 16),
             if (_cardio)
               CardioForm(key: _cardioKey, initialDate: _date, showDate: false)
             else
@@ -183,117 +218,169 @@ class _LogPageState extends ConsumerState<LogPage> {
 
     if (exercises.isEmpty) {
       return const EmptyState(
-          icon: Icons.fitness_center,
-          message: 'Nenhum exercício ativo. Ative em Mais › Exercícios.');
+        icon: Icons.fitness_center,
+        message: 'Nenhum exercício ativo. Ative em Mais › Exercícios.',
+      );
     }
 
+    final isToday = _date == ref.read(todayProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Exercício', style: t.labelLarge),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final e in ordered)
-              ChoiceChip(
-                label: Text(goalByExercise[e.id] == null
-                    ? e.name
-                    : '${e.name} · ${fmtNum(goalByExercise[e.id]!.goal.target, decimals: 0)}'),
-                avatar: goalByExercise[e.id]?.goal.isLogged == true
-                    ? const Icon(Icons.check, size: 16)
-                    : null,
-                selected: e.id == _exerciseId,
-                onSelected: (_) => _select(e.id!),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Exercício', style: t.bodySmall),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final e in ordered)
+                    ChoiceChip(
+                      label: Text(
+                        goalByExercise[e.id] == null
+                            ? e.name
+                            : '${e.name} · meta ${fmtNum(goalByExercise[e.id]!.goal.target, decimals: 0)}',
+                      ),
+                      avatar: goalByExercise[e.id]?.goal.isLogged == true
+                          ? const Icon(Icons.check, size: 16)
+                          : null,
+                      showCheckmark: false,
+                      visualDensity: VisualDensity.compact,
+                      selected: e.id == _exerciseId,
+                      onSelected: (_) => _select(e.id!),
+                    ),
+                ],
               ),
-          ],
+            ],
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 12),
         if (selected == null)
-          const EmptyState(
+          const AppCard(
+            child: EmptyState(
               icon: Icons.touch_app_outlined,
-              message: 'Escolha o exercício para lançar o que você fez.')
+              message: 'Escolha o exercício para lançar o que você fez.',
+            ),
+          )
         else ...[
-          Text(selected.name,
-              textAlign: TextAlign.center, style: t.titleLarge),
-          const SizedBox(height: 4),
-          Text(
-            goal == null
-                ? 'Sem meta planejada neste dia'
-                : 'Meta: ${fmtExercise(goal.goal.target, selected.unit)}'
-                    '${goal.goal.bold ? ' (ousada)' : ''}',
-            textAlign: TextAlign.center,
-            style: t.bodySmall,
+          AppCard(
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(child: ExerciseImage(selected, size: 100)),
+                const SizedBox(height: 12),
+                Text(
+                  selected.name,
+                  textAlign: TextAlign.center,
+                  style: t.headlineSmall?.copyWith(fontSize: 24),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  goal == null
+                      ? 'Sem meta planejada neste dia'
+                      : 'Feito ${isToday ? 'hoje' : 'no dia'}: '
+                            '${fmtNum(goal.goal.done ?? 0, decimals: 0)} de '
+                            '${fmtExercise(goal.goal.target, selected.unit)}'
+                            '${goal.goal.bold ? ' (ousada)' : ''}',
+                  textAlign: TextAlign.center,
+                  style: t.bodySmall?.copyWith(fontSize: 13),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    _RoundButton(
+                      icon: Icons.remove,
+                      label: 'Diminuir',
+                      onPressed: () => _step(-1, selected.unit),
+                    ),
+                    Expanded(
+                      child: TextField(
+                        key: const Key('valor-realizado'),
+                        controller: _value,
+                        textAlign: TextAlign.center,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        style: numberStyle(54),
+                        onChanged: (_) => setState(() => _error = null),
+                        decoration: InputDecoration(
+                          hintText: '0',
+                          hintStyle: numberStyle(
+                            54,
+                            color: FolegoColors.borderStrong,
+                          ),
+                          filled: false,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          suffixText: selected.unit.short,
+                          suffixStyle: numberStyle(
+                            18,
+                            color: FolegoColors.textSecondary,
+                            weight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                    _RoundButton(
+                      icon: Icons.add,
+                      label: 'Aumentar',
+                      onPressed: () => _step(1, selected.unit),
+                    ),
+                  ],
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 4),
+                  Center(child: WarningLine(_error!)),
+                ],
+              ],
+            ),
           ),
           const SizedBox(height: 12),
-          Row(
-            children: [
-              _RoundButton(
-                icon: Icons.remove,
-                label: 'Diminuir',
-                onPressed: () => _step(-1, selected.unit),
-              ),
-              Expanded(
-                child: TextField(
-                  key: const Key('valor-realizado'),
-                  controller: _value,
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  style: numberStyle(64),
-                  onChanged: (_) => setState(() => _error = null),
-                  decoration: InputDecoration(
-                    hintText: '0',
-                    hintStyle: numberStyle(64, color: FolegoColors.border),
-                    filled: false,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    suffixText: selected.unit.short,
-                    suffixStyle: numberStyle(20,
-                        color: FolegoColors.textSecondary,
-                        weight: FontWeight.w400),
-                  ),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Esforço percebido',
+                        style: t.titleSmall?.copyWith(fontSize: 15),
+                      ),
+                    ),
+                    Flexible(
+                      child: Text(
+                        _effort == null
+                            ? 'Opcional · 1 leve, 10 máximo'
+                            : _effortLabel(_effort!),
+                        textAlign: TextAlign.end,
+                        style: t.bodySmall,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              _RoundButton(
-                icon: Icons.add,
-                label: 'Aumentar',
-                onPressed: () => _step(1, selected.unit),
-              ),
-            ],
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 4),
-            Center(child: WarningLine(_error!)),
-          ],
-          const SizedBox(height: 20),
-          Text('Esforço percebido', style: t.labelLarge),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (var i = 1; i <= 10; i++)
-                ChoiceChip(
-                  label: Text('$i'),
-                  showCheckmark: false,
-                  tooltip: _effortLabel(i),
-                  selected: _effort == i,
-                  onSelected: (s) => setState(() => _effort = s ? i : null),
+                const SizedBox(height: 12),
+                _EffortPicker(
+                  value: _effort,
+                  labelOf: _effortLabel,
+                  onChanged: (v) => setState(() => _effort = v),
                 ),
-            ],
+              ],
+            ),
           ),
-          const SizedBox(height: 4),
-          Text(_effort == null ? 'Opcional · 1 leve, 10 máximo' : _effortLabel(_effort!),
-              style: t.bodySmall),
-          const SizedBox(height: 24),
-          FilledButton.icon(
+          const SizedBox(height: 16),
+          FilledButton(
             key: const Key('salvar-lancamento'),
-            icon: const Icon(Icons.check),
-            label: const Text('Salvar lançamento'),
             onPressed: _saving ? null : () => _save(selected),
+            child: const Text('Salvar lançamento'),
           ),
         ],
       ],
@@ -301,17 +388,20 @@ class _LogPageState extends ConsumerState<LogPage> {
   }
 
   String _effortLabel(int e) => switch (e) {
-        <= 2 => '$e · muito leve',
-        <= 4 => '$e · leve',
-        <= 6 => '$e · moderado',
-        <= 8 => '$e · pesado',
-        _ => '$e · máximo',
-      };
+    <= 2 => '$e · muito leve',
+    <= 4 => '$e · leve',
+    <= 6 => '$e · moderado',
+    <= 8 => '$e · pesado',
+    _ => '$e · máximo',
+  };
 }
 
 class _RoundButton extends StatelessWidget {
-  const _RoundButton(
-      {required this.icon, required this.label, required this.onPressed});
+  const _RoundButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
   final IconData icon;
   final String label;
   final VoidCallback onPressed;
@@ -320,14 +410,90 @@ class _RoundButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton.filledTonal(
       tooltip: label,
-      iconSize: 32,
+      iconSize: 26,
       style: IconButton.styleFrom(
-        minimumSize: const Size(64, 64),
+        minimumSize: const Size(52, 52),
+        fixedSize: const Size(52, 52),
         backgroundColor: FolegoColors.surfaceHigh,
         foregroundColor: FolegoColors.text,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       icon: Icon(icon),
       onPressed: onPressed,
+    );
+  }
+}
+
+/// Esforço percebido 1–10 em botões iguais; o escolhido fica em brasa.
+/// Tocar de novo no escolhido limpa (é opcional).
+class _EffortPicker extends StatelessWidget {
+  const _EffortPicker({
+    required this.value,
+    required this.labelOf,
+    required this.onChanged,
+  });
+
+  final int? value;
+  final String Function(int) labelOf;
+  final ValueChanged<int?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        // Uma linha de 10; em telas muito estreitas, duas de 5.
+        final perRow = c.maxWidth / 10 >= 28 ? 10 : 5;
+        const gap = 5.0;
+        final w = (c.maxWidth - gap * (perRow - 1)) / perRow;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (var i = 1; i <= 10; i++)
+              Semantics(
+                button: true,
+                selected: value == i,
+                label: 'Esforço ${labelOf(i)}',
+                excludeSemantics: true,
+                child: Tooltip(
+                  message: labelOf(i),
+                  child: Material(
+                    key: Key('esforco-$i'),
+                    color: value == i
+                        ? FolegoColors.ember
+                        : FolegoColors.surfaceHigh,
+                    borderRadius: BorderRadius.circular(9),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(9),
+                      onTap: () => onChanged(value == i ? null : i),
+                      child: SizedBox(
+                        width: w,
+                        height: 40,
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              '$i',
+                              style: TextStyle(
+                                fontFamily: bodyFont,
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w600,
+                                fontFeatures: tabular,
+                                color: value == i
+                                    ? FolegoColors.onAccent
+                                    : FolegoColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

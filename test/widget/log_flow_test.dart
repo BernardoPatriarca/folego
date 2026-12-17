@@ -36,7 +36,7 @@ void main() {
     await tester.pump();
     expect(find.widgetWithText(TextField, '3'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('valor-realizado')), '25');
-    await tapVisible(tester, find.widgetWithText(ChoiceChip, '7'));
+    await tapVisible(tester, find.byKey(const Key('esforco-7')));
     expect(find.text('7 · pesado'), findsOneWidget);
 
     await tapVisible(tester, find.byKey(const Key('salvar-lancamento')));
@@ -49,7 +49,7 @@ void main() {
     expect((await workouts.records()).single.record.value, 25);
 
     // Hoje mostra a meta lançada e a sequência (16 e 18 → só hoje conta).
-    await tester.tap(find.text('Hoje'));
+    await tester.tap(find.text('Hoje').last);
     await settle(tester);
     expect(find.text('Flexão'), findsOneWidget);
     expect(find.text('100%'), findsOneWidget);
