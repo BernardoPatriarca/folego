@@ -72,7 +72,7 @@ class StatementListPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final weeks = ref.watch(closedWeeksProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Extrato semanal')),
+      appBar: screenAppBar(title: 'Extrato semanal'),
       body: weeks.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(e),
@@ -82,7 +82,7 @@ class StatementListPage extends ConsumerWidget {
                 message: 'Nenhuma semana fechada ainda. O extrato aparece '
                     'quando uma semana com lançamentos termina.')
             : ListView.separated(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
                 itemCount: list.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
                 itemBuilder: (context, i) => _WeekTile(start: list[i]),
@@ -109,7 +109,7 @@ class _WeekTile extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                Text(title, style: numberStyle(17, weight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(
                   s == null
@@ -131,8 +131,8 @@ class _WeekTile extends ConsumerWidget {
             ),
           ),
           Text(s?.compliance == null ? '–' : fmtPct(s!.compliance),
-              style: numberStyle(22, color: FolegoColors.accent)),
-          const Icon(Icons.chevron_right, color: FolegoColors.textSecondary),
+              style: numberStyle(24)),
+          const Icon(Icons.chevron_right, color: FolegoColors.textFaint),
         ],
       ),
     );
@@ -147,17 +147,22 @@ class StatementDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(weeklyStatementProvider(start));
     return Scaffold(
-      appBar: AppBar(
-          title: Text('SEMANA ${fmtDateShort(start)}–${fmtDateShort(addDays(start, 6))}')),
+      appBar: screenAppBar(
+          subtitle: 'Extrato semanal',
+          title:
+              'Semana ${fmtDateShort(start)}–${fmtDateShort(addDays(start, 6))}'),
       body: async.when(
         loading: () => const LoadingView(),
         error: (e, _) => ErrorView(e),
         data: (s) => ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
-            _Line('Cumprimento médio',
-                s.compliance == null ? '–' : fmtPct(s.compliance),
-                big: true),
+            AppCard(
+              highlight: true,
+              child: _Line('Cumprimento médio',
+                  s.compliance == null ? '–' : fmtPct(s.compliance),
+                  big: true),
+            ),
             if (s.plannedTrainingDays > 0 || s.setLines.isNotEmpty) ...[
               const SectionTitle('Ficha de treino'),
               AppCard(
@@ -237,7 +242,8 @@ class StatementDetailPage extends ConsumerWidget {
                     _Line('${r.exerciseName} · ${fmtDateShort(r.date)}',
                         r.isLoad
                             ? '${fmtNum(r.value)} kg'
-                            : fmtExercise(r.value, r.unit)),
+                            : fmtExercise(r.value, r.unit),
+                        valueColor: FolegoColors.ember),
                 ]),
               ),
             const SectionTitle('Corpo'),
@@ -277,10 +283,11 @@ String _fmtSetLine(SetLine l) {
 }
 
 class _Line extends StatelessWidget {
-  const _Line(this.label, this.value, {this.big = false});
+  const _Line(this.label, this.value, {this.big = false, this.valueColor});
   final String label;
   final String value;
   final bool big;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -294,14 +301,17 @@ class _Line extends StatelessWidget {
             Expanded(
                 flex: 3,
                 child: Text(label,
-                    style: big ? Theme.of(context).textTheme.titleMedium : null)),
+                    style: big
+                        ? Theme.of(context).textTheme.titleMedium
+                        : const TextStyle(color: FolegoColors.textSecondary))),
             const SizedBox(width: 8),
             Expanded(
               flex: 2,
               child: Text(value,
                   textAlign: TextAlign.end,
-                  style: numberStyle(big ? 32 : 16,
-                      color: big ? FolegoColors.accent : FolegoColors.text)),
+                  style: numberStyle(big ? 38 : 16,
+                      color: valueColor ?? FolegoColors.text,
+                      weight: big ? FontWeight.w600 : FontWeight.w500)),
             ),
           ],
         ),

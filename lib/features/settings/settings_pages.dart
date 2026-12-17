@@ -35,7 +35,7 @@ class _GoldenRulePageState extends ConsumerState<GoldenRulePage> {
     final example = suggestedTarget(30, factor, ExerciseUnit.reps);
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Regra de ouro')),
+      appBar: screenAppBar(title: 'Regra de ouro'),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -125,7 +125,7 @@ class _WeekCardioPageState extends ConsumerState<WeekCardioPage> {
       _sunday = sunday;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Semana e cardio')),
+      appBar: screenAppBar(title: 'Semana e cardio'),
       body: SafeArea(
         child: Form(
           key: _form,
@@ -213,7 +213,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       _sex = p?.sex;
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Perfil')),
+      appBar: screenAppBar(title: 'Perfil'),
       body: SafeArea(
         child: Form(
           key: _form,
@@ -294,7 +294,7 @@ class AboutPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Sobre')),
+      appBar: screenAppBar(title: 'Sobre'),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),

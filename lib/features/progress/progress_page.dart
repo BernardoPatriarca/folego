@@ -14,6 +14,7 @@ import '../../domain/body.dart';
 import '../../domain/dates.dart';
 import '../../domain/models.dart';
 import '../body/metric_info.dart';
+import '../plan/exercise_image.dart';
 
 /// Chave da métrica: `treinos`, `ex:<id>`, `carga:<id>`, `cardio` ou
 /// `body:<métrica>`.
@@ -39,9 +40,26 @@ final trainingDaysProvider = FutureProvider<Set<DateTime>>((ref) async {
   return {...sets.map(dateOnly), ...cardio.map((c) => dateOnly(c.date))};
 });
 
+/// Dias de força (séries da ficha) e de cardio, separados para o calendário.
+final trainingKindsProvider =
+    FutureProvider<({Set<DateTime> strength, Set<DateTime> cardio})>((
+      ref,
+    ) async {
+      ref.watch(dataRevisionProvider);
+      final sets = await ref.watch(planRepositoryProvider).trainingDates();
+      final cardio = await ref.watch(cardioRepositoryProvider).all();
+      return (
+        strength: {...sets.map(dateOnly)},
+        cardio: {...cardio.map((c) => dateOnly(c.date))},
+      );
+    });
+
 /// Soma semanal (com semanas vazias como zero, até a semana atual).
 List<(DateTime, double)> _weekly(
-    Map<DateTime, double> byWeek, DateTime today, bool sunday) {
+  Map<DateTime, double> byWeek,
+  DateTime today,
+  bool sunday,
+) {
   if (byWeek.isEmpty) return const [];
   final out = <(DateTime, double)>[];
   var cursor = byWeek.keys.reduce((a, b) => a.isBefore(b) ? a : b);
@@ -54,48 +72,51 @@ List<(DateTime, double)> _weekly(
 }
 
 final progressSeriesProvider =
-    FutureProvider.family<List<(DateTime, double)>, MetricKey>((ref, key) async {
-  ref.watch(dataRevisionProvider);
-  if (key == 'treinos') {
-    final sunday = await ref.watch(weekStartsOnSundayProvider.future);
-    final days = await ref.watch(trainingDaysProvider.future);
-    final byWeek = <DateTime, double>{};
-    for (final d in days) {
-      final w = weekStart(d, startsOnSunday: sunday);
-      byWeek[w] = (byWeek[w] ?? 0) + 1;
-    }
-    return _weekly(byWeek, ref.watch(todayProvider), sunday);
-  }
-  if (key.startsWith('ex:')) {
-    return ref
-        .watch(workoutRepositoryProvider)
-        .exerciseSeries(int.parse(key.substring(3)));
-  }
-  if (key.startsWith('carga:')) {
-    return ref
-        .watch(planRepositoryProvider)
-        .loadSeries(int.parse(key.substring(6)));
-  }
-  if (key == 'cardio') {
-    final sunday = await ref.watch(weekStartsOnSundayProvider.future);
-    final all = await ref.watch(cardioRepositoryProvider).all();
-    if (all.isEmpty) return const [];
-    final byWeek = <DateTime, double>{};
-    for (final c in all) {
-      final w = weekStart(c.date, startsOnSunday: sunday);
-      byWeek[w] = (byWeek[w] ?? 0) + c.session.durationMin;
-    }
-    // Semanas sem cardio entram como zero, até a semana atual.
-    return _weekly(byWeek, ref.watch(todayProvider), sunday);
-  }
-  final metric = key.substring(5);
-  final list = await ref.watch(assessmentsProvider.future);
-  final profile = await ref.watch(profileProvider.future);
-  return [
-    for (final a in list.reversed)
-      if (metricValue(a, metric, profile) case final v?) (a.date, v),
-  ];
-});
+    FutureProvider.family<List<(DateTime, double)>, MetricKey>((
+      ref,
+      key,
+    ) async {
+      ref.watch(dataRevisionProvider);
+      if (key == 'treinos') {
+        final sunday = await ref.watch(weekStartsOnSundayProvider.future);
+        final days = await ref.watch(trainingDaysProvider.future);
+        final byWeek = <DateTime, double>{};
+        for (final d in days) {
+          final w = weekStart(d, startsOnSunday: sunday);
+          byWeek[w] = (byWeek[w] ?? 0) + 1;
+        }
+        return _weekly(byWeek, ref.watch(todayProvider), sunday);
+      }
+      if (key.startsWith('ex:')) {
+        return ref
+            .watch(workoutRepositoryProvider)
+            .exerciseSeries(int.parse(key.substring(3)));
+      }
+      if (key.startsWith('carga:')) {
+        return ref
+            .watch(planRepositoryProvider)
+            .loadSeries(int.parse(key.substring(6)));
+      }
+      if (key == 'cardio') {
+        final sunday = await ref.watch(weekStartsOnSundayProvider.future);
+        final all = await ref.watch(cardioRepositoryProvider).all();
+        if (all.isEmpty) return const [];
+        final byWeek = <DateTime, double>{};
+        for (final c in all) {
+          final w = weekStart(c.date, startsOnSunday: sunday);
+          byWeek[w] = (byWeek[w] ?? 0) + c.session.durationMin;
+        }
+        // Semanas sem cardio entram como zero, até a semana atual.
+        return _weekly(byWeek, ref.watch(todayProvider), sunday);
+      }
+      final metric = key.substring(5);
+      final list = await ref.watch(assessmentsProvider.future);
+      final profile = await ref.watch(profileProvider.future);
+      return [
+        for (final a in list.reversed)
+          if (metricValue(a, metric, profile) case final v?) (a.date, v),
+      ];
+    });
 
 /// Exercícios com séries de carga registradas (ficha de treino).
 final exercisesWithSetsProvider = FutureProvider<Set<int>>((ref) {
@@ -104,43 +125,44 @@ final exercisesWithSetsProvider = FutureProvider<Set<int>>((ref) {
 });
 
 /// Volume (reps e segundos), tonelagem e recordes do mês atual e do anterior.
-final monthCardsProvider = FutureProvider<
-    ({
-      double reps,
-      double prevReps,
-      double secs,
-      double prevSecs,
-      double tons,
-      double prevTons,
-      int records
-    })>((ref) async {
-  ref.watch(dataRevisionProvider);
-  final today = ref.watch(todayProvider);
-  final repo = ref.watch(workoutRepositoryProvider);
-  final start = monthStart(today);
-  final prevStart = DateTime(start.year, start.month - 1);
-  final end = DateTime(start.year, start.month + 1, 0);
-  final cur = await repo.statementGoals(start, end);
-  final prev = await repo.statementGoals(prevStart, addDays(start, -1));
-  double sum(List list, ExerciseUnit u) => list
-      .where((g) => g.unit == u)
-      .fold(0.0, (s, g) => s + (g.done ?? 0));
-  final plan = ref.watch(planRepositoryProvider);
-  final tons = await plan.tonnage(start, end);
-  final prevTons = await plan.tonnage(prevStart, addDays(start, -1));
-  final records = (await ref.watch(recordsProvider.future))
-      .where((r) => !r.record.date.isBefore(start))
-      .length;
-  return (
-    reps: sum(cur, ExerciseUnit.reps),
-    prevReps: sum(prev, ExerciseUnit.reps),
-    secs: sum(cur, ExerciseUnit.seconds),
-    prevSecs: sum(prev, ExerciseUnit.seconds),
-    tons: tons,
-    prevTons: prevTons,
-    records: records,
-  );
-});
+final monthCardsProvider =
+    FutureProvider<
+      ({
+        double reps,
+        double prevReps,
+        double secs,
+        double prevSecs,
+        double tons,
+        double prevTons,
+        int records,
+      })
+    >((ref) async {
+      ref.watch(dataRevisionProvider);
+      final today = ref.watch(todayProvider);
+      final repo = ref.watch(workoutRepositoryProvider);
+      final start = monthStart(today);
+      final prevStart = DateTime(start.year, start.month - 1);
+      final end = DateTime(start.year, start.month + 1, 0);
+      final cur = await repo.statementGoals(start, end);
+      final prev = await repo.statementGoals(prevStart, addDays(start, -1));
+      double sum(List list, ExerciseUnit u) =>
+          list.where((g) => g.unit == u).fold(0.0, (s, g) => s + (g.done ?? 0));
+      final plan = ref.watch(planRepositoryProvider);
+      final tons = await plan.tonnage(start, end);
+      final prevTons = await plan.tonnage(prevStart, addDays(start, -1));
+      final records = (await ref.watch(recordsProvider.future))
+          .where((r) => !r.record.date.isBefore(start))
+          .length;
+      return (
+        reps: sum(cur, ExerciseUnit.reps),
+        prevReps: sum(prev, ExerciseUnit.reps),
+        secs: sum(cur, ExerciseUnit.seconds),
+        prevSecs: sum(prev, ExerciseUnit.seconds),
+        tons: tons,
+        prevTons: prevTons,
+        records: records,
+      );
+    });
 
 class ProgressPage extends ConsumerStatefulWidget {
   const ProgressPage({super.key});
@@ -165,29 +187,48 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
       for (final e in exercises.where((e) => withSets.contains(e.id)))
         ('carga:${e.id}', '${e.name} · carga máx.', 'kg'),
       ('cardio', 'Cardio (min/semana)', 'min'),
-      for (final m in chartableMetrics(
-          types.where((t) => t.active).toList()))
+      for (final m in chartableMetrics(types.where((t) => t.active).toList()))
         ('body:${m.key}', m.label, m.unit),
     ];
     _metric ??= options.isEmpty ? null : options.first.$1;
-    final selected = options.where((o) => o.$1 == _metric).firstOrNull ??
+    final selected =
+        options.where((o) => o.$1 == _metric).firstOrNull ??
         (options.isEmpty ? null : options.first);
 
     return Scaffold(
       appBar: screenAppBar(
         title: 'Evolução',
         actions: [
-          TextButton.icon(
-            icon: const Icon(Icons.receipt_long_outlined),
-            label: const Text('Extrato'),
+          TextButton(
             onPressed: () => context.push('/extrato'),
+            style: TextButton.styleFrom(
+              backgroundColor: FolegoColors.accentSoft,
+              foregroundColor: FolegoColors.accent,
+              minimumSize: const Size(48, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              textStyle: const TextStyle(
+                fontFamily: bodyFont,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            child: const Text('Extrato'),
           ),
         ],
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
+            const _MonthCards(),
+            const SizedBox(height: 12),
+            const _WeeklyBars(),
+            const SizedBox(height: 12),
+            const _TrainingCalendar(),
+            const SectionTitle('Gráfico'),
             if (selected != null) ...[
               DropdownButtonFormField<MetricKey>(
                 initialValue: selected.$1,
@@ -221,10 +262,6 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
                 period: _period,
               ),
             ],
-            const SectionTitle('Este mês'),
-            const _TrainingCalendar(),
-            const SizedBox(height: 8),
-            const _MonthCards(),
             const SectionTitle('Recordes · os dividendos'),
             const _RecordsTimeline(),
           ],
@@ -270,8 +307,9 @@ class _ChartCard extends ConsumerWidget {
         ),
       );
     }
-    final decimals =
-        metric.startsWith('body:') || metric.startsWith('carga:') ? 1 : 0;
+    final decimals = metric.startsWith('body:') || metric.startsWith('carga:')
+        ? 1
+        : 0;
     final first = data.first.$1;
     final spots = [
       for (final p in data)
@@ -288,7 +326,8 @@ class _ChartCard extends ConsumerWidget {
     final delta = data.length > 1 ? last.$2 - data.first.$2 : null;
     final u = unit.isEmpty ? '' : ' $unit';
 
-    final semantics = 'Gráfico de $label, ${data.length} pontos, de '
+    final semantics =
+        'Gráfico de $label, ${data.length} pontos, de '
         '${fmtDate(data.first.$1)} a ${fmtDate(last.$1)}. Último valor '
         '${fmtNum(last.$2, decimals: decimals)}$u'
         '${delta == null ? '' : ', variação no período ${fmtSigned(delta, decimals: decimals)}$u'}.';
@@ -311,7 +350,8 @@ class _ChartCard extends ConsumerWidget {
                       delta: delta,
                       unit: unit,
                       decimals: decimals,
-                      suffix: ' no período'),
+                      suffix: ' no período',
+                    ),
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -325,7 +365,9 @@ class _ChartCard extends ConsumerWidget {
                   gridData: FlGridData(
                     drawVerticalLine: false,
                     getDrawingHorizontalLine: (_) => const FlLine(
-                        color: FolegoColors.border, strokeWidth: 1),
+                      color: FolegoColors.border,
+                      strokeWidth: 1,
+                    ),
                   ),
                   borderData: FlBorderData(show: false),
                   titlesData: FlTitlesData(
@@ -338,8 +380,9 @@ class _ChartCard extends ConsumerWidget {
                         getTitlesWidget: (v, meta) => SideTitleWidget(
                           meta: meta,
                           child: Text(
-                              fmtNum(v, decimals: maxY - minY < 10 ? 1 : 0),
-                              style: _axis),
+                            fmtNum(v, decimals: maxY - minY < 10 ? 1 : 0),
+                            style: _axis,
+                          ),
                         ),
                       ),
                     ),
@@ -351,8 +394,9 @@ class _ChartCard extends ConsumerWidget {
                         getTitlesWidget: (v, meta) => SideTitleWidget(
                           meta: meta,
                           child: Text(
-                              fmtDateShort(addDays(first, v.round())),
-                              style: _axis),
+                            fmtDateShort(addDays(first, v.round())),
+                            style: _axis,
+                          ),
                         ),
                       ),
                     ),
@@ -366,8 +410,9 @@ class _ChartCard extends ConsumerWidget {
                             '${fmtDateShort(addDays(first, s.x.round()))}\n'
                             '${fmtNum(s.y, decimals: decimals)}$u',
                             const TextStyle(
-                                color: FolegoColors.text,
-                                fontFeatures: tabular),
+                              color: FolegoColors.text,
+                              fontFeatures: tabular,
+                            ),
                           ),
                       ],
                     ),
@@ -376,14 +421,19 @@ class _ChartCard extends ConsumerWidget {
                     LineChartBarData(
                       spots: spots,
                       color: FolegoColors.accent,
-                      barWidth: 3,
+                      barWidth: 2.5,
                       isCurved: spots.length > 2,
                       preventCurveOverShooting: true,
-                      dotData: FlDotData(show: spots.length <= 30),
-                      belowBarData: BarAreaData(
-                        show: true,
-                        color: FolegoColors.accent.withValues(alpha: 0.06),
+                      dotData: FlDotData(
+                        show: spots.length <= 30,
+                        getDotPainter: (_, _, _, _) => FlDotCirclePainter(
+                          radius: 3,
+                          color: FolegoColors.accent,
+                          strokeWidth: 2,
+                          strokeColor: FolegoColors.surface,
+                        ),
                       ),
+                      belowBarData: BarAreaData(show: false),
                     ),
                   ],
                 ),
@@ -397,7 +447,134 @@ class _ChartCard extends ConsumerWidget {
 }
 
 const _axis = TextStyle(
-    fontSize: 11, color: FolegoColors.textSecondary, fontFeatures: tabular);
+  fontFamily: bodyFont,
+  fontSize: 11,
+  color: FolegoColors.textFaint,
+  fontFeatures: tabular,
+);
+
+/// Dias de treino por semana (últimas 8), semana atual em destaque.
+class _WeeklyBars extends ConsumerWidget {
+  const _WeeklyBars();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final all = ref.watch(progressSeriesProvider('treinos')).value;
+    final t = Theme.of(context).textTheme;
+    final title = Text(
+      'Dias de treino por semana',
+      style: t.titleSmall?.copyWith(fontSize: 15),
+    );
+    if (all == null) {
+      return AppCard(child: Column(children: [title, const LoadingView()]));
+    }
+    final weeks = all.length > 8 ? all.sublist(all.length - 8) : all;
+    if (weeks.isEmpty) {
+      return AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            title,
+            const EmptyState(
+              icon: Icons.bar_chart,
+              message: 'Sem dias de treino ainda.',
+            ),
+          ],
+        ),
+      );
+    }
+    final maxY = weeks.map((w) => w.$2).fold(0.0, (a, b) => a > b ? a : b);
+    final semantics =
+        'Dias de treino por semana, últimas ${weeks.length} '
+        'semanas: ${weeks.map((w) => fmtNum(w.$2, decimals: 0)).join(', ')}. '
+        'Semana atual: ${fmtNum(weeks.last.$2, decimals: 0)}.';
+    return AppCard(
+      child: Semantics(
+        label: semantics,
+        excludeSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            title,
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 130,
+              child: BarChart(
+                BarChartData(
+                  maxY: maxY < 7 ? 7 : maxY,
+                  minY: 0,
+                  alignment: BarChartAlignment.spaceAround,
+                  gridData: const FlGridData(show: false),
+                  borderData: FlBorderData(
+                    show: true,
+                    border: const Border(
+                      bottom: BorderSide(color: FolegoColors.border),
+                    ),
+                  ),
+                  titlesData: FlTitlesData(
+                    topTitles: const AxisTitles(),
+                    rightTitles: const AxisTitles(),
+                    leftTitles: const AxisTitles(),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 22,
+                        getTitlesWidget: (v, meta) {
+                          final i = v.round();
+                          if (i < 0 || i >= weeks.length) {
+                            return const SizedBox.shrink();
+                          }
+                          return SideTitleWidget(
+                            meta: meta,
+                            child: Text(
+                              fmtDateShort(weeks[i].$1),
+                              style: _axis.copyWith(fontSize: 10),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  barTouchData: BarTouchData(
+                    touchTooltipData: BarTouchTooltipData(
+                      getTooltipColor: (_) => FolegoColors.surfaceHighest,
+                      getTooltipItem: (group, _, rod, _) => BarTooltipItem(
+                        '${fmtNum(rod.toY, decimals: 0)} '
+                        '${rod.toY == 1 ? 'dia' : 'dias'}',
+                        const TextStyle(
+                          color: FolegoColors.text,
+                          fontFamily: bodyFont,
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: tabular,
+                        ),
+                      ),
+                    ),
+                  ),
+                  barGroups: [
+                    for (final (i, w) in weeks.indexed)
+                      BarChartGroupData(
+                        x: i,
+                        barRods: [
+                          BarChartRodData(
+                            toY: w.$2,
+                            width: 16,
+                            color: i == weeks.length - 1
+                                ? FolegoColors.accent
+                                : FolegoColors.barMuted,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Calendário do mês com os dias de treino marcados.
 class _TrainingCalendar extends ConsumerWidget {
@@ -405,79 +582,145 @@ class _TrainingCalendar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final days = ref.watch(trainingDaysProvider).value;
+    final kinds = ref.watch(trainingKindsProvider).value;
     final sunday = ref.watch(weekStartsOnSundayProvider).value ?? false;
     final today = ref.watch(todayProvider);
-    if (days == null) return const SizedBox(height: 200, child: LoadingView());
+    if (kinds == null) return const SizedBox(height: 200, child: LoadingView());
     final first = DateTime(today.year, today.month, 1);
     final daysInMonth = DateTime(today.year, today.month + 1, 0).day;
-    final lead = first.difference(weekStart(first, startsOnSunday: sunday)).inDays;
+    final lead = first
+        .difference(weekStart(first, startsOnSunday: sunday))
+        .inDays;
     final heads = sunday
         ? const ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
         : const ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+    bool strengthOn(int d) =>
+        kinds.strength.contains(DateTime(today.year, today.month, d));
+    bool cardioOn(int d) =>
+        kinds.cardio.contains(DateTime(today.year, today.month, d));
     final trained = [
       for (var d = 1; d <= daysInMonth; d++)
-        if (days.contains(DateTime(today.year, today.month, d))) d
+        if (strengthOn(d) || cardioOn(d)) d,
     ];
     final t = Theme.of(context).textTheme;
 
     Widget cell(int d) {
       final date = DateTime(today.year, today.month, d);
-      final done = trained.contains(d);
+      final strength = strengthOn(d);
+      final cardio = !strength && cardioOn(d);
       final isToday = date == today;
+      final future = date.isAfter(today);
+      final (bg, fg) = strength
+          ? (FolegoColors.accent, FolegoColors.onAccent)
+          : cardio
+          ? (FolegoColors.accentSoft, FolegoColors.accent)
+          : future
+          ? (Colors.transparent, FolegoColors.textFaint)
+          : (FolegoColors.surfaceHigh, FolegoColors.textSecondary);
       return Semantics(
-        label: '$d${done ? ', treinou' : ''}',
+        label:
+            '$d'
+            '${strength
+                ? ', treino de força'
+                : cardio
+                ? ', cardio'
+                : ''}'
+            '${strength && cardioOn(d) ? ' e cardio' : ''}'
+            '${isToday ? ', hoje' : ''}',
         excludeSemantics: true,
         child: Container(
-          margin: const EdgeInsets.all(3),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: done ? FolegoColors.accent : null,
+            color: bg,
+            borderRadius: BorderRadius.circular(10),
             border: isToday
-                ? Border.all(color: FolegoColors.accent, width: 2)
+                ? Border.all(color: FolegoColors.ember, width: 1.5)
                 : null,
           ),
-          child: Text('$d',
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: done ? FontWeight.w700 : null,
-                  color: done
-                      ? FolegoColors.background
-                      : date.isAfter(today)
-                          ? FolegoColors.textSecondary.withValues(alpha: 0.5)
-                          : FolegoColors.textSecondary)),
+          child: Text(
+            '$d',
+            style: TextStyle(
+              fontFamily: bodyFont,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              fontFeatures: tabular,
+              color: fg,
+            ),
+          ),
         ),
       );
     }
+
+    Widget legend(Color c, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: c,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+        const SizedBox(width: 4),
+        Text(label, style: t.bodySmall),
+      ],
+    );
 
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            '${capitalize(fmtMonthYear(today))} · '
-            '${trained.length} ${trained.length == 1 ? 'dia' : 'dias'} de treino',
-            style: t.titleMedium,
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              Text(
+                '${capitalize(fmtMonthYear(today))} · '
+                '${trained.length} ${trained.length == 1 ? 'dia' : 'dias'} de treino',
+                style: t.titleSmall?.copyWith(fontSize: 15),
+              ),
+              ExcludeSemantics(
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    legend(FolegoColors.accent, 'força'),
+                    legend(FolegoColors.accentSoft, 'cardio'),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           GridView.count(
             crossAxisCount: 7,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            childAspectRatio: 1.1,
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
+            childAspectRatio: 1.3,
             children: [
               for (final h in heads)
                 Center(
-                    child: Text(h,
-                        style: t.labelSmall
-                            ?.copyWith(color: FolegoColors.textSecondary))),
+                  child: Text(
+                    h,
+                    style: t.labelSmall?.copyWith(
+                      color: FolegoColors.textFaint,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               for (var i = 0; i < lead; i++) const SizedBox.shrink(),
               for (var d = 1; d <= daysInMonth; d++) cell(d),
             ],
           ),
-          Text('Dia de treino = séries da ficha ou cardio lançados.',
-              style: t.bodySmall),
+          const SizedBox(height: 8),
+          Text(
+            'Dia de treino = séries da ficha ou cardio lançados.',
+            style: t.bodySmall,
+          ),
         ],
       ),
     );
@@ -493,16 +736,29 @@ class _MonthCards extends ConsumerWidget {
     final streak = ref.watch(streakProvider).value ?? 0;
     if (m == null) return const LoadingView();
 
-    Widget card(String label, String value, String unit, double? prev,
-        double cur, String semantics, {int decimals = 0}) {
+    Widget card(
+      String label,
+      String value,
+      String unit,
+      double? prev,
+      double cur,
+      String semantics, {
+      int decimals = 0,
+      Color color = FolegoColors.text,
+    }) {
       final delta = prev == null ? null : cur - prev;
-      return AppCard(
-        padding: const EdgeInsets.all(14),
+      return Container(
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+        decoration: BoxDecoration(
+          color: FolegoColors.surface,
+          borderRadius: BorderRadius.circular(18),
+        ),
         child: BigStat(
           label: label,
           value: value,
           unit: unit,
           size: 26,
+          color: color,
           semanticsLabel: semantics,
           footer: delta == null
               ? null
@@ -510,34 +766,67 @@ class _MonthCards extends ConsumerWidget {
                   delta: delta,
                   unit: '',
                   decimals: decimals,
-                  suffix: ' vs mês anterior'),
+                  suffix: ' vs mês anterior',
+                ),
         ),
       );
     }
 
     final cards = [
-      card('Volume (reps)', fmtNum(m.reps, decimals: 0), '', m.prevReps, m.reps,
-          'Volume do mês, ${fmtNum(m.reps, decimals: 0)} repetições; mês anterior ${fmtNum(m.prevReps, decimals: 0)}'),
-      card('Isometria', fmtNum(m.secs, decimals: 0), 's', m.prevSecs, m.secs,
-          'Tempo de isometria no mês, ${fmtNum(m.secs, decimals: 0)} segundos; mês anterior ${fmtNum(m.prevSecs, decimals: 0)}'),
+      card(
+        'Volume (reps)',
+        fmtNum(m.reps, decimals: 0),
+        '',
+        m.prevReps,
+        m.reps,
+        'Volume do mês, ${fmtNum(m.reps, decimals: 0)} repetições; mês anterior ${fmtNum(m.prevReps, decimals: 0)}',
+      ),
+      card(
+        'Isometria',
+        fmtNum(m.secs, decimals: 0),
+        's',
+        m.prevSecs,
+        m.secs,
+        'Tempo de isometria no mês, ${fmtNum(m.secs, decimals: 0)} segundos; mês anterior ${fmtNum(m.prevSecs, decimals: 0)}',
+      ),
       if (m.tons > 0 || m.prevTons > 0)
-        card('Tonelagem', fmtNum(m.tons / 1000, decimals: 1), 't', m.prevTons / 1000,
-            m.tons / 1000,
-            'Tonelagem do mês, ${fmtNum(m.tons / 1000, decimals: 1)} toneladas levantadas; mês anterior ${fmtNum(m.prevTons / 1000, decimals: 1)}',
-            decimals: 1),
-      card('Recordes do mês', '${m.records}', '', null, 0,
-          'Recordes do mês, ${m.records}'),
-      card('Sequência', '$streak', streak == 1 ? 'dia' : 'dias', null, 0,
-          'Sequência atual, $streak dias'),
+        card(
+          'Tonelagem',
+          fmtNum(m.tons / 1000, decimals: 1),
+          't',
+          m.prevTons / 1000,
+          m.tons / 1000,
+          'Tonelagem do mês, ${fmtNum(m.tons / 1000, decimals: 1)} toneladas levantadas; mês anterior ${fmtNum(m.prevTons / 1000, decimals: 1)}',
+          decimals: 1,
+        ),
+      card(
+        'Recordes do mês',
+        '${m.records}',
+        '',
+        null,
+        0,
+        'Recordes do mês, ${m.records}',
+      ),
+      card(
+        'Sequência',
+        '$streak',
+        streak == 1 ? 'dia' : 'dias',
+        null,
+        0,
+        'Sequência atual, $streak dias',
+        color: FolegoColors.ember,
+      ),
     ];
-    return LayoutBuilder(builder: (context, c) {
-      final w = (c.maxWidth - 8) / 2;
-      return Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [for (final x in cards) SizedBox(width: w, child: x)],
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, c) {
+        final w = (c.maxWidth - 10) / 2;
+        return Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: [for (final x in cards) SizedBox(width: w, child: x)],
+        );
+      },
+    );
   }
 }
 
@@ -551,51 +840,64 @@ class _RecordsTimeline extends ConsumerWidget {
     if (list.isEmpty) {
       return const EmptyState(
         icon: Icons.emoji_events_outlined,
-        message: 'Nenhum recorde ainda. Supere um lançamento anterior e ele '
+        message:
+            'Nenhum recorde ainda. Supere um lançamento anterior e ele '
             'aparece aqui.',
       );
     }
     // Ganho de cada recorde contra o recorde anterior do mesmo exercício.
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: list.length,
-      itemBuilder: (context, i) {
-        final r = list[i];
-        final older = list
-            .skip(i + 1)
-            .where((x) => x.exercise.id == r.exercise.id && x.isLoad == r.isLoad)
-            .firstOrNull;
-        final gain = older == null ? null : r.record.value - older.record.value;
-        final value = r.isLoad
-            ? '${fmtNum(r.record.value)} kg'
-            : fmtExercise(r.record.value, r.exercise.unit);
-        final gainUnit = r.isLoad ? 'kg' : r.exercise.unit.short;
-        return Semantics(
-          label: 'Recorde de ${r.exercise.name}: $value em ${fmtDate(r.record.date)}',
-          excludeSemantics: true,
-          child: ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const CircleAvatar(
-              backgroundColor: FolegoColors.surfaceHigh,
-              child: Icon(Icons.emoji_events, color: FolegoColors.ember),
-            ),
-            title: Text(r.exercise.name),
-            subtitle: Text(fmtDate(r.record.date)),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(value, style: numberStyle(18, color: FolegoColors.ember)),
-                if (gain != null)
-                  Text('+${fmtNum(gain, decimals: r.isLoad ? 1 : 0)} $gainUnit',
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: list.length,
+        itemBuilder: (context, i) {
+          final r = list[i];
+          final older = list
+              .skip(i + 1)
+              .where(
+                (x) => x.exercise.id == r.exercise.id && x.isLoad == r.isLoad,
+              )
+              .firstOrNull;
+          final gain = older == null
+              ? null
+              : r.record.value - older.record.value;
+          final value = r.isLoad
+              ? '${fmtNum(r.record.value)} kg'
+              : fmtExercise(r.record.value, r.exercise.unit);
+          final gainUnit = r.isLoad ? 'kg' : r.exercise.unit.short;
+          return Semantics(
+            label:
+                'Recorde de ${r.exercise.name}: $value em ${fmtDate(r.record.date)}',
+            excludeSemantics: true,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: ExerciseImage(r.exercise, size: 44),
+              title: Text(r.exercise.name),
+              subtitle: Text(fmtDate(r.record.date)),
+              trailing: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    value,
+                    style: numberStyle(18, color: FolegoColors.ember),
+                  ),
+                  if (gain != null)
+                    Text(
+                      '+${fmtNum(gain, decimals: r.isLoad ? 1 : 0)} $gainUnit',
                       style: const TextStyle(
-                          fontSize: 12, color: FolegoColors.textSecondary)),
-              ],
+                        fontSize: 12,
+                        color: FolegoColors.textSecondary,
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

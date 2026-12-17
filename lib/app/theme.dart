@@ -39,6 +39,9 @@ abstract final class FolegoColors {
   static const error = Color(0xFFF2706B);
   static const errorSoft = Color(0xFF2B1716);
 
+  /// Barras de semanas anteriores (a atual vai em [accent]).
+  static const barMuted = Color(0xFF2E3A48);
+
   /// Séries de gráfico, nesta ordem.
   static const chart = <Color>[
     Color(0xFFA9D2F5), // ar

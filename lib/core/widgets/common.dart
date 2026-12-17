@@ -409,7 +409,7 @@ class BoldTag extends StatelessWidget {
   }
 }
 
-/// Aviso laranja com ícone (meta ousada etc.).
+/// Aviso em areia com ícone (meta ousada etc.).
 class WarningLine extends StatelessWidget {
   const WarningLine(this.text, {super.key});
   final String text;
@@ -421,14 +421,14 @@ class WarningLine extends StatelessWidget {
       children: [
         const Icon(
           Icons.warning_amber_rounded,
-          color: FolegoColors.ember,
+          color: FolegoColors.warning,
           size: 20,
         ),
         const SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(color: FolegoColors.ember, fontSize: 14),
+            style: const TextStyle(color: FolegoColors.warning, fontSize: 14),
           ),
         ),
       ],
@@ -654,7 +654,7 @@ Future<bool> confirmDialog(
         FilledButton(
           style: destructive
               ? FilledButton.styleFrom(
-                  backgroundColor: FolegoColors.ember,
+                  backgroundColor: FolegoColors.error,
                   foregroundColor: FolegoColors.onAccent,
                 )
               : null,

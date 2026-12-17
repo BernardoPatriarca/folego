@@ -140,7 +140,7 @@ class _SwapSheetState extends ConsumerState<_SwapSheet> {
                 subtitle: otherHasSwap != null
                     ? const Text(
                         'Substitui a troca já marcada nesse dia.',
-                        style: TextStyle(color: FolegoColors.ember),
+                        style: TextStyle(color: FolegoColors.warning),
                       )
                     : null,
               ),

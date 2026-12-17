@@ -66,7 +66,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
     final sorted = [...r.rows]..sort((a, b) => a.date.compareTo(b.date));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pré-visualização')),
+      appBar: screenAppBar(title: 'Pré-visualização'),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,7 +82,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                             child: BigStat(
                                 label: 'Válidas',
                                 value: '${r.rows.length}',
-                                color: FolegoColors.accent),
+                                color: FolegoColors.text),
                           ),
                           Expanded(
                             child: BigStat(
@@ -90,7 +90,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                                 value: '${r.errors.length}',
                                 color: r.errors.isEmpty
                                     ? FolegoColors.text
-                                    : FolegoColors.ember),
+                                    : FolegoColors.error),
                           ),
                         ]),
                       ),
@@ -165,7 +165,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Icon(Icons.error_outline,
-                                    size: 18, color: FolegoColors.ember),
+                                    size: 18, color: FolegoColors.error),
                                 const SizedBox(width: 8),
                                 Expanded(child: Text(e.toString())),
                               ],
@@ -202,7 +202,7 @@ class _CsvPreviewPageState extends ConsumerState<CsvPreviewPage> {
                                       ? 'já existe · pular'
                                       : 'já existe · substituir',
                                   style: const TextStyle(
-                                      color: FolegoColors.ember, fontSize: 12))
+                                      color: FolegoColors.warning, fontSize: 12))
                               : null,
                         );
                       },

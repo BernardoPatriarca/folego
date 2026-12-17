@@ -28,7 +28,7 @@ class ExercisesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(exercisesProvider).value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Exercícios')),
+      appBar: screenAppBar(title: 'Exercícios'),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Novo exercício',
         onPressed: () => _edit(context, ref, null),
@@ -234,7 +234,7 @@ class MeasureTypesPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(measureTypesProvider).value;
     return Scaffold(
-      appBar: AppBar(title: const Text('Tipos de medida')),
+      appBar: screenAppBar(title: 'Tipos de medida'),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Nova medida',
         onPressed: () => _edit(context, null),

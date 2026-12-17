@@ -25,8 +25,8 @@ class PlanEditorPage extends ConsumerWidget {
       length: 7,
       initialIndex: today.weekday - 1,
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Ficha de treino'),
+        appBar: screenAppBar(
+          title: 'Ficha de treino',
           bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
@@ -515,7 +515,7 @@ class _ItemEditorState extends ConsumerState<_ItemEditor> {
                 onPressed: () => _save(item), child: const Text('Salvar')),
             const SizedBox(height: 8),
             TextButton.icon(
-              style: TextButton.styleFrom(foregroundColor: FolegoColors.ember),
+              style: TextButton.styleFrom(foregroundColor: FolegoColors.error),
               icon: const Icon(Icons.delete_outline),
               label: const Text('Remover da ficha'),
               onPressed: () async {

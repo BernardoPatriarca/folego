@@ -142,7 +142,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
     final last = ref.watch(lastBackupProvider).value;
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Backup e importação')),
+      appBar: screenAppBar(title: 'Backup e importação'),
       body: SafeArea(
         child: AbsorbPointer(
           absorbing: _busy,
@@ -169,7 +169,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
                       style: t.bodySmall?.copyWith(
                           color: last == null ||
                                   DateTime.now().difference(last).inDays > 30
-                              ? FolegoColors.ember
+                              ? FolegoColors.warning
                               : FolegoColors.textSecondary),
                     ),
                     const SizedBox(height: 12),
