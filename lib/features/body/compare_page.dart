@@ -31,7 +31,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
     }
     if (list.length < 2) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Comparar')),
+        appBar: screenAppBar(title: 'Comparar'),
         body: const EmptyState(
             icon: Icons.compare_arrows,
             message: 'São precisas pelo menos duas avaliações para comparar.'),
@@ -75,13 +75,13 @@ class _ComparePageState extends ConsumerState<ComparePage> {
                 flex: 2,
                 child: Text(va == null ? '–' : fmtNum(va, decimals: d),
                     textAlign: TextAlign.end,
-                    style: const TextStyle(fontFeatures: tabular)),
+                    style: numberStyle(15, weight: FontWeight.w500)),
               ),
               Expanded(
                 flex: 2,
                 child: Text(vb == null ? '–' : fmtNum(vb, decimals: d),
                     textAlign: TextAlign.end,
-                    style: const TextStyle(fontFeatures: tabular)),
+                    style: numberStyle(15, weight: FontWeight.w500)),
               ),
               Expanded(
                 flex: 3,
@@ -91,7 +91,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
                   style: numberStyle(15,
                       color: delta == null || delta == 0
                           ? FolegoColors.textSecondary
-                          : FolegoColors.accent),
+                          : FolegoColors.text),
                 ),
               ),
             ],
@@ -119,20 +119,27 @@ class _ComparePageState extends ConsumerState<ComparePage> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Comparar')),
+      appBar: screenAppBar(title: 'Comparar'),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
-            picker('Avaliação A', _a, (v) => setState(() => _a = v)),
-            const SizedBox(height: 12),
-            picker('Avaliação B', _b, (v) => setState(() => _b = v)),
-            const SizedBox(height: 8),
-            Text(
-              _daysBetween(a.date, b.date),
-              style: Theme.of(context).textTheme.bodySmall,
+            AppCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  picker('Avaliação A', _a, (v) => setState(() => _a = v)),
+                  const SizedBox(height: 12),
+                  picker('Avaliação B', _b, (v) => setState(() => _b = v)),
+                  const SizedBox(height: 10),
+                  Text(
+                    _daysBetween(a.date, b.date),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             AppCard(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Column(
@@ -172,7 +179,7 @@ class _ComparePageState extends ConsumerState<ComparePage> {
 }
 
 const _h = TextStyle(
-    fontFamily: headingFont,
-    fontSize: 13,
-    letterSpacing: 1,
-    color: FolegoColors.textSecondary);
+    fontFamily: bodyFont,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    color: FolegoColors.textFaint);

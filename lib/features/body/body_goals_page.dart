@@ -22,7 +22,7 @@ class BodyGoalsPage extends ConsumerWidget {
     final profile = ref.watch(profileProvider).value;
     final types = ref.watch(measureTypesProvider).value ?? const [];
     return Scaffold(
-      appBar: AppBar(title: const Text('Metas corporais')),
+      appBar: screenAppBar(title: 'Metas corporais'),
       floatingActionButton: FloatingActionButton(
         tooltip: 'Nova meta',
         onPressed: () => _edit(context, ref, null),

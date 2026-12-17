@@ -172,7 +172,12 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
         initiallyExpanded: expanded,
         leading: Icon(icon, color: FolegoColors.accent),
         title: Text(title,
-            style: const TextStyle(fontFamily: headingFont, fontSize: 16)),
+            style: const TextStyle(
+                fontFamily: bodyFont,
+                fontSize: 15,
+                fontWeight: FontWeight.w600)),
+        iconColor: FolegoColors.textSecondary,
+        collapsedIconColor: FolegoColors.textSecondary,
         shape: const Border(),
         collapsedShape: const Border(),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -202,8 +207,8 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.editId == null ? 'Nova avaliação' : 'Editar avaliação'),
+      appBar: screenAppBar(
+        title: widget.editId == null ? 'Nova avaliação' : 'Editar avaliação',
       ),
       body: _loading
           ? const LoadingView()
@@ -211,7 +216,7 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
               child: Form(
                 key: _form,
                 child: ListView(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 16),
                   children: [
                     Wrap(
                       spacing: 8,
@@ -238,9 +243,10 @@ class _AssessmentFormPageState extends ConsumerState<AssessmentFormPage> {
                           hintText: 'balança, academia, nutricionista…'),
                     ),
                     const SizedBox(height: 8),
-                    Wrap(spacing: 8, children: [
+                    Wrap(spacing: 8, runSpacing: 8, children: [
                       for (final o in const ['balança', 'academia', 'nutricionista'])
                         ActionChip(
+                          side: BorderSide.none,
                           label: Text(capitalize(o)),
                           onPressed: () => setState(() => _origin.text = o),
                         ),

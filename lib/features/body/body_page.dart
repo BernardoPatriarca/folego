@@ -28,6 +28,7 @@ class BodyPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: screenAppBar(
+        subtitle: profile == null ? null : _profileLine(profile, today),
         title: 'Corpo',
         actions: [
           if (list.length >= 2)
@@ -36,14 +37,12 @@ class BodyPage extends ConsumerWidget {
               icon: Icons.compare_arrows,
               onPressed: () => context.push('/comparar'),
             ),
+          HeaderAction(
+            tooltip: 'Nova avaliação',
+            icon: Icons.add,
+            onPressed: () => context.push('/avaliacao/nova'),
+          ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: FolegoColors.accent,
-        foregroundColor: FolegoColors.onAccent,
-        icon: const Icon(Icons.add),
-        label: const Text('Nova avaliação'),
-        onPressed: () => context.push('/avaliacao/nova'),
       ),
       body: SafeArea(
         child: async.isLoading && !async.hasValue
@@ -51,9 +50,8 @@ class BodyPage extends ConsumerWidget {
             : CustomScrollView(
                 slivers: [
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
                     sliver: SliverList.list(children: [
-                      if (profile != null) _ProfileLine(profile, today),
                       if (list.isEmpty)
                         EmptyState(
                           icon: Icons.accessibility_new,
@@ -63,39 +61,77 @@ class BodyPage extends ConsumerWidget {
                           onAction: () => context.push('/mais/backup'),
                         )
                       else ...[
-                        _Summary(list: list, profile: profile, types: types),
+                        _Summary(
+                            list: list,
+                            profile: profile,
+                            types: types,
+                            goals: goals),
                         const HealthDisclaimer(),
                       ],
-                      SectionTitle('Metas corporais',
-                          trailing: TextButton(
-                            onPressed: () => context.push('/mais/metas-corporais'),
-                            child: const Text('Gerenciar'),
-                          )),
-                      if (goals.isEmpty)
-                        const Text(
-                            'Sem metas. Ex.: peso 75 kg ou gordura 15%.',
-                            style: TextStyle(color: FolegoColors.textSecondary))
-                      else
-                        for (final g in goals)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: BodyGoalCard(
-                                goal: g,
-                                assessments: list,
-                                profile: profile,
-                                types: types),
-                          ),
+                      AppCard(
+                        padding: const EdgeInsets.fromLTRB(16, 6, 6, 14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Semantics(
+                                    header: true,
+                                    child: Text('Metas corporais',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleSmall
+                                            ?.copyWith(fontSize: 15)),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      context.push('/mais/metas-corporais'),
+                                  child: const Text('Gerenciar'),
+                                ),
+                              ],
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: goals.isEmpty
+                                  ? const Text(
+                                      'Sem metas. Ex.: peso 75 kg ou gordura 15%.',
+                                      style: TextStyle(
+                                          color: FolegoColors.textSecondary))
+                                  : Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        for (final (i, g) in goals.indexed) ...[
+                                          if (i > 0) const SizedBox(height: 14),
+                                          BodyGoalCard(
+                                              goal: g,
+                                              assessments: list,
+                                              profile: profile,
+                                              types: types,
+                                              embedded: true),
+                                        ],
+                                      ],
+                                    ),
+                            ),
+                          ],
+                        ),
+                      ),
                       if (list.isNotEmpty)
                         SectionTitle('Histórico (${list.length})'),
                     ]),
                   ),
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                     sliver: SliverList.separated(
                       itemCount: list.length,
                       separatorBuilder: (_, _) => const SizedBox(height: 8),
                       itemBuilder: (context, i) => _HistoryTile(
-                          a: list[i], all: list, profile: profile),
+                          a: list[i],
+                          all: list,
+                          profile: profile,
+                          goals: goals),
                     ),
                   ),
                 ],
@@ -105,24 +141,21 @@ class BodyPage extends ConsumerWidget {
   }
 }
 
-class _ProfileLine extends StatelessWidget {
-  const _ProfileLine(this.p, this.today);
-  final Profile p;
-  final DateTime today;
-
-  @override
-  Widget build(BuildContext context) {
-    final parts = [
+/// "Marina · 29 anos · 167 cm" (subtítulo da aba).
+String _profileLine(Profile p, DateTime today) => [
       p.name,
       if (p.birthDate != null) '${ageOn(p.birthDate!, today)} anos',
       if (p.heightCm != null) '${fmtNum(p.heightCm, decimals: 0)} cm',
-    ];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Text(parts.join(' · '),
-          style: const TextStyle(color: FolegoColors.textSecondary)),
-    );
-  }
+    ].join(' · ');
+
+/// A variação foi boa? Só dá para dizer com uma meta ativa da métrica:
+/// melhorou se andou na direção do alvo. Sem meta, fica neutra.
+bool? improvedFor(String key, double? delta, double? previous,
+    List<BodyGoal> goals) {
+  if (delta == null || delta == 0 || previous == null) return null;
+  final goal = goals.where((g) => g.metric == key).firstOrNull;
+  if (goal == null || goal.target == previous) return null;
+  return (goal.target - previous).sign == delta.sign;
 }
 
 /// Resumo da avaliação mais recente com variação contra a anterior.
@@ -131,16 +164,22 @@ class _Summary extends StatelessWidget {
     required this.list,
     required this.profile,
     required this.types,
+    required this.goals,
   });
 
   final List<BodyAssessment> list;
   final Profile? profile;
   final List<MeasureType> types;
+  final List<BodyGoal> goals;
+
+  /// Peso, gordura e massa muscular vão grandes no bloco de destaque.
+  static const _heroKeys = ['peso_kg', 'gordura_pct', 'massa_muscular_pct'];
 
   @override
   Widget build(BuildContext context) {
     final last = list.first;
     final tiles = <Widget>[];
+    final hero = <Widget>[];
     for (final key in const [
       'peso_kg',
       'imc',
@@ -167,8 +206,29 @@ class _Summary extends StatelessWidget {
             '${fmtNum(delta.abs(), decimals: info.decimals)} desde a última avaliação');
       }
       if (extra != null) semantics.write(', $extra');
-      tiles.add(AppCard(
-        padding: const EdgeInsets.all(14),
+      final variationText = VariationText(
+          delta: delta,
+          unit: info.unit,
+          decimals: info.decimals,
+          suffix: ' vs anterior',
+          improved: improvedFor(key, delta, prev, goals));
+      if (_heroKeys.contains(key)) {
+        hero.add(BigStat(
+          label: info.label,
+          value: fmtNum(v, decimals: info.decimals),
+          unit: info.unit,
+          size: 38,
+          semanticsLabel: semantics.toString(),
+          footer: delta == null ? null : variationText,
+        ));
+        continue;
+      }
+      tiles.add(Container(
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
+        decoration: BoxDecoration(
+          color: FolegoColors.surface,
+          borderRadius: BorderRadius.circular(18),
+        ),
         child: BigStat(
           label: info.label,
           value: fmtNum(v, decimals: info.decimals),
@@ -181,12 +241,8 @@ class _Summary extends StatelessWidget {
               if (extra != null)
                 Text(extra,
                     style: const TextStyle(
-                        fontSize: 12, color: FolegoColors.accent)),
-              VariationText(
-                  delta: delta,
-                  unit: info.unit,
-                  decimals: info.decimals,
-                  suffix: ' vs anterior'),
+                        fontSize: 12, color: FolegoColors.textSecondary)),
+              variationText,
             ],
           ),
         ),
@@ -204,38 +260,102 @@ class _Summary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SectionTitle('Última avaliação · ${fmtDate(last.date)}',
-            trailing: TextButton(
-                onPressed: () => context.push('/avaliacao/${last.id}'),
-                child: const Text('Detalhes'))),
-        if (tiles.isEmpty)
+        AppCard(
+          highlight: true,
+          onTap: () => context.push('/avaliacao/${last.id}'),
+          padding: const EdgeInsets.fromLTRB(18, 8, 8, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Última avaliação · ${fmtDate(last.date)}',
+                      style: const TextStyle(
+                        fontFamily: bodyFont,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: FolegoColors.accent,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                      onPressed: () => context.push('/avaliacao/${last.id}'),
+                      child: const Text('Detalhes')),
+                ],
+              ),
+              if (hero.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: Wrap(
+                    spacing: 20,
+                    runSpacing: 12,
+                    children: hero,
+                  ),
+                )
+              else
+                const Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: Text('Sem peso, gordura ou massa muscular nesta '
+                      'avaliação.',
+                      style: TextStyle(color: FolegoColors.textSecondary)),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (tiles.isEmpty && hero.isEmpty)
           const Text('A última avaliação só tem medidas.',
               style: TextStyle(color: FolegoColors.textSecondary))
         else
           LayoutBuilder(builder: (context, c) {
             final cols = c.maxWidth > 520 ? 3 : 2;
-            final w = (c.maxWidth - (cols - 1) * 8) / cols;
+            final w = (c.maxWidth - (cols - 1) * 10) / cols;
             return Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 10,
+              runSpacing: 10,
               children: [for (final t in tiles) SizedBox(width: w, child: t)],
             );
           }),
         if (whr != null || wht != null) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           AppCard(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (whr != null)
-                  Text('Relação cintura/quadril: ${fmtNum(whr, decimals: 2)}'),
+                  _RatioLine('Relação cintura/quadril', whr),
+                if (whr != null && wht != null) const SizedBox(height: 8),
                 if (wht != null)
-                  Text('Relação cintura/altura: ${fmtNum(wht, decimals: 2)}'),
+                  _RatioLine('Relação cintura/altura', wht),
               ],
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+class _RatioLine extends StatelessWidget {
+  const _RatioLine(this.label, this.value);
+  final String label;
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$label: ${fmtNum(value, decimals: 2)}',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          Expanded(
+              child: Text(label,
+                  style: const TextStyle(color: FolegoColors.textSecondary))),
+          Text(fmtNum(value, decimals: 2), style: numberStyle(20)),
+        ],
+      ),
     );
   }
 }
@@ -249,10 +369,16 @@ String _spoken(String unit) => switch (unit) {
     };
 
 class _HistoryTile extends StatelessWidget {
-  const _HistoryTile({required this.a, required this.all, this.profile});
+  const _HistoryTile({
+    required this.a,
+    required this.all,
+    this.profile,
+    this.goals = const [],
+  });
   final BodyAssessment a;
   final List<BodyAssessment> all;
   final Profile? profile;
+  final List<BodyGoal> goals;
 
   @override
   Widget build(BuildContext context) {
@@ -274,7 +400,7 @@ class _HistoryTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(fmtDate(a.date),
-                    style: Theme.of(context).textTheme.titleMedium),
+                    style: numberStyle(17, weight: FontWeight.w600)),
                 Text(
                     [
                       if (a.origin != null) capitalize(a.origin!),
@@ -284,7 +410,11 @@ class _HistoryTile extends StatelessWidget {
               ],
             ),
           ),
-          VariationText(delta: dw, unit: 'kg'),
+          VariationText(
+              delta: dw,
+              unit: 'kg',
+              improved: improvedFor('peso_kg', dw,
+                  previousValue(all, a, 'peso_kg', profile), goals)),
           const Icon(Icons.chevron_right, color: FolegoColors.textSecondary),
         ],
       ),
@@ -301,7 +431,11 @@ class BodyGoalCard extends StatelessWidget {
     required this.profile,
     required this.types,
     this.trailing,
+    this.embedded = false,
   });
+
+  /// Dentro de outro card (aba Corpo): sem o próprio fundo.
+  final bool embedded;
 
   final BodyGoal goal;
   final List<BodyAssessment> assessments;
@@ -332,8 +466,7 @@ class BodyGoalCard extends StatelessWidget {
           '${fmtNum(goal.target, decimals: d, trim: false)}$u · '
           '${p.reached ? 'meta atingida!' : 'faltam ${fmtNum(p.remaining, decimals: d, trim: false)}$u'}';
     }
-    return AppCard(
-      child: Semantics(
+    final content = Semantics(
         label: 'Meta de ${info.label}: $line'
             '${goal.targetDate != null ? ', até ${fmtDate(goal.targetDate!)}' : ''}',
         excludeSemantics: true,
@@ -344,7 +477,10 @@ class BodyGoalCard extends StatelessWidget {
               children: [
                 Expanded(
                     child: Text(info.label,
-                        style: Theme.of(context).textTheme.titleMedium)),
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontSize: 15))),
                 if (goal.targetDate != null)
                   Text('até ${fmtDate(goal.targetDate!)}',
                       style: Theme.of(context).textTheme.bodySmall),
@@ -352,14 +488,18 @@ class BodyGoalCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(line, style: const TextStyle(fontFeatures: tabular)),
+            Text(line,
+                style: const TextStyle(
+                    fontFeatures: tabular,
+                    color: FolegoColors.textSecondary,
+                    fontSize: 13.5)),
             if (p != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               ProgressBar(p.fraction),
             ],
           ],
         ),
-      ),
     );
+    return embedded ? content : AppCard(child: content);
   }
 }

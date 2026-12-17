@@ -69,12 +69,21 @@ class AssessmentDetailPage extends ConsumerWidget {
                     if (key == 'imc')
                       Text(bmiCategory(v).label,
                           style: const TextStyle(
-                              fontSize: 12, color: FolegoColors.accent)),
+                              fontSize: 12, color: FolegoColors.accentStrong)),
                   ],
                 ),
               ),
-              Text('${fmtNum(v, decimals: info.decimals)}$u',
-                  style: numberStyle(18)),
+              Text.rich(TextSpan(children: [
+                TextSpan(
+                    text: fmtNum(v, decimals: info.decimals),
+                    style: numberStyle(20)),
+                if (u.isNotEmpty)
+                  TextSpan(
+                      text: u,
+                      style: numberStyle(13,
+                          color: FolegoColors.textSecondary,
+                          weight: FontWeight.w500)),
+              ])),
             ],
           ),
         ),
@@ -121,28 +130,26 @@ class AssessmentDetailPage extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('AVALIAÇÃO ${fmtDate(a.date)}'),
+      appBar: screenAppBar(
+        subtitle: a.origin == null ? 'Avaliação' : 'Avaliação · ${capitalize(a.origin!)}',
+        title: fmtDate(a.date),
         actions: [
-          IconButton(
+          HeaderAction(
             tooltip: 'Editar',
-            icon: const Icon(Icons.edit_outlined),
+            icon: Icons.edit_outlined,
             onPressed: () => context.push('/avaliacao/$id/editar'),
           ),
-          IconButton(
+          HeaderAction(
             tooltip: 'Excluir',
-            icon: const Icon(Icons.delete_outline),
+            icon: Icons.delete_outline,
             onPressed: () => _delete(context, ref, a),
           ),
         ],
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 24),
           children: [
-            if (a.origin != null)
-              Text('Origem: ${capitalize(a.origin!)}',
-                  style: const TextStyle(color: FolegoColors.textSecondary)),
             for (final (title, rows) in sections)
               if (rows.any((w) => w is! SizedBox)) ...[
                 SectionTitle(title),
@@ -158,16 +165,18 @@ class AssessmentDetailPage extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (whr != null)
-                      Text('Cintura/quadril: ${fmtNum(whr, decimals: 2)}'),
+                      Text('Cintura/quadril: ${fmtNum(whr, decimals: 2)}',
+                          style: const TextStyle(fontFeatures: tabular)),
                     if (wht != null)
-                      Text('Cintura/altura: ${fmtNum(wht, decimals: 2)}'),
+                      Text('Cintura/altura: ${fmtNum(wht, decimals: 2)}',
+                          style: const TextStyle(fontFeatures: tabular)),
                   ],
                 ),
               ),
             ],
             if (a.note != null) ...[
               const SectionTitle('Observação'),
-              Text(a.note!),
+              AppCard(child: Text(a.note!)),
             ],
             const HealthDisclaimer(),
           ],
