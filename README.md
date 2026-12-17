@@ -8,8 +8,8 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
 
 - 100% offline e local (SQLite). Sem backend, login, analytics nem permissão
   de internet no APK de release.
-- Abre direto, sem PIN (pedido do dono). `FLAG_SECURE` continua ligado
-  (sem prints do app e conteúdo escondido no app switcher).
+- Abre direto, sem PIN, e permite prints (pedidos do dono: `FLAG_SECURE`
+  desligado).
 - Já nasce com o perfil e a avaliação física de exemplo
   (`lib/core/db/personal_seed.dart`).
 - **Ficha de treino semanal** (schema 3): treino de cada dia da semana com
