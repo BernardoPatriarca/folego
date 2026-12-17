@@ -354,8 +354,8 @@ void main() {
     });
   });
 
-  group('dados iniciais do dono', () {
-    test('banco novo já vem com perfil e a avaliação de 05/10/2026',
+  group('dados iniciais de exemplo', () {
+    test('banco novo já vem com o perfil e a avaliação de exemplo',
         () async {
       sqfliteFfiInit();
       final seeded =
@@ -373,6 +373,25 @@ void main() {
       expect(bmi(a['peso_kg'], p.heightCm), closeTo(22.73, 0.01));
       expect(a.measures, hasLength(11));
       await seeded.close();
+    });
+
+    test('reabrir um banco que já existe (atualizar o app) não grava os '
+        'dados de exemplo', () async {
+      sqfliteFfiInit();
+      final path = '${Directory.systemTemp.createTempSync().path}/meu.db';
+      final mine = await openWithFactory(databaseFactoryFfi, path);
+      await mine.update('perfil', {'nome': 'Dono', 'altura_cm': 180});
+      await mine.delete('avaliacao_corporal');
+      await mine.delete('ficha_treino');
+      await mine.close();
+
+      final again = await openWithFactory(databaseFactoryFfi, path);
+      final p = (await ConfigRepository(again).profile())!;
+      expect(p.name, 'Dono');
+      expect(p.heightCm, 180);
+      expect(await BodyRepository(again).assessments(), isEmpty);
+      expect(await again.query('ficha_treino'), isEmpty);
+      await again.close();
     });
 
     test('migração v1 → atual mantém os dados e soma a avaliação', () async {

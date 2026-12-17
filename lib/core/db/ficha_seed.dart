@@ -1,5 +1,6 @@
-// Ficha de treino semanal do dono do app (schema 3): exercícios principais,
-// substitutos em ordem de preferência, séries, faixas de repetição e descanso.
+// Ficha de treino semanal de exemplo (schema 3), de uma pessoa fictícia:
+// exercícios principais, substitutos em ordem de preferência, séries, faixas
+// de repetição e descanso.
 //
 // Gravada uma única vez: se já houver algum treino na ficha, nada é inserido.
 // Exercícios que já existem no catálogo (mesmo nome) são reaproveitados.
@@ -138,115 +139,225 @@ class _Day {
   final String? note;
 }
 
+/// 5º exercício dos dias de cardio + core (schema 4). Só a migração usa:
+/// completa fichas antigas que tinham 4 exercícios nesses dias.
+const _coreFifth = _Item(
+  'Russian twist',
+  3,
+  16,
+  20,
+  ['Escalador', 'Prancha com toque no ombro'],
+  rest: 90,
+  inc: 0,
+  note: 'Reps somando os dois lados.',
+);
+
+/// Observação da segunda nas fichas antigas (schema 5 troca a antiga por
+/// esta). Só a migração usa.
+const mondayNote = 'Descanso: 4 min no 1º exercício, 2,5 min nos demais.';
+const oldMondayNote = 'Descanso: 2–3 min no 1º exercício, 60–90 s nos demais.';
+
+// Ficha de exemplo (pessoa fictícia): corpo todo 3x por semana, cardio +
+// core em dois dias e fim de semana livre.
+
 const _cardioCore = [
-  _Item('Flexão', 4, null, null,
-      ['Flexão inclinada ou de joelhos', 'Flexão declinada'],
-      rest: 120,
-      inc: 0,
-      note: 'Perto da falha. Inclinada/joelho = mais fácil; '
-          'declinada = mais difícil.'),
-  _Item('Prancha', 3, 30, 60, ['Prancha lateral', 'Dead bug'],
-      rest: 90, inc: 0),
-  _Item('Abdominal crunch', 3, 15, 20,
-      ['Abdominal na polia', 'Abdominal bicicleta'],
-      rest: 90, inc: 0),
-  _Item('Elevação de pernas', 3, 10, 15,
-      ['Elevação de pernas pendurado', 'Abdominal canivete'],
-      rest: 90, inc: 0),
-  _coreFifth,
+  _Item(
+    'Dead bug',
+    3,
+    10,
+    12,
+    ['Prancha', 'Elevação de pernas'],
+    rest: 60,
+    inc: 0,
+  ),
+  _Item(
+    'Abdominal bicicleta',
+    3,
+    16,
+    20,
+    ['Abdominal crunch', 'Russian twist'],
+    rest: 60,
+    inc: 0,
+    note: 'Reps somando os dois lados.',
+  ),
+  _Item(
+    'Prancha lateral',
+    3,
+    20,
+    40,
+    ['Prancha', 'Prancha com toque no ombro'],
+    rest: 60,
+    inc: 0,
+    perSide: true,
+  ),
+  _Item(
+    'Escalador',
+    3,
+    20,
+    30,
+    ['Abdominal canivete', 'Elevação de pernas'],
+    rest: 60,
+    inc: 0,
+  ),
+  _Item(
+    'Flexão inclinada ou de joelhos',
+    3,
+    null,
+    null,
+    ['Flexão', 'Flexão declinada'],
+    rest: 90,
+    inc: 0,
+    note: 'Perto da falha.',
+  ),
 ];
 
-/// 5º exercício dos dias de cardio + core (schema 4).
-const _coreFifth = _Item('Russian twist', 3, 16, 20,
-    ['Escalador', 'Prancha com toque no ombro'],
-    rest: 90, inc: 0, note: 'Reps somando os dois lados.');
-
-/// Observação da segunda (schema 5 troca a antiga por esta).
-const mondayNote = 'Descanso: 4 min no 1º exercício, 2,5 min nos demais.';
-const oldMondayNote =
-    'Descanso: 2–3 min no 1º exercício, 60–90 s nos demais.';
-
-const _cardioNote = 'Cardio moderado 25–35 min: bike, escada, elíptico, '
-    'pular corda ou caminhada rápida.';
+const _cardioNote =
+    'Cardio leve a moderado 30–40 min: caminhada inclinada, '
+    'bike ou elíptico.';
 
 const fichaDays = <_Day>[
-  _Day(1, 'Superior A (empurrar)', 'musculacao', [
-    _Item('Supino reto', 4, 6, 10,
-        ['Supino com halteres', 'Supino na máquina', 'Flexão com carga'],
-        rest: 240),
-    _Item('Supino inclinado com halteres', 3, 8, 12, [
-      'Supino inclinado com barra',
-      'Supino inclinado na máquina',
-      'Crossover de baixo para cima'
-    ]),
-    _Item('Desenvolvimento', 3, 8, 12, [
-      'Desenvolvimento com halteres',
-      'Desenvolvimento na máquina',
-      'Arnold press'
-    ]),
-    _Item('Elevação lateral', 3, 12, 15,
-        ['Elevação lateral na polia', 'Elevação lateral na máquina'],
-        inc: 1),
-    _Item('Tríceps na polia', 3, 10, 12,
-        ['Tríceps corda', 'Tríceps banco', 'Paralelas']),
-    _Item('Tríceps francês', 2, 10, 12, [
-      'Tríceps testa',
-      'Tríceps na polia acima da cabeça',
-      'Coice com halter'
-    ]),
-  ], note: mondayNote),
-  _Day(2, 'Inferior A (quadríceps)', 'musculacao', [
-    _Item('Agachamento livre', 4, 6, 10,
-        ['Agachamento no Smith', 'Hack squat', 'Agachamento goblet'],
-        rest: 240, inc: 5),
-    _Item('Leg press', 3, 10, 12, ['Hack squat', 'Agachamento sumô com halter'],
-        inc: 5),
-    _Item('Cadeira extensora', 3, 12, 15, ['Agachamento sissy', 'Step-up']),
-    _Item('Afundo búlgaro', 3, 10, 10,
-        ['Afundo andando', 'Step-up', 'Leg press unilateral'],
-        perSide: true),
-    _Item('Panturrilha em pé', 4, 12, 15, [
-      'Panturrilha no leg press',
-      'Panturrilha no Smith',
-      'Panturrilha unilateral no degrau'
-    ]),
-  ]),
-  _Day(3, 'Cardio + core', 'cardio_core', _cardioCore,
-      cardioMin: 25, cardioMax: 35, note: _cardioNote),
-  _Day(4, 'Superior B (puxar)', 'musculacao', [
-    _Item('Puxada na frente', 4, 6, 10,
-        ['Barra fixa', 'Barra fixa assistida', 'Puxada pegada neutra'],
-        rest: 240, note: 'Ou barra fixa (assistida com elástico/graviton).'),
-    _Item('Remada curvada', 3, 8, 12, [
-      'Remada cavalinho',
+  _Day(1, 'Corpo todo A', 'musculacao', [
+    _Item(
+      'Agachamento goblet',
+      3,
+      10,
+      12,
+      ['Leg press', 'Agachamento no Smith'],
+      rest: 180,
+      inc: 2,
+    ),
+    _Item(
+      'Supino com halteres',
+      3,
+      8,
+      12,
+      ['Supino na máquina', 'Flexão com carga'],
+      rest: 120,
+      inc: 2,
+    ),
+    _Item(
       'Remada unilateral com halter',
-      'Remada na máquina'
-    ]),
-    _Item('Remada baixa no triângulo', 3, 10, 12,
-        ['Remada na máquina', 'Remada serrote']),
-    _Item('Face pull', 3, 12, 15,
-        ['Crucifixo invertido com halteres', 'Voador invertido'],
-        inc: 1),
-    _Item('Rosca direta', 3, 10, 12,
-        ['Rosca com halteres', 'Rosca na polia', 'Rosca Scott']),
-    _Item('Rosca martelo', 2, 10, 12, ['Rosca martelo na corda', 'Rosca inversa']),
+      3,
+      10,
+      12,
+      ['Remada na máquina', 'Remada serrote'],
+      rest: 120,
+      inc: 2,
+      perSide: true,
+    ),
+    _Item(
+      'Elevação lateral',
+      3,
+      12,
+      15,
+      ['Elevação lateral na polia', 'Elevação lateral na máquina'],
+      rest: 90,
+      inc: 1,
+    ),
+    _Item(
+      'Prancha',
+      3,
+      30,
+      45,
+      ['Prancha lateral', 'Dead bug'],
+      rest: 60,
+      inc: 0,
+    ),
+  ], note: 'Descanso: 3 min no 1º exercício, 1,5–2 min nos demais.'),
+  _Day(
+    2,
+    'Cardio + core',
+    'cardio_core',
+    _cardioCore,
+    cardioMin: 30,
+    cardioMax: 40,
+    note: _cardioNote,
+  ),
+  _Day(3, 'Corpo todo B', 'musculacao', [
+    _Item(
+      'Levantamento terra romeno',
+      3,
+      8,
+      10,
+      ['Stiff com halteres', 'Good morning'],
+      rest: 180,
+      inc: 5,
+    ),
+    _Item(
+      'Desenvolvimento com halteres',
+      3,
+      8,
+      12,
+      ['Desenvolvimento na máquina', 'Arnold press'],
+      rest: 120,
+      inc: 2,
+    ),
+    _Item('Puxada na frente', 3, 10, 12, [
+      'Puxada pegada neutra',
+      'Barra fixa assistida',
+    ], rest: 120),
+    _Item(
+      'Afundo andando',
+      3,
+      10,
+      10,
+      ['Afundo búlgaro', 'Step-up'],
+      rest: 120,
+      inc: 2,
+      perSide: true,
+    ),
+    _Item(
+      'Rosca martelo',
+      3,
+      10,
+      12,
+      ['Rosca martelo na corda', 'Rosca com halteres'],
+      rest: 90,
+      inc: 1,
+    ),
   ]),
-  _Day(5, 'Inferior B (posterior/glúteo)', 'musculacao', [
-    _Item('Levantamento terra romeno', 4, 8, 10,
-        ['Stiff com halteres', 'Good morning', 'Hiperextensão com carga'],
-        rest: 240, inc: 5),
-    _Item('Hip thrust', 3, 8, 12,
-        ['Glute bridge', 'Hip thrust na máquina', 'Coice na polia'],
-        inc: 5),
-    _Item('Mesa flexora', 3, 10, 12,
-        ['Cadeira flexora', 'Flexora em pé', 'Nordic curl']),
-    _Item('Cadeira abdutora', 3, 12, 15,
-        ['Abdução na polia', 'Caminhada lateral com elástico']),
-    _Item('Panturrilha sentado', 4, 12, 15,
-        ['Panturrilha no leg press', 'Panturrilha em pé']),
+  _Day(
+    4,
+    'Cardio + core',
+    'cardio_core',
+    _cardioCore,
+    cardioMin: 30,
+    cardioMax: 40,
+    note: _cardioNote,
+  ),
+  _Day(5, 'Corpo todo C', 'musculacao', [
+    _Item(
+      'Hip thrust',
+      4,
+      8,
+      12,
+      ['Glute bridge', 'Hip thrust na máquina'],
+      rest: 180,
+      inc: 5,
+    ),
+    _Item('Supino inclinado na máquina', 3, 10, 12, [
+      'Supino inclinado com halteres',
+      'Crossover de baixo para cima',
+    ], rest: 120),
+    _Item('Remada baixa no triângulo', 3, 10, 12, [
+      'Remada cavalinho',
+      'Remada na máquina',
+    ], rest: 120),
+    _Item('Cadeira flexora', 3, 12, 15, [
+      'Mesa flexora',
+      'Flexora em pé',
+    ], rest: 90),
+    _Item(
+      'Tríceps corda',
+      3,
+      12,
+      15,
+      ['Tríceps na polia', 'Tríceps banco'],
+      rest: 90,
+      inc: 1,
+    ),
   ]),
-  _Day(6, 'Cardio + core', 'cardio_core', _cardioCore,
-      cardioMin: 25, cardioMax: 35, note: _cardioNote),
+  _Day(6, 'Descanso', 'descanso', []),
   _Day(7, 'Descanso', 'descanso', []),
 ];
 

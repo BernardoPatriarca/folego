@@ -63,6 +63,15 @@ jobs:
       - name: APKs por arquitetura
         run: flutter build apk --release --split-per-abi
 
+      - name: Nomes fixos dos APKs (links do README)
+        run: |
+          cd build/app/outputs/flutter-apk
+          mv app-release.apk folego.apk
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            mv "app-$abi-release.apk" "folego-$abi.apk"
+          done
+          rm -f *.sha1
+
       - name: Conferir que não há permissão INTERNET
         run: |
           AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
@@ -75,7 +84,7 @@ jobs:
               echo "::error::$apk pede INTERNET"; exit 1
             fi
           done
-          "$AAPT2" dump badging app-release.apk | grep -E "^package:|application-label"
+          "$AAPT2" dump badging folego.apk | grep -E "^package:|application-label"
           if [ -f ../../../../android/key.properties ]; then SIG="chave de release"; else SIG="chave de TESTE"; fi
           {
             echo "## Fôlego — APKs"
@@ -90,7 +99,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: folego-apk
-          path: build/app/outputs/flutter-apk/*.apk
+          path: build/app/outputs/flutter-apk/folego*.apk
 
       - name: Publicar release
         uses: softprops/action-gh-release@v2
@@ -98,6 +107,9 @@ jobs:
           tag_name: v${{ steps.ver.outputs.v }}-build.${{ github.run_number }}
           name: Fôlego ${{ steps.ver.outputs.v }} (build ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
-          prerelease: true
+          # Na master vira a release "Latest" (links fixos do README);
+          # nas outras branches continua pré-release.
+          prerelease: ${{ github.ref != 'refs/heads/master' }}
+          make_latest: ${{ github.ref == 'refs/heads/master' }}
           body_path: ${{ runner.temp }}/notas.md
-          files: build/app/outputs/flutter-apk/*.apk
+          files: build/app/outputs/flutter-apk/folego*.apk

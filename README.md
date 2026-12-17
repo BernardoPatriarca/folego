@@ -6,12 +6,27 @@ depois **lança** o que fez e o esforço, registra o **cardio** com os números
 do relógio e as **avaliações corporais**. O app mostra a **evolução**,
 **recordes**, **sequência** e um **extrato semanal**.
 
+## Baixar
+
+APK mais recente para Android 7.0 ou mais novo. Todos instalam por cima da
+versão que já está no celular, sem perder os dados.
+
+- [folego-arm64-v8a.apk](https://github.com/BernardoPatriarca/folego/releases/latest/download/folego-arm64-v8a.apk): celulares dos últimos anos (64 bits). Na dúvida, baixe este.
+- [folego-armeabi-v7a.apk](https://github.com/BernardoPatriarca/folego/releases/latest/download/folego-armeabi-v7a.apk): celulares antigos de 32 bits.
+- [folego-x86_64.apk](https://github.com/BernardoPatriarca/folego/releases/latest/download/folego-x86_64.apk): emuladores.
+- [folego.apk](https://github.com/BernardoPatriarca/folego/releases/latest/download/folego.apk): universal, funciona em qualquer um (arquivo maior).
+
+Todas as versões: [Releases](https://github.com/BernardoPatriarca/folego/releases).
+
 - 100% offline e local (SQLite). Sem backend, login, analytics nem permissão
   de internet no APK de release.
 - Abre direto, sem PIN, e permite prints (pedidos do dono: `FLAG_SECURE`
   desligado).
-- Já nasce com o perfil e a avaliação física de exemplo
-  (`lib/core/db/personal_seed.dart`).
+- Instalação nova já abre com dados de exemplo de uma pessoa fictícia
+  (perfil, uma avaliação física e a ficha semanal, em
+  `lib/core/db/personal_seed.dart` e `lib/core/db/ficha_seed.dart`), prontos
+  para capturas de tela. Esses dados só entram num banco novo: atualizar o APK
+  por cima nunca troca os dados de quem já usa o app.
 - **Ficha de treino semanal** (schema 3): treino de cada dia da semana com
   exercícios principais e substitutos em ordem de preferência, séries, faixa de
   reps e descanso, já com a ficha do dono (`lib/core/db/ficha_seed.dart`). A

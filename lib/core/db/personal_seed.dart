@@ -1,6 +1,8 @@
-// Dados iniciais do dono do app: perfil e a avaliação física de 05/10/2026
-// (academia). Gravados uma única vez, na criação do banco ou na migração
-// para o schema 2, sem sobrescrever o que já existir.
+// Dados iniciais de exemplo, de uma pessoa fictícia: perfil e uma avaliação
+// física (academia). Servem para o app já abrir com conteúdo e para as
+// capturas de tela. Gravados uma única vez, na criação do banco ou na
+// migração para o schema 2, sem sobrescrever o que já existir: quem atualiza
+// o app mantém os próprios dados.
 import 'package:sqflite/sqflite.dart';
 
 const _assessmentDate = '2026-10-05';

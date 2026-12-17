@@ -62,16 +62,19 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
 
-    expect(find.text('4:00'), findsOneWidget);
-    expect(find.text('Próxima: série 2 de 4 · Supino reto'), findsOneWidget);
-    expect(alerts.scheduled.last, const Duration(seconds: 240));
+    expect(find.text('3:00'), findsOneWidget);
+    expect(
+      find.text('Próxima: série 2 de 3 · Agachamento goblet'),
+      findsOneWidget,
+    );
+    expect(alerts.scheduled.last, const Duration(seconds: 180));
 
     await tester.tap(find.text('+15'));
     await settle(tester);
-    expect(find.text('4:15'), findsOneWidget);
-    expect(alerts.scheduled.last, const Duration(seconds: 255));
+    expect(find.text('3:15'), findsOneWidget);
+    expect(alerts.scheduled.last, const Duration(seconds: 195));
 
-    now = now.add(const Duration(seconds: 256));
+    now = now.add(const Duration(seconds: 196));
     await settle(tester);
     expect(find.text('Bora, próxima série!'), findsOneWidget);
     expect(alerts.rings, 1);
@@ -103,10 +106,10 @@ void main() {
     final alerts = FakeAlerts();
     final db = await openWidgetDb();
     await seedFicha(db);
-    now = DateTime(2026, 11, 25, 9); // quarta: cardio + core (prancha)
+    now = DateTime(2026, 11, 23, 9); // segunda: termina com prancha
     await pumpApp(tester, db, alerts: alerts, now: () => now);
     final ctx = tester.element(find.byType(Scaffold).first);
-    GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 25));
+    GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 23));
     await settle(tester);
 
     final play = find.byKey(const Key('cronometro-1'));

@@ -35,15 +35,15 @@ void main() {
       expect(all.map((p) => p.weekday), [1, 2, 3, 4, 5, 6, 7]);
       expect(all.map((p) => p.type), [
         PlanType.strength,
+        PlanType.cardioCore,
         PlanType.strength,
         PlanType.cardioCore,
         PlanType.strength,
-        PlanType.strength,
-        PlanType.cardioCore,
+        PlanType.rest,
         PlanType.rest,
       ]);
-      expect(all.map((p) => p.items.length), [6, 5, 5, 6, 5, 5, 0]);
-      expect(all.map((p) => p.dailyGoal), [5, 5, 5, 5, 5, 5, 0]);
+      expect(all.map((p) => p.items.length), [5, 5, 5, 5, 5, 0, 0]);
+      expect(all.map((p) => p.dailyGoal), [5, 5, 5, 5, 5, 0, 0]);
       // pelo menos 10 opções (principal + substitutos) em todo dia de treino
       for (final p in all.where((p) => p.type != PlanType.rest)) {
         expect(p.items.fold(0, (n, i) => n + i.options.length),
@@ -51,17 +51,17 @@ void main() {
         expect(p.items.every((i) => i.substitutes.length >= 2), isTrue,
             reason: p.name);
       }
-      expect(all[2].items.last.exercise.name, 'Russian twist');
-      final supino = all[0].items.first;
-      expect(supino.exercise.name, 'Supino reto');
-      expect(supino.prescription, '4 × 6–10');
-      expect(supino.restSec, 240);
-      expect(supino.substitutes.map((e) => e.name),
-          ['Supino com halteres', 'Supino na máquina', 'Flexão com carga']);
-      expect(all[2].cardioLabel, '25–35 min');
-      expect(all[2].items.first.prescription, '4 × perto da falha');
-      expect(all[1].items[3].prescription, '3 × 10 por perna');
-      expect(all[1].items.first.incrementKg, 5);
+      expect(all[1].items.last.exercise.name, 'Flexão inclinada ou de joelhos');
+      final goblet = all[0].items.first;
+      expect(goblet.exercise.name, 'Agachamento goblet');
+      expect(goblet.prescription, '3 × 10–12');
+      expect(goblet.restSec, 180);
+      expect(goblet.substitutes.map((e) => e.name),
+          ['Leg press', 'Agachamento no Smith']);
+      expect(all[1].cardioLabel, '30–40 min');
+      expect(all[1].items.last.prescription, '3 × perto da falha');
+      expect(all[2].items[3].prescription, '3 × 10 por perna');
+      expect(all[2].items.first.incrementKg, 5);
     });
 
     test('reaproveita exercícios do catálogo e todos têm imagem', () async {
@@ -74,23 +74,24 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
   e.id IN (SELECT exercicio_id FROM ficha_exercicio) OR
   e.id IN (SELECT exercicio_id FROM ficha_substituto))''');
       expect(semImagem, isEmpty);
-      final novos = await db.query('exercicio', where: "nome = 'Hack squat'");
+      final novos =
+          await db.query('exercicio', where: "nome = 'Agachamento goblet'");
       expect(novos.single['ativo'], 0);
     });
 
-    test('sábado é cópia independente da quarta', () async {
+    test('quinta é cópia independente da terça', () async {
       final all = await plans.plans();
-      await plans.deleteItem(all[2].items.first.id!);
+      await plans.deleteItem(all[1].items.first.id!);
       final again = await plans.plans();
-      expect(again[2].items, hasLength(4));
-      expect(again[5].items, hasLength(5));
+      expect(again[1].items, hasLength(4));
+      expect(again[3].items, hasLength(5));
     });
 
     test('não duplica se rodar de novo', () async {
       await seedFicha(db);
       expect(await plans.plans(), hasLength(7));
       final n = await db.rawQuery('SELECT COUNT(*) AS n FROM ficha_exercicio');
-      expect(n.first['n'], 32);
+      expect(n.first['n'], 25);
     });
 
     test('todo exercício da ficha tem pictograma empacotado', () async {
@@ -120,7 +121,7 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       items = (await plans.plans()).first.items;
       expect(items.first.exercise.name, 'Abdominal');
       await plans.deleteItem(id);
-      expect((await plans.plans()).first.items, hasLength(6));
+      expect((await plans.plans()).first.items, hasLength(5));
     });
 
     test('mudar séries e reps', () async {
@@ -128,7 +129,7 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       await plans.updateItem(item.copyWith(sets: 5, repsMin: 5, repsMax: 8));
       final again = (await plans.plans()).first.items.first;
       expect(again.prescription, '5 × 5–8');
-      expect(again.restSec, 240);
+      expect(again.restSec, 180);
     });
 
     test('substitutos: adicionar, reordenar, remover e promover', () async {
@@ -136,23 +137,24 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
       final subs = item.substitutes.map((e) => e.id!).toList();
       await plans.reorderSubstitutes(item.id!, subs.reversed.toList());
       var now = (await plans.plans()).first.items.first;
-      expect(now.substitutes.first.name, 'Flexão com carga');
+      expect(now.substitutes.first.name, 'Agachamento no Smith');
       await plans.removeSubstitute(item.id!, subs.first);
       now = (await plans.plans()).first.items.first;
-      expect(now.substitutes, hasLength(2));
+      expect(now.substitutes, hasLength(1));
       await plans.addSubstitute(item.id!, subs.first);
       now = (await plans.plans()).first.items.first;
       expect(now.substitutes.last.id, subs.first);
       await plans.promoteSubstitute(item.id!, subs.first);
       now = (await plans.plans()).first.items.first;
-      expect(now.exercise.name, 'Supino com halteres');
-      expect(now.substitutes.first.name, 'Supino reto');
+      expect(now.exercise.name, 'Leg press');
+      expect(now.substitutes.first.name, 'Agachamento goblet');
     });
 
     test('exercício na ficha não pode ser excluído do catálogo', () async {
       final catalog = CatalogRepository(db);
-      final id = (await db.query('exercicio', where: "nome = 'Hack squat'"))
-          .first['id'] as int;
+      final id =
+          (await db.query('exercicio', where: "nome = 'Agachamento goblet'"))
+              .first['id'] as int;
       expect(() => catalog.deleteExercise(id), throwsA(isA<CatalogException>()));
     });
   });
@@ -235,11 +237,11 @@ SELECT e.nome FROM exercicio e WHERE e.imagem IS NULL AND (
             version: 3, onCreate: (d, _) => migrate(d, 0, 3)));
     // simula a ficha antiga (4 itens nos dias de core) com uma série lançada
     await v3.rawDelete('''
-DELETE FROM ficha_exercicio WHERE exercicio_id =
-  (SELECT id FROM exercicio WHERE nome = 'Russian twist')''');
+DELETE FROM ficha_exercicio WHERE ordem = 4 AND ficha_treino_id IN
+  (SELECT id FROM ficha_treino WHERE tipo = 'cardio_core')''');
     final before = await PlanRepository(v3, WorkoutRepository(v3)).plans();
-    expect(before[2].items, hasLength(4));
-    final it = before[2].items.first;
+    expect(before[1].items, hasLength(4));
+    final it = before[1].items.first;
     await PlanRepository(v3, WorkoutRepository(v3)).saveSet(
         date: DateTime(2026, 12, 9), planItemId: it.id,
         exerciseId: it.exercise.id!, number: 1, loadKg: null, reps: 20);
@@ -248,14 +250,14 @@ DELETE FROM ficha_exercicio WHERE exercicio_id =
     final v4 = await openWithFactory(databaseFactoryFfi, path);
     final repo = PlanRepository(v4, WorkoutRepository(v4));
     final after = await repo.plans();
-    expect(after[2].items.map((i) => i.exercise.name).last, 'Russian twist');
-    expect(after[2].items, hasLength(5));
-    expect(after[5].items, hasLength(5));
-    expect(after[2].items.last.substitutes.map((e) => e.name),
+    expect(after[1].items.map((i) => i.exercise.name).last, 'Russian twist');
+    expect(after[1].items, hasLength(5));
+    expect(after[3].items, hasLength(5));
+    expect(after[1].items.last.substitutes.map((e) => e.name),
         ['Escalador', 'Prancha com toque no ombro']);
     expect(await repo.setsFor(DateTime(2026, 12, 9)), hasLength(1));
     await addCoreFifthExercise(v4);
-    expect((await repo.plans())[2].items, hasLength(5));
+    expect((await repo.plans())[1].items, hasLength(5));
     await v4.close();
   });
 
@@ -269,6 +271,8 @@ DELETE FROM ficha_exercicio WHERE exercicio_id =
     final w = WorkoutRepository(v2);
     final flexao = (await v2.query('exercicio', where: "nome = 'Flexão'"))
         .first['id'] as int;
+    final prancha = (await v2.query('exercicio', where: "nome = 'Prancha'"))
+        .first['id'] as int;
     await w.logDone(date: DateTime(2026, 11, 1), exerciseId: flexao, done: 30);
     await v2.close();
 
@@ -279,7 +283,7 @@ DELETE FROM ficha_exercicio WHERE exercicio_id =
     expect(await v3.query('avaliacao_corporal'), hasLength(1));
     final p = await PlanRepository(v3, WorkoutRepository(v3)).plans();
     expect(p, hasLength(7));
-    expect(p[2].items.first.exercise.id, flexao);
+    expect(p[0].items.last.exercise.id, prancha);
     await v3.close();
   });
 
@@ -348,7 +352,7 @@ SELECT COUNT(*) AS n FROM ficha_exercicio f JOIN exercicio e
     final sets = await plans.statementSets(
         DateTime(2026, 11, 16), DateTime(2026, 11, 22));
     expect(sets, hasLength(1));
-    expect(sets.first.exerciseName, 'Supino reto');
+    expect(sets.first.exerciseName, 'Agachamento goblet');
     expect(sets.first.loadKg, 40);
     expect(sets.first.planItemId, it.id);
     expect(await plans.trainingDates(),

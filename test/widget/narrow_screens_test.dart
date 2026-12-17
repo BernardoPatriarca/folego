@@ -122,10 +122,15 @@ void main() {
     GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 23));
     await settle(tester);
     expect(find.textContaining('Suba a carga'), findsWidgets);
-    await tapVisible(tester, find.text('Supino com halteres').first);
+    // Centraliza o chip antes de tocar (no topo ele fica sob o cabeçalho).
+    final legPress = find.text('Leg press').first;
+    await Scrollable.ensureVisible(tester.element(legPress), alignment: 0.5);
+    await tester.pump();
+    await tester.tap(legPress);
+    await tester.pump();
     await settle(tester);
     expect(tester.takeException(), isNull, reason: 'trocar exercício');
-    expect(find.text('no lugar de Supino reto'), findsOneWidget);
+    expect(find.text('no lugar de Agachamento goblet'), findsOneWidget);
     // Lançar a 1ª série abre a barra de descanso no rodapé.
     await tester.enterText(find.byKey(const Key('reps-1')).first, '10');
     await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -141,7 +146,7 @@ void main() {
     await settle(tester);
     await tapVisible(tester, find.text('Seg'));
     await settle(tester);
-    await tapVisible(tester, find.text('Supino reto'));
+    await tapVisible(tester, find.text('Agachamento goblet'));
     await settle(tester);
     expect(find.text('Adicionar substituto'), findsOneWidget);
     expect(tester.takeException(), isNull, reason: 'editor de item');

@@ -78,6 +78,12 @@ Saída em `build/app/outputs/flutter-apk/`:
 - `app-armeabi-v7a-release.apk` — celulares antigos de 32 bits;
 - `app-x86_64-release.apk` — emuladores.
 
+Nas releases do GitHub eles saem com nomes fixos (`folego.apk`,
+`folego-arm64-v8a.apk`, `folego-armeabi-v7a.apk`, `folego-x86_64.apk`). Cada
+push na `master` vira a release "Latest", então os links do README
+(`releases/latest/download/...`) sempre baixam a versão mais nova; nas outras
+branches a release sai como pré-release.
+
 O workflow `.github/workflows/apk.yml` faz isso a cada push: roda
 `flutter analyze` e `flutter test`, gera os APKs, **confere que não há
 permissão `INTERNET`** e publica tudo numa *release* (pré-lançamento) do

@@ -1,4 +1,4 @@
-// Trocar o treino do dia (ex.: hoje o de quarta, e na quarta o de segunda).
+// Trocar o treino do dia (ex.: hoje o de terça, e na terça o de segunda).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folego/core/db/ficha_seed.dart';
 import 'package:folego/features/plan/plan_repository.dart';
@@ -9,29 +9,29 @@ import 'package:material_ui/material_ui.dart';
 import 'helpers.dart';
 
 void main() {
-  testWidgets('troca o treino de segunda com o de quarta e desfaz',
+  testWidgets('troca o treino de segunda com o de terça e desfaz',
       (tester) async {
     final db = await openWidgetDb();
     await seedFicha(db);
     final repo = PlanRepository(db, WorkoutRepository(db));
     final monday = DateTime(2026, 11, 16);
-    final wednesday = DateTime(2026, 11, 18);
+    final tuesday = DateTime(2026, 11, 17);
     await pumpApp(tester, db, now: () => DateTime(2026, 11, 16, 9));
 
-    expect(find.text('Superior A (empurrar)'), findsOneWidget);
+    expect(find.text('Corpo todo A'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('trocar-treino')));
     await settle(tester);
-    await tester.tap(find.byKey(const ValueKey('troca-3')));
+    await tester.tap(find.byKey(const ValueKey('troca-2')));
     await settle(tester);
     expect(find.byKey(const Key('troca-inversa')), findsOneWidget);
     await tester.tap(find.text('Trocar').last);
     await settle(tester);
 
-    expect(await repo.swapFor(monday), 3);
-    expect(await repo.swapFor(wednesday), 1);
+    expect(await repo.swapFor(monday), 2);
+    expect(await repo.swapFor(tuesday), 1);
     expect((await repo.planFor(monday))!.name, 'Cardio + core');
-    expect((await repo.planFor(wednesday))!.name, 'Superior A (empurrar)');
-    expect(find.text('Trocado: treino de quarta em vez do de segunda'),
+    expect((await repo.planFor(tuesday))!.name, 'Corpo todo A');
+    expect(find.text('Trocado: treino de terça em vez do de segunda'),
         findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -51,8 +51,8 @@ void main() {
     await tester.tap(find.text('Trocar').last);
     await settle(tester);
     expect(await repo.swapFor(monday), isNull);
-    expect(await repo.swapFor(wednesday), isNull);
-    expect(find.text('Superior A (empurrar)'), findsOneWidget);
+    expect(await repo.swapFor(tuesday), isNull);
+    expect(find.text('Corpo todo A'), findsOneWidget);
     await db.close();
   });
 
@@ -62,7 +62,7 @@ void main() {
     await seedFicha(db);
     // terça 00:40 → ainda é segunda no app
     await pumpApp(tester, db, now: () => DateTime(2026, 11, 17, 0, 40));
-    expect(find.text('Superior A (empurrar)'), findsOneWidget);
+    expect(find.text('Corpo todo A'), findsOneWidget);
     await db.close();
   });
 }
