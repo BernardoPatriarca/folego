@@ -298,33 +298,56 @@ class _LogPageState extends ConsumerState<LogPage> {
                       onPressed: () => _step(-1, selected.unit),
                     ),
                     Expanded(
-                      child: TextField(
-                        key: const Key('valor-realizado'),
-                        controller: _value,
-                        textAlign: TextAlign.center,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
+                      // Número e unidade juntos e centralizados ("15 reps").
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Flexible(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minWidth: 36),
+                              child: IntrinsicWidth(
+                                child: TextField(
+                                  key: const Key('valor-realizado'),
+                                  controller: _value,
+                                  textAlign: TextAlign.center,
+                                  keyboardType: TextInputType.number,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                  ],
+                                  style: numberStyle(54),
+                                  onChanged: (_) =>
+                                      setState(() => _error = null),
+                                  decoration: InputDecoration(
+                                    hintText: '0',
+                                    hintStyle: numberStyle(
+                                      54,
+                                      color: FolegoColors.borderStrong,
+                                    ),
+                                    filled: false,
+                                    isDense: true,
+                                    contentPadding: EdgeInsets.zero,
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    focusedBorder: InputBorder.none,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          ExcludeSemantics(
+                            child: Text(
+                              selected.unit.short,
+                              style: numberStyle(
+                                18,
+                                color: FolegoColors.textSecondary,
+                                weight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
                         ],
-                        style: numberStyle(54),
-                        onChanged: (_) => setState(() => _error = null),
-                        decoration: InputDecoration(
-                          hintText: '0',
-                          hintStyle: numberStyle(
-                            54,
-                            color: FolegoColors.borderStrong,
-                          ),
-                          filled: false,
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          suffixText: selected.unit.short,
-                          suffixStyle: numberStyle(
-                            18,
-                            color: FolegoColors.textSecondary,
-                            weight: FontWeight.w500,
-                          ),
-                        ),
                       ),
                     ),
                     _RoundButton(

@@ -113,10 +113,16 @@ ThemeData buildTheme() {
       fontSize: size,
       fontWeight: w,
       color: FolegoColors.text,
+      letterSpacing: 0,
       fontFeatures: tabular);
   TextStyle b(double size,
           [FontWeight w = FontWeight.w400, Color c = FolegoColors.text]) =>
-      TextStyle(fontFamily: bodyFont, fontSize: size, fontWeight: w, color: c);
+      TextStyle(
+          fontFamily: bodyFont,
+          fontSize: size,
+          fontWeight: w,
+          color: c,
+          letterSpacing: 0);
 
   final textTheme = TextTheme(
     displayLarge: h(56),
@@ -248,12 +254,12 @@ ThemeData buildTheme() {
       backgroundColor: FolegoColors.surfaceHigh,
       selectedColor: FolegoColors.accentSoft,
       disabledColor: FolegoColors.surface,
-      labelStyle: WidgetStateTextStyle.resolveWith((s) => b(
-          13.5,
-          FontWeight.w600,
-          s.contains(WidgetState.selected)
-              ? FolegoColors.accent
-              : FolegoColors.textSecondary)),
+      // O chip só resolve a cor por estado (não o estilo inteiro).
+      labelStyle: b(13.5, FontWeight.w600).copyWith(
+          color: WidgetStateColor.resolveWith((s) =>
+              s.contains(WidgetState.selected)
+                  ? FolegoColors.accent
+                  : FolegoColors.textSecondary)),
       secondaryLabelStyle: b(13.5, FontWeight.w600, FolegoColors.accent),
       checkmarkColor: FolegoColors.accent,
       iconTheme:

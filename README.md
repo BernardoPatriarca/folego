@@ -36,6 +36,27 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   treino por semana e calendário do mês.
 - Os dados só saem do celular pelo backup JSON que você exporta.
 
+## Visual: ar e brasa
+
+Tema escuro, cores chapadas e muito respiro (o design completo está em
+`design/`: guia da marca, mockups, tokens e o pedido de redesign).
+
+- **Ar** (`#A9D2F5`, texto escuro por cima) é ação, progresso e seleção;
+  **brasa** (`#F27C4A`) é esforço: sequência, recordes, descanso e esforço
+  alto, no máximo um elemento grande por tela. Menta (`#6BD4A2`) = melhorou,
+  areia (`#F2B65A`) = atenção, coral (`#F2706B`) = erro/remoção. Fundo
+  `#0D0F12`, cards `#15181D` sem borda, campos `#1E2229`. Tudo em
+  `FolegoColors` (`lib/app/theme.dart`); nada depende só de cor.
+- **Fontes**: Barlow Semi Condensed nos títulos e em todos os números
+  (algarismos tabulares) e Barlow no texto. Títulos em caixa normal; a única
+  caixa alta é o rótulo do card "Treino de hoje".
+- **Ícone**: um "f" cuja barra se estica como uma expiração e termina num
+  ponto de brasa, em fundo `#0D0F12`. Fontes em `assets/branding/`
+  (geradas de `design/app-icon/`); o fundo do ícone adaptativo e do splash
+  fica no `pubspec.yaml`.
+- **Pictogramas** dos exercícios na mesma paleta (músculo em ar, seta em
+  brasa); `design/tools/recolorir_pictogramas.py` converte SVGs antigos.
+
 ## Comandos
 
 ```bash
@@ -46,8 +67,8 @@ flutter run                     # emulador ou celular via USB
 flutter build apk --release     # APK universal
 flutter build apk --release --split-per-abi   # um APK por arquitetura
 
-dart run flutter_launcher_icons          # regerar ícone
-dart run flutter_native_splash:create    # regerar splash
+dart run flutter_launcher_icons          # regerar ícone (assets/branding/icon*.png)
+dart run flutter_native_splash:create    # regerar splash (fundo #0D0F12)
 ```
 
 O build de release, a chave de assinatura e a instalação no celular estão em

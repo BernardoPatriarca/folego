@@ -524,25 +524,33 @@ class VariationText extends StatelessWidget {
   Widget build(BuildContext context) {
     if (delta == null) return const SizedBox.shrink();
     final u = unit.isEmpty ? '' : ' $unit';
+    // Seta desenhada como ícone (a Barlow não tem ▲/▼).
     final arrow = delta! > 0
-        ? '▲'
+        ? Icons.arrow_drop_up
         : delta! < 0
-        ? '▼'
-        : '=';
+            ? Icons.arrow_drop_down
+            : Icons.drag_handle;
     final color = delta == 0 || improved == null
         ? FolegoColors.textSecondary
         : improved!
-        ? FolegoColors.positive
-        : FolegoColors.ember;
-    return Text(
-      '$arrow ${fmtSigned(delta!, decimals: decimals)}$u$suffix',
-      style: TextStyle(
-        fontFamily: bodyFont,
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        color: color,
-        fontFeatures: tabular,
-      ),
+            ? FolegoColors.positive
+            : FolegoColors.ember;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(arrow, size: delta == 0 ? 14 : 20, color: color),
+        Flexible(
+          child: Text(
+            '${fmtSigned(delta!, decimals: decimals)}$u$suffix',
+            style: TextStyle(
+                fontFamily: bodyFont,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: color,
+                fontFeatures: tabular),
+          ),
+        ),
+      ],
     );
   }
 }
