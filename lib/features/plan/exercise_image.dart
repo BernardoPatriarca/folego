@@ -28,7 +28,12 @@ class ExerciseImage extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           color: FolegoColors.surfaceHigh,
-          borderRadius: BorderRadius.circular(size * 0.22),
+          // 13 px nas listas, 18–22 px nos destaques.
+          borderRadius: BorderRadius.circular(size <= 60
+              ? 13
+              : size <= 120
+                  ? 18
+                  : 22),
         ),
         clipBehavior: Clip.antiAlias,
         // Sem chave gravada, tenta pelo nome (ex.: exercícios do catálogo

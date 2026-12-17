@@ -27,13 +27,13 @@ class BodyPage extends ConsumerWidget {
     final today = ref.watch(todayProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Corpo'),
+      appBar: screenAppBar(
+        title: 'Corpo',
         actions: [
           if (list.length >= 2)
-            IconButton(
+            HeaderAction(
               tooltip: 'Comparar avaliações',
-              icon: const Icon(Icons.compare_arrows),
+              icon: Icons.compare_arrows,
               onPressed: () => context.push('/comparar'),
             ),
         ],

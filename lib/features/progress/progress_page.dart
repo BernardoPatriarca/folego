@@ -174,8 +174,8 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
         (options.isEmpty ? null : options.first);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Evolução'),
+      appBar: screenAppBar(
+        title: 'Evolução',
         actions: [
           TextButton.icon(
             icon: const Icon(Icons.receipt_long_outlined),

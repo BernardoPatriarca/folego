@@ -25,7 +25,7 @@ class MorePage extends ConsumerWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mais')),
+      appBar: screenAppBar(title: 'Mais'),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 8),

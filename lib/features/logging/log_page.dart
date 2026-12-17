@@ -128,7 +128,7 @@ class _LogPageState extends ConsumerState<LogPage> {
     });
     final today = ref.watch(todayProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Lançar')),
+      appBar: screenAppBar(title: 'Lançar'),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
