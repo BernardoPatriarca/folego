@@ -1,0 +1,8282 @@
+{
+ "app": "folego",
+ "formato": 1,
+ "schema_version": 5,
+ "exportado_em": "2026-12-17T18:15:12.490523",
+ "tabelas": {
+  "perfil": [
+   {
+    "id": 1,
+    "nome": "Marina",
+    "data_nascimento": null,
+    "sexo": null,
+    "altura_cm": 167.0
+   }
+  ],
+  "exercicio": [
+   {
+    "id": 1,
+    "nome": "Flexão",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 1,
+    "ordem": 0,
+    "imagem": "flexao"
+   },
+   {
+    "id": 2,
+    "nome": "Flexão diamante",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 1,
+    "ordem": 1,
+    "imagem": null
+   },
+   {
+    "id": 3,
+    "nome": "Agachamento",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 1,
+    "ordem": 2,
+    "imagem": null
+   },
+   {
+    "id": 4,
+    "nome": "Afundo",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 1,
+    "ordem": 3,
+    "imagem": null
+   },
+   {
+    "id": 5,
+    "nome": "Barra fixa",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 1,
+    "ordem": 4,
+    "imagem": null
+   },
+   {
+    "id": 6,
+    "nome": "Mergulho",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 1,
+    "ordem": 5,
+    "imagem": null
+   },
+   {
+    "id": 7,
+    "nome": "Abdominal",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 1,
+    "ordem": 6,
+    "imagem": null
+   },
+   {
+    "id": 8,
+    "nome": "Prancha",
+    "unidade": "seg",
+    "grupo": "core",
+    "ativo": 1,
+    "ordem": 7,
+    "imagem": "prancha"
+   },
+   {
+    "id": 9,
+    "nome": "Prancha lateral",
+    "unidade": "seg",
+    "grupo": "core",
+    "ativo": 1,
+    "ordem": 8,
+    "imagem": "prancha_lateral"
+   },
+   {
+    "id": 10,
+    "nome": "Burpee",
+    "unidade": "reps",
+    "grupo": "corpo todo",
+    "ativo": 1,
+    "ordem": 9,
+    "imagem": null
+   },
+   {
+    "id": 11,
+    "nome": "Polichinelo",
+    "unidade": "reps",
+    "grupo": "corpo todo",
+    "ativo": 1,
+    "ordem": 10,
+    "imagem": null
+   },
+   {
+    "id": 12,
+    "nome": "Agachamento goblet",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 11,
+    "imagem": "agachamento_goblet"
+   },
+   {
+    "id": 13,
+    "nome": "Leg press",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 12,
+    "imagem": "leg_press"
+   },
+   {
+    "id": 14,
+    "nome": "Agachamento no Smith",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 13,
+    "imagem": "agachamento_no_smith"
+   },
+   {
+    "id": 15,
+    "nome": "Supino com halteres",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 14,
+    "imagem": "supino_com_halteres"
+   },
+   {
+    "id": 16,
+    "nome": "Supino na máquina",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 15,
+    "imagem": "supino_na_maquina"
+   },
+   {
+    "id": 17,
+    "nome": "Flexão com carga",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 16,
+    "imagem": "flexao_com_carga"
+   },
+   {
+    "id": 18,
+    "nome": "Remada unilateral com halter",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 17,
+    "imagem": "remada_unilateral_com_halter"
+   },
+   {
+    "id": 19,
+    "nome": "Remada na máquina",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 18,
+    "imagem": "remada_na_maquina"
+   },
+   {
+    "id": 20,
+    "nome": "Remada serrote",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 19,
+    "imagem": "remada_serrote"
+   },
+   {
+    "id": 21,
+    "nome": "Elevação lateral",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 20,
+    "imagem": "elevacao_lateral"
+   },
+   {
+    "id": 22,
+    "nome": "Elevação lateral na polia",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 21,
+    "imagem": "elevacao_lateral_na_polia"
+   },
+   {
+    "id": 23,
+    "nome": "Elevação lateral na máquina",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 22,
+    "imagem": "elevacao_lateral_na_maquina"
+   },
+   {
+    "id": 24,
+    "nome": "Dead bug",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 23,
+    "imagem": "dead_bug"
+   },
+   {
+    "id": 25,
+    "nome": "Elevação de pernas",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 24,
+    "imagem": "elevacao_de_pernas"
+   },
+   {
+    "id": 26,
+    "nome": "Abdominal bicicleta",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 25,
+    "imagem": "abdominal_bicicleta"
+   },
+   {
+    "id": 27,
+    "nome": "Abdominal crunch",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 26,
+    "imagem": "abdominal_crunch"
+   },
+   {
+    "id": 28,
+    "nome": "Russian twist",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 27,
+    "imagem": "russian_twist"
+   },
+   {
+    "id": 29,
+    "nome": "Prancha com toque no ombro",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 28,
+    "imagem": "prancha_com_toque_no_ombro"
+   },
+   {
+    "id": 30,
+    "nome": "Escalador",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 29,
+    "imagem": "escalador"
+   },
+   {
+    "id": 31,
+    "nome": "Abdominal canivete",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 30,
+    "imagem": "abdominal_canivete"
+   },
+   {
+    "id": 32,
+    "nome": "Flexão inclinada ou de joelhos",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 31,
+    "imagem": "flexao_inclinada_ou_de_joelhos"
+   },
+   {
+    "id": 33,
+    "nome": "Flexão declinada",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 32,
+    "imagem": "flexao_declinada"
+   },
+   {
+    "id": 34,
+    "nome": "Levantamento terra romeno",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 33,
+    "imagem": "levantamento_terra_romeno"
+   },
+   {
+    "id": 35,
+    "nome": "Stiff com halteres",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 34,
+    "imagem": "stiff_com_halteres"
+   },
+   {
+    "id": 36,
+    "nome": "Good morning",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 35,
+    "imagem": "good_morning"
+   },
+   {
+    "id": 37,
+    "nome": "Desenvolvimento com halteres",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 36,
+    "imagem": "desenvolvimento_com_halteres"
+   },
+   {
+    "id": 38,
+    "nome": "Desenvolvimento na máquina",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 37,
+    "imagem": "desenvolvimento_na_maquina"
+   },
+   {
+    "id": 39,
+    "nome": "Arnold press",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 38,
+    "imagem": "arnold_press"
+   },
+   {
+    "id": 40,
+    "nome": "Puxada na frente",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 39,
+    "imagem": "puxada_na_frente"
+   },
+   {
+    "id": 41,
+    "nome": "Puxada pegada neutra",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 40,
+    "imagem": "puxada_pegada_neutra"
+   },
+   {
+    "id": 42,
+    "nome": "Barra fixa assistida",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 41,
+    "imagem": "barra_fixa_assistida"
+   },
+   {
+    "id": 43,
+    "nome": "Afundo andando",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 42,
+    "imagem": "afundo_andando"
+   },
+   {
+    "id": 44,
+    "nome": "Afundo búlgaro",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 43,
+    "imagem": "afundo_bulgaro"
+   },
+   {
+    "id": 45,
+    "nome": "Step-up",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 44,
+    "imagem": "step_up"
+   },
+   {
+    "id": 46,
+    "nome": "Rosca martelo",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 45,
+    "imagem": "rosca_martelo"
+   },
+   {
+    "id": 47,
+    "nome": "Rosca martelo na corda",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 46,
+    "imagem": "rosca_martelo_na_corda"
+   },
+   {
+    "id": 48,
+    "nome": "Rosca com halteres",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 47,
+    "imagem": "rosca_com_halteres"
+   },
+   {
+    "id": 49,
+    "nome": "Hip thrust",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 48,
+    "imagem": "hip_thrust"
+   },
+   {
+    "id": 50,
+    "nome": "Glute bridge",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 49,
+    "imagem": "glute_bridge"
+   },
+   {
+    "id": 51,
+    "nome": "Hip thrust na máquina",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 50,
+    "imagem": "hip_thrust_na_maquina"
+   },
+   {
+    "id": 52,
+    "nome": "Supino inclinado na máquina",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 51,
+    "imagem": "supino_inclinado_na_maquina"
+   },
+   {
+    "id": 53,
+    "nome": "Supino inclinado com halteres",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 52,
+    "imagem": "supino_inclinado_com_halteres"
+   },
+   {
+    "id": 54,
+    "nome": "Crossover de baixo para cima",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 53,
+    "imagem": "crossover_de_baixo_para_cima"
+   },
+   {
+    "id": 55,
+    "nome": "Remada baixa no triângulo",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 54,
+    "imagem": "remada_baixa_no_triangulo"
+   },
+   {
+    "id": 56,
+    "nome": "Remada cavalinho",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 55,
+    "imagem": "remada_cavalinho"
+   },
+   {
+    "id": 57,
+    "nome": "Cadeira flexora",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 56,
+    "imagem": "cadeira_flexora"
+   },
+   {
+    "id": 58,
+    "nome": "Mesa flexora",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 57,
+    "imagem": "mesa_flexora"
+   },
+   {
+    "id": 59,
+    "nome": "Flexora em pé",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 58,
+    "imagem": "flexora_em_pe"
+   },
+   {
+    "id": 60,
+    "nome": "Tríceps corda",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 59,
+    "imagem": "triceps_corda"
+   },
+   {
+    "id": 61,
+    "nome": "Tríceps na polia",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 60,
+    "imagem": "triceps_na_polia"
+   },
+   {
+    "id": 62,
+    "nome": "Tríceps banco",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 61,
+    "imagem": "triceps_banco"
+   },
+   {
+    "id": 63,
+    "nome": "Voador (peck deck)",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 62,
+    "imagem": "voador_peck_deck"
+   },
+   {
+    "id": 64,
+    "nome": "Cadeira adutora",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 63,
+    "imagem": "cadeira_adutora"
+   },
+   {
+    "id": 65,
+    "nome": "Leg press horizontal",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 64,
+    "imagem": "leg_press_horizontal"
+   },
+   {
+    "id": 66,
+    "nome": "Glúteo na máquina",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 65,
+    "imagem": "gluteo_na_maquina"
+   },
+   {
+    "id": 67,
+    "nome": "Tríceps na máquina",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 66,
+    "imagem": "triceps_na_maquina"
+   },
+   {
+    "id": 68,
+    "nome": "Abdominal na máquina",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 67,
+    "imagem": "abdominal_na_maquina"
+   },
+   {
+    "id": 69,
+    "nome": "Puxada articulada",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 68,
+    "imagem": "puxada_articulada"
+   },
+   {
+    "id": 70,
+    "nome": "Remada articulada",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 69,
+    "imagem": "remada_articulada"
+   },
+   {
+    "id": 71,
+    "nome": "Crossover de cima para baixo",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 70,
+    "imagem": "crossover_de_cima_para_baixo"
+   },
+   {
+    "id": 72,
+    "nome": "Pulldown com braços estendidos",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 71,
+    "imagem": "pulldown_com_bracos_estendidos"
+   },
+   {
+    "id": 73,
+    "nome": "Remada alta na polia",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 72,
+    "imagem": "remada_alta_na_polia"
+   },
+   {
+    "id": 74,
+    "nome": "Elevação frontal na polia",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 73,
+    "imagem": "elevacao_frontal_na_polia"
+   },
+   {
+    "id": 75,
+    "nome": "Tríceps unilateral na polia",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 74,
+    "imagem": "triceps_unilateral_na_polia"
+   },
+   {
+    "id": 76,
+    "nome": "Rosca na polia alta",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 75,
+    "imagem": "rosca_na_polia_alta"
+   },
+   {
+    "id": 77,
+    "nome": "Lenhador na polia",
+    "unidade": "reps",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 76,
+    "imagem": "lenhador_na_polia"
+   },
+   {
+    "id": 78,
+    "nome": "Pull-through na polia",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 77,
+    "imagem": "pull_through_na_polia"
+   },
+   {
+    "id": 79,
+    "nome": "Remada baixa unilateral",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 78,
+    "imagem": "remada_baixa_unilateral"
+   },
+   {
+    "id": 80,
+    "nome": "Crucifixo com halteres",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 79,
+    "imagem": "crucifixo_com_halteres"
+   },
+   {
+    "id": 81,
+    "nome": "Supino declinado",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 80,
+    "imagem": "supino_declinado"
+   },
+   {
+    "id": 82,
+    "nome": "Pullover com halter",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 81,
+    "imagem": "pullover_com_halter"
+   },
+   {
+    "id": 83,
+    "nome": "Encolhimento com halteres",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 82,
+    "imagem": "encolhimento_com_halteres"
+   },
+   {
+    "id": 84,
+    "nome": "Rosca concentrada",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 83,
+    "imagem": "rosca_concentrada"
+   },
+   {
+    "id": 85,
+    "nome": "Elevação frontal com halteres",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 84,
+    "imagem": "elevacao_frontal_com_halteres"
+   },
+   {
+    "id": 86,
+    "nome": "Agachamento com salto",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 85,
+    "imagem": "agachamento_com_salto"
+   },
+   {
+    "id": 87,
+    "nome": "Cadeirinha na parede",
+    "unidade": "seg",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 86,
+    "imagem": "cadeirinha_na_parede"
+   },
+   {
+    "id": 88,
+    "nome": "Ponte unilateral",
+    "unidade": "reps",
+    "grupo": "glúteos",
+    "ativo": 0,
+    "ordem": 87,
+    "imagem": "ponte_unilateral"
+   },
+   {
+    "id": 89,
+    "nome": "Afundo reverso",
+    "unidade": "reps",
+    "grupo": "pernas",
+    "ativo": 0,
+    "ordem": 88,
+    "imagem": "afundo_reverso"
+   },
+   {
+    "id": 90,
+    "nome": "Superman",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 89,
+    "imagem": "superman"
+   },
+   {
+    "id": 91,
+    "nome": "Remada invertida na mesa",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 90,
+    "imagem": "remada_invertida_na_mesa"
+   },
+   {
+    "id": 92,
+    "nome": "Flexão pike",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 91,
+    "imagem": "flexao_pike"
+   },
+   {
+    "id": 93,
+    "nome": "Flexão arqueiro",
+    "unidade": "reps",
+    "grupo": "peito",
+    "ativo": 0,
+    "ordem": 92,
+    "imagem": "flexao_arqueiro"
+   },
+   {
+    "id": 94,
+    "nome": "Canoinha (hollow hold)",
+    "unidade": "seg",
+    "grupo": "core",
+    "ativo": 0,
+    "ordem": 93,
+    "imagem": "canoinha_hollow_hold"
+   },
+   {
+    "id": 95,
+    "nome": "Rosca com elástico",
+    "unidade": "reps",
+    "grupo": "braços",
+    "ativo": 0,
+    "ordem": 94,
+    "imagem": "rosca_com_elastico"
+   },
+   {
+    "id": 96,
+    "nome": "Remada com elástico",
+    "unidade": "reps",
+    "grupo": "costas",
+    "ativo": 0,
+    "ordem": 95,
+    "imagem": "remada_com_elastico"
+   },
+   {
+    "id": 97,
+    "nome": "Desenvolvimento com elástico",
+    "unidade": "reps",
+    "grupo": "ombros",
+    "ativo": 0,
+    "ordem": 96,
+    "imagem": "desenvolvimento_com_elastico"
+   }
+  ],
+  "treino_dia": [
+   {
+    "id": 1,
+    "data": "2026-10-05",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 2,
+    "data": "2026-10-06",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 3,
+    "data": "2026-10-07",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 4,
+    "data": "2026-10-08",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 5,
+    "data": "2026-10-09",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 6,
+    "data": "2026-10-10",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 7,
+    "data": "2026-10-11",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 8,
+    "data": "2026-10-12",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 9,
+    "data": "2026-10-13",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 10,
+    "data": "2026-10-14",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 11,
+    "data": "2026-10-15",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 12,
+    "data": "2026-10-17",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 13,
+    "data": "2026-10-18",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 14,
+    "data": "2026-10-19",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 15,
+    "data": "2026-10-20",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 16,
+    "data": "2026-10-21",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 17,
+    "data": "2026-10-23",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 18,
+    "data": "2026-10-24",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 19,
+    "data": "2026-10-25",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 20,
+    "data": "2026-10-26",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 21,
+    "data": "2026-10-27",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 22,
+    "data": "2026-10-28",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 23,
+    "data": "2026-10-29",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 24,
+    "data": "2026-10-30",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 25,
+    "data": "2026-10-31",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 26,
+    "data": "2026-11-01",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 27,
+    "data": "2026-11-02",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 28,
+    "data": "2026-11-03",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 29,
+    "data": "2026-11-04",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 30,
+    "data": "2026-11-05",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 31,
+    "data": "2026-11-06",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 32,
+    "data": "2026-11-07",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 33,
+    "data": "2026-11-08",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 34,
+    "data": "2026-11-09",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 35,
+    "data": "2026-11-10",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 36,
+    "data": "2026-11-11",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 37,
+    "data": "2026-11-12",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 38,
+    "data": "2026-11-13",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 39,
+    "data": "2026-11-14",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 40,
+    "data": "2026-11-15",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 41,
+    "data": "2026-11-16",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 42,
+    "data": "2026-11-17",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 43,
+    "data": "2026-11-18",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 44,
+    "data": "2026-11-19",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 45,
+    "data": "2026-11-20",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 46,
+    "data": "2026-11-21",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 47,
+    "data": "2026-11-22",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 48,
+    "data": "2026-11-23",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 49,
+    "data": "2026-11-24",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 50,
+    "data": "2026-11-25",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 51,
+    "data": "2026-11-26",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 52,
+    "data": "2026-11-27",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 53,
+    "data": "2026-11-28",
+    "descanso": 0,
+    "observacao": null
+   },
+   {
+    "id": 54,
+    "data": "2026-11-29",
+    "descanso": 1,
+    "observacao": null
+   },
+   {
+    "id": 55,
+    "data": "2026-11-30",
+    "descanso": 0,
+    "observacao": null
+   }
+  ],
+  "meta": [
+   {
+    "id": 1,
+    "treino_dia_id": 1,
+    "exercicio_id": 1,
+    "alvo": 18.0,
+    "series": null,
+    "realizado": 18.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 2,
+    "treino_dia_id": 3,
+    "exercicio_id": 1,
+    "alvo": 18.0,
+    "series": null,
+    "realizado": 18.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 3,
+    "treino_dia_id": 3,
+    "exercicio_id": 8,
+    "alvo": 40.0,
+    "series": null,
+    "realizado": 40.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 4,
+    "treino_dia_id": 5,
+    "exercicio_id": 1,
+    "alvo": 18.0,
+    "series": null,
+    "realizado": 18.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 5,
+    "treino_dia_id": 8,
+    "exercicio_id": 1,
+    "alvo": 20.0,
+    "series": null,
+    "realizado": 20.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 6,
+    "treino_dia_id": 10,
+    "exercicio_id": 1,
+    "alvo": 20.0,
+    "series": null,
+    "realizado": 20.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 7,
+    "treino_dia_id": 10,
+    "exercicio_id": 8,
+    "alvo": 45.0,
+    "series": null,
+    "realizado": 45.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 8,
+    "treino_dia_id": 14,
+    "exercicio_id": 1,
+    "alvo": 22.0,
+    "series": null,
+    "realizado": 22.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 9,
+    "treino_dia_id": 16,
+    "exercicio_id": 1,
+    "alvo": 22.0,
+    "series": null,
+    "realizado": 22.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 10,
+    "treino_dia_id": 16,
+    "exercicio_id": 8,
+    "alvo": 50.0,
+    "series": null,
+    "realizado": 50.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 11,
+    "treino_dia_id": 17,
+    "exercicio_id": 1,
+    "alvo": 22.0,
+    "series": null,
+    "realizado": 22.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 12,
+    "treino_dia_id": 20,
+    "exercicio_id": 1,
+    "alvo": 24.0,
+    "series": null,
+    "realizado": 24.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 13,
+    "treino_dia_id": 22,
+    "exercicio_id": 1,
+    "alvo": 24.0,
+    "series": null,
+    "realizado": 24.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 14,
+    "treino_dia_id": 22,
+    "exercicio_id": 8,
+    "alvo": 55.0,
+    "series": null,
+    "realizado": 55.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 15,
+    "treino_dia_id": 24,
+    "exercicio_id": 1,
+    "alvo": 24.0,
+    "series": null,
+    "realizado": 20.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 16,
+    "treino_dia_id": 27,
+    "exercicio_id": 1,
+    "alvo": 26.0,
+    "series": null,
+    "realizado": 26.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 17,
+    "treino_dia_id": 29,
+    "exercicio_id": 1,
+    "alvo": 26.0,
+    "series": null,
+    "realizado": 26.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 18,
+    "treino_dia_id": 29,
+    "exercicio_id": 8,
+    "alvo": 60.0,
+    "series": null,
+    "realizado": 60.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 19,
+    "treino_dia_id": 31,
+    "exercicio_id": 1,
+    "alvo": 26.0,
+    "series": null,
+    "realizado": 26.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 20,
+    "treino_dia_id": 34,
+    "exercicio_id": 1,
+    "alvo": 28.0,
+    "series": null,
+    "realizado": 28.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 21,
+    "treino_dia_id": 36,
+    "exercicio_id": 1,
+    "alvo": 28.0,
+    "series": null,
+    "realizado": 28.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 22,
+    "treino_dia_id": 36,
+    "exercicio_id": 8,
+    "alvo": 65.0,
+    "series": null,
+    "realizado": 65.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 23,
+    "treino_dia_id": 38,
+    "exercicio_id": 1,
+    "alvo": 28.0,
+    "series": null,
+    "realizado": 28.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 24,
+    "treino_dia_id": 41,
+    "exercicio_id": 1,
+    "alvo": 30.0,
+    "series": null,
+    "realizado": 30.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 25,
+    "treino_dia_id": 43,
+    "exercicio_id": 1,
+    "alvo": 30.0,
+    "series": null,
+    "realizado": 30.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 26,
+    "treino_dia_id": 43,
+    "exercicio_id": 8,
+    "alvo": 70.0,
+    "series": null,
+    "realizado": 70.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 27,
+    "treino_dia_id": 45,
+    "exercicio_id": 1,
+    "alvo": 30.0,
+    "series": null,
+    "realizado": 30.0,
+    "esforco": 8,
+    "ousada": 0
+   },
+   {
+    "id": 28,
+    "treino_dia_id": 48,
+    "exercicio_id": 1,
+    "alvo": 32.0,
+    "series": null,
+    "realizado": 28.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 29,
+    "treino_dia_id": 50,
+    "exercicio_id": 1,
+    "alvo": 32.0,
+    "series": null,
+    "realizado": 32.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 30,
+    "treino_dia_id": 50,
+    "exercicio_id": 8,
+    "alvo": 75.0,
+    "series": null,
+    "realizado": 75.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 31,
+    "treino_dia_id": 52,
+    "exercicio_id": 1,
+    "alvo": 32.0,
+    "series": null,
+    "realizado": 32.0,
+    "esforco": 6,
+    "ousada": 0
+   },
+   {
+    "id": 32,
+    "treino_dia_id": 55,
+    "exercicio_id": 1,
+    "alvo": 30.0,
+    "series": null,
+    "realizado": 30.0,
+    "esforco": 7,
+    "ousada": 0
+   },
+   {
+    "id": 33,
+    "treino_dia_id": 55,
+    "exercicio_id": 8,
+    "alvo": 60.0,
+    "series": null,
+    "realizado": null,
+    "esforco": null,
+    "ousada": 1
+   }
+  ],
+  "cardio": [
+   {
+    "id": 1,
+    "treino_dia_id": 2,
+    "tipo": "caminhada",
+    "duracao_min": 35.0,
+    "kcal": 217.0,
+    "fc_media": 138,
+    "fc_max": 158,
+    "distancia_km": 3.33,
+    "passos": 4130,
+    "observacao": null
+   },
+   {
+    "id": 2,
+    "treino_dia_id": 4,
+    "tipo": "elíptico",
+    "duracao_min": 36.0,
+    "kcal": 266.0,
+    "fc_media": 131,
+    "fc_max": 164,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 3,
+    "treino_dia_id": 9,
+    "tipo": "elíptico",
+    "duracao_min": 40.0,
+    "kcal": 296.0,
+    "fc_media": 139,
+    "fc_max": 150,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 4,
+    "treino_dia_id": 11,
+    "tipo": "bike",
+    "duracao_min": 31.0,
+    "kcal": 229.0,
+    "fc_media": 130,
+    "fc_max": 157,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 5,
+    "treino_dia_id": 12,
+    "tipo": "corrida",
+    "duracao_min": 31.0,
+    "kcal": 298.0,
+    "fc_media": 153,
+    "fc_max": 175,
+    "distancia_km": 4.84,
+    "passos": 4960,
+    "observacao": null
+   },
+   {
+    "id": 6,
+    "treino_dia_id": 15,
+    "tipo": "bike",
+    "duracao_min": 31.0,
+    "kcal": 229.0,
+    "fc_media": 138,
+    "fc_max": 151,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 7,
+    "treino_dia_id": 21,
+    "tipo": "caminhada",
+    "duracao_min": 36.0,
+    "kcal": 223.0,
+    "fc_media": 135,
+    "fc_max": 153,
+    "distancia_km": 3.43,
+    "passos": 4248,
+    "observacao": null
+   },
+   {
+    "id": 8,
+    "treino_dia_id": 23,
+    "tipo": "elíptico",
+    "duracao_min": 33.0,
+    "kcal": 244.0,
+    "fc_media": 139,
+    "fc_max": 156,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 9,
+    "treino_dia_id": 25,
+    "tipo": "corrida",
+    "duracao_min": 33.0,
+    "kcal": 317.0,
+    "fc_media": 155,
+    "fc_max": 173,
+    "distancia_km": 5.16,
+    "passos": 5280,
+    "observacao": null
+   },
+   {
+    "id": 10,
+    "treino_dia_id": 28,
+    "tipo": "bike",
+    "duracao_min": 33.0,
+    "kcal": 244.0,
+    "fc_media": 129,
+    "fc_max": 155,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 11,
+    "treino_dia_id": 30,
+    "tipo": "caminhada",
+    "duracao_min": 40.0,
+    "kcal": 248.0,
+    "fc_media": 134,
+    "fc_max": 151,
+    "distancia_km": 3.81,
+    "passos": 4720,
+    "observacao": null
+   },
+   {
+    "id": 12,
+    "treino_dia_id": 35,
+    "tipo": "caminhada",
+    "duracao_min": 38.0,
+    "kcal": 236.0,
+    "fc_media": 133,
+    "fc_max": 154,
+    "distancia_km": 3.62,
+    "passos": 4484,
+    "observacao": null
+   },
+   {
+    "id": 13,
+    "treino_dia_id": 37,
+    "tipo": "elíptico",
+    "duracao_min": 39.0,
+    "kcal": 289.0,
+    "fc_media": 134,
+    "fc_max": 153,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 14,
+    "treino_dia_id": 39,
+    "tipo": "corrida",
+    "duracao_min": 29.0,
+    "kcal": 278.0,
+    "fc_media": 155,
+    "fc_max": 176,
+    "distancia_km": 4.53,
+    "passos": 4640,
+    "observacao": null
+   },
+   {
+    "id": 15,
+    "treino_dia_id": 42,
+    "tipo": "elíptico",
+    "duracao_min": 31.0,
+    "kcal": 229.0,
+    "fc_media": 134,
+    "fc_max": 154,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 16,
+    "treino_dia_id": 44,
+    "tipo": "bike",
+    "duracao_min": 36.0,
+    "kcal": 266.0,
+    "fc_media": 137,
+    "fc_max": 162,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 17,
+    "treino_dia_id": 49,
+    "tipo": "bike",
+    "duracao_min": 33.0,
+    "kcal": 244.0,
+    "fc_media": 133,
+    "fc_max": 151,
+    "distancia_km": null,
+    "passos": null,
+    "observacao": null
+   },
+   {
+    "id": 18,
+    "treino_dia_id": 51,
+    "tipo": "caminhada",
+    "duracao_min": 40.0,
+    "kcal": 248.0,
+    "fc_media": 141,
+    "fc_max": 161,
+    "distancia_km": 3.81,
+    "passos": 4720,
+    "observacao": null
+   },
+   {
+    "id": 19,
+    "treino_dia_id": 53,
+    "tipo": "corrida",
+    "duracao_min": 29.0,
+    "kcal": 278.0,
+    "fc_media": 157,
+    "fc_max": 178,
+    "distancia_km": 4.53,
+    "passos": 4640,
+    "observacao": null
+   }
+  ],
+  "meta_cardio_semanal": [
+   {
+    "id": 1,
+    "minutos": 150
+   }
+  ],
+  "recorde": [
+   {
+    "id": 1,
+    "exercicio_id": 1,
+    "valor": 20.0,
+    "data": "2026-10-12",
+    "meta_id": 5
+   },
+   {
+    "id": 2,
+    "exercicio_id": 8,
+    "valor": 45.0,
+    "data": "2026-10-14",
+    "meta_id": 7
+   },
+   {
+    "id": 3,
+    "exercicio_id": 1,
+    "valor": 22.0,
+    "data": "2026-10-19",
+    "meta_id": 8
+   },
+   {
+    "id": 4,
+    "exercicio_id": 8,
+    "valor": 50.0,
+    "data": "2026-10-21",
+    "meta_id": 10
+   },
+   {
+    "id": 5,
+    "exercicio_id": 1,
+    "valor": 24.0,
+    "data": "2026-10-26",
+    "meta_id": 12
+   },
+   {
+    "id": 6,
+    "exercicio_id": 8,
+    "valor": 55.0,
+    "data": "2026-10-28",
+    "meta_id": 14
+   },
+   {
+    "id": 7,
+    "exercicio_id": 1,
+    "valor": 26.0,
+    "data": "2026-11-02",
+    "meta_id": 16
+   },
+   {
+    "id": 8,
+    "exercicio_id": 8,
+    "valor": 60.0,
+    "data": "2026-11-04",
+    "meta_id": 18
+   },
+   {
+    "id": 9,
+    "exercicio_id": 1,
+    "valor": 28.0,
+    "data": "2026-11-09",
+    "meta_id": 20
+   },
+   {
+    "id": 10,
+    "exercicio_id": 8,
+    "valor": 65.0,
+    "data": "2026-11-11",
+    "meta_id": 22
+   },
+   {
+    "id": 11,
+    "exercicio_id": 1,
+    "valor": 30.0,
+    "data": "2026-11-16",
+    "meta_id": 24
+   },
+   {
+    "id": 12,
+    "exercicio_id": 8,
+    "valor": 70.0,
+    "data": "2026-11-18",
+    "meta_id": 26
+   },
+   {
+    "id": 13,
+    "exercicio_id": 1,
+    "valor": 32.0,
+    "data": "2026-11-25",
+    "meta_id": 29
+   },
+   {
+    "id": 14,
+    "exercicio_id": 8,
+    "valor": 75.0,
+    "data": "2026-11-25",
+    "meta_id": 30
+   }
+  ],
+  "avaliacao_corporal": [
+   {
+    "id": 1,
+    "data": "2026-10-12",
+    "origem": "academia",
+    "peso_kg": 63.4,
+    "altura_cm": 167.0,
+    "gordura_pct": 24.6,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": null,
+    "proteina_pct": null,
+    "gordura_visceral": null,
+    "tmb_kcal": null,
+    "idade_metabolica": null,
+    "fc_repouso": null,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 52.4
+   },
+   {
+    "id": 2,
+    "data": "2026-06-22",
+    "origem": "balança",
+    "peso_kg": 67.4,
+    "altura_cm": 167.0,
+    "gordura_pct": 28.6,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": 50.5,
+    "proteina_pct": null,
+    "gordura_visceral": 6.0,
+    "tmb_kcal": 1322.0,
+    "idade_metabolica": null,
+    "fc_repouso": 68,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 50.1
+   },
+   {
+    "id": 3,
+    "data": "2026-07-20",
+    "origem": "balança",
+    "peso_kg": 66.3,
+    "altura_cm": 167.0,
+    "gordura_pct": 27.6,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": 51.0,
+    "proteina_pct": null,
+    "gordura_visceral": 6.0,
+    "tmb_kcal": 1333.0,
+    "idade_metabolica": null,
+    "fc_repouso": 68,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 50.6
+   },
+   {
+    "id": 4,
+    "data": "2026-08-17",
+    "origem": "balança",
+    "peso_kg": 65.2,
+    "altura_cm": 167.0,
+    "gordura_pct": 26.5,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": 51.55,
+    "proteina_pct": null,
+    "gordura_visceral": 6.0,
+    "tmb_kcal": 1346.0,
+    "idade_metabolica": null,
+    "fc_repouso": 68,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 51.2
+   },
+   {
+    "id": 5,
+    "data": "2026-09-14",
+    "origem": "balança",
+    "peso_kg": 64.2,
+    "altura_cm": 167.0,
+    "gordura_pct": 25.5,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": 52.05,
+    "proteina_pct": null,
+    "gordura_visceral": 5.0,
+    "tmb_kcal": 1360.0,
+    "idade_metabolica": null,
+    "fc_repouso": 63,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 51.8
+   },
+   {
+    "id": 6,
+    "data": "2026-11-23",
+    "origem": "academia",
+    "peso_kg": 62.6,
+    "altura_cm": 167.0,
+    "gordura_pct": 23.7,
+    "massa_gorda_kg": null,
+    "massa_magra_kg": null,
+    "massa_muscular_kg": null,
+    "massa_ossea_kg": null,
+    "agua_pct": 52.95,
+    "proteina_pct": null,
+    "gordura_visceral": 5.0,
+    "tmb_kcal": 1386.0,
+    "idade_metabolica": null,
+    "fc_repouso": 63,
+    "pressao_sistolica": null,
+    "pressao_diastolica": null,
+    "observacao": null,
+    "massa_muscular_pct": 53.0
+   }
+  ],
+  "medida_tipo": [
+   {
+    "id": 1,
+    "nome": "Pescoço",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 0
+   },
+   {
+    "id": 2,
+    "nome": "Ombros",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 1
+   },
+   {
+    "id": 3,
+    "nome": "Peito",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 2
+   },
+   {
+    "id": 4,
+    "nome": "Braço direito relaxado",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 3
+   },
+   {
+    "id": 5,
+    "nome": "Braço esquerdo relaxado",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 4
+   },
+   {
+    "id": 6,
+    "nome": "Braço direito contraído",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 5
+   },
+   {
+    "id": 7,
+    "nome": "Braço esquerdo contraído",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 6
+   },
+   {
+    "id": 8,
+    "nome": "Antebraço",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 7
+   },
+   {
+    "id": 9,
+    "nome": "Cintura",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 8
+   },
+   {
+    "id": 10,
+    "nome": "Abdômen",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 9
+   },
+   {
+    "id": 11,
+    "nome": "Quadril",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 10
+   },
+   {
+    "id": 12,
+    "nome": "Coxa direita",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 11
+   },
+   {
+    "id": 13,
+    "nome": "Coxa esquerda",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 12
+   },
+   {
+    "id": 14,
+    "nome": "Panturrilha direita",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 13
+   },
+   {
+    "id": 15,
+    "nome": "Panturrilha esquerda",
+    "unidade": "cm",
+    "categoria": "circunferencia",
+    "ativo": 1,
+    "ordem": 14
+   },
+   {
+    "id": 16,
+    "nome": "Peitoral",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 15
+   },
+   {
+    "id": 17,
+    "nome": "Axilar média",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 16
+   },
+   {
+    "id": 18,
+    "nome": "Tríceps",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 17
+   },
+   {
+    "id": 19,
+    "nome": "Subescapular",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 18
+   },
+   {
+    "id": 20,
+    "nome": "Abdominal",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 19
+   },
+   {
+    "id": 21,
+    "nome": "Suprailíaca",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 20
+   },
+   {
+    "id": 22,
+    "nome": "Coxa",
+    "unidade": "mm",
+    "categoria": "dobra",
+    "ativo": 1,
+    "ordem": 21
+   }
+  ],
+  "medida": [
+   {
+    "id": 1,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 4,
+    "valor": 27.5
+   },
+   {
+    "id": 2,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 6,
+    "valor": 29.0
+   },
+   {
+    "id": 3,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 12,
+    "valor": 54.5
+   },
+   {
+    "id": 4,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 14,
+    "valor": 34.0
+   },
+   {
+    "id": 5,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 20,
+    "valor": 18.0
+   },
+   {
+    "id": 6,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 21,
+    "valor": 15.0
+   },
+   {
+    "id": 7,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 16,
+    "valor": 9.0
+   },
+   {
+    "id": 8,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 18,
+    "valor": 17.0
+   },
+   {
+    "id": 9,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 22,
+    "valor": 22.0
+   },
+   {
+    "id": 10,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 19,
+    "valor": 13.0
+   },
+   {
+    "id": 11,
+    "avaliacao_id": 1,
+    "medida_tipo_id": 17,
+    "valor": 10.0
+   },
+   {
+    "id": 12,
+    "avaliacao_id": 2,
+    "medida_tipo_id": 9,
+    "valor": 76.0
+   },
+   {
+    "id": 13,
+    "avaliacao_id": 2,
+    "medida_tipo_id": 11,
+    "valor": 101.5
+   },
+   {
+    "id": 14,
+    "avaliacao_id": 2,
+    "medida_tipo_id": 10,
+    "valor": 83.0
+   },
+   {
+    "id": 15,
+    "avaliacao_id": 3,
+    "medida_tipo_id": 9,
+    "valor": 75.0
+   },
+   {
+    "id": 16,
+    "avaliacao_id": 3,
+    "medida_tipo_id": 11,
+    "valor": 101.0
+   },
+   {
+    "id": 17,
+    "avaliacao_id": 3,
+    "medida_tipo_id": 10,
+    "valor": 81.5
+   },
+   {
+    "id": 18,
+    "avaliacao_id": 4,
+    "medida_tipo_id": 9,
+    "valor": 74.0
+   },
+   {
+    "id": 19,
+    "avaliacao_id": 4,
+    "medida_tipo_id": 11,
+    "valor": 100.0
+   },
+   {
+    "id": 20,
+    "avaliacao_id": 4,
+    "medida_tipo_id": 10,
+    "valor": 80.0
+   },
+   {
+    "id": 21,
+    "avaliacao_id": 5,
+    "medida_tipo_id": 9,
+    "valor": 73.0
+   },
+   {
+    "id": 22,
+    "avaliacao_id": 5,
+    "medida_tipo_id": 11,
+    "valor": 99.5
+   },
+   {
+    "id": 23,
+    "avaliacao_id": 5,
+    "medida_tipo_id": 10,
+    "valor": 78.5
+   },
+   {
+    "id": 24,
+    "avaliacao_id": 6,
+    "medida_tipo_id": 9,
+    "valor": 71.0
+   },
+   {
+    "id": 25,
+    "avaliacao_id": 6,
+    "medida_tipo_id": 11,
+    "valor": 98.0
+   },
+   {
+    "id": 26,
+    "avaliacao_id": 6,
+    "medida_tipo_id": 10,
+    "valor": 76.0
+   }
+  ],
+  "meta_corporal": [
+   {
+    "id": 1,
+    "metrica": "gordura_pct",
+    "valor_alvo": 22.0,
+    "data_alvo": null,
+    "ativa": 1
+   }
+  ],
+  "config": [
+   {
+    "chave": "fator_regra",
+    "valor": "1.10"
+   },
+   {
+    "chave": "janela_sessoes",
+    "valor": "3"
+   },
+   {
+    "chave": "inicio_semana",
+    "valor": "segunda"
+   },
+   {
+    "chave": "onboarding_concluido",
+    "valor": "1"
+   },
+   {
+    "chave": "demo_carregado",
+    "valor": "1"
+   }
+  ],
+  "ficha_treino": [
+   {
+    "id": 1,
+    "dia_semana": 1,
+    "nome": "Corpo todo A",
+    "tipo": "musculacao",
+    "cardio_min_min": null,
+    "cardio_min_max": null,
+    "observacao": "Descanso: 3 min no 1º exercício, 1,5–2 min nos demais."
+   },
+   {
+    "id": 2,
+    "dia_semana": 2,
+    "nome": "Cardio + core",
+    "tipo": "cardio_core",
+    "cardio_min_min": 30,
+    "cardio_min_max": 40,
+    "observacao": "Cardio leve a moderado 30–40 min: caminhada inclinada, bike ou elíptico."
+   },
+   {
+    "id": 3,
+    "dia_semana": 3,
+    "nome": "Corpo todo B",
+    "tipo": "musculacao",
+    "cardio_min_min": null,
+    "cardio_min_max": null,
+    "observacao": null
+   },
+   {
+    "id": 4,
+    "dia_semana": 4,
+    "nome": "Cardio + core",
+    "tipo": "cardio_core",
+    "cardio_min_min": 30,
+    "cardio_min_max": 40,
+    "observacao": "Cardio leve a moderado 30–40 min: caminhada inclinada, bike ou elíptico."
+   },
+   {
+    "id": 5,
+    "dia_semana": 5,
+    "nome": "Corpo todo C",
+    "tipo": "musculacao",
+    "cardio_min_min": null,
+    "cardio_min_max": null,
+    "observacao": null
+   },
+   {
+    "id": 6,
+    "dia_semana": 6,
+    "nome": "Descanso",
+    "tipo": "descanso",
+    "cardio_min_min": null,
+    "cardio_min_max": null,
+    "observacao": null
+   },
+   {
+    "id": 7,
+    "dia_semana": 7,
+    "nome": "Descanso",
+    "tipo": "descanso",
+    "cardio_min_min": null,
+    "cardio_min_max": null,
+    "observacao": null
+   }
+  ],
+  "ficha_exercicio": [
+   {
+    "id": 1,
+    "ficha_treino_id": 1,
+    "exercicio_id": 12,
+    "ordem": 0,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 180,
+    "incremento_kg": 2.0,
+    "observacao": null
+   },
+   {
+    "id": 2,
+    "ficha_treino_id": 1,
+    "exercicio_id": 15,
+    "ordem": 1,
+    "series": 3,
+    "reps_min": 8,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.0,
+    "observacao": null
+   },
+   {
+    "id": 3,
+    "ficha_treino_id": 1,
+    "exercicio_id": 18,
+    "ordem": 2,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.0,
+    "observacao": null
+   },
+   {
+    "id": 4,
+    "ficha_treino_id": 1,
+    "exercicio_id": 21,
+    "ordem": 3,
+    "series": 3,
+    "reps_min": 12,
+    "reps_max": 15,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 1.0,
+    "observacao": null
+   },
+   {
+    "id": 5,
+    "ficha_treino_id": 1,
+    "exercicio_id": 8,
+    "ordem": 4,
+    "series": 3,
+    "reps_min": 30,
+    "reps_max": 45,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 6,
+    "ficha_treino_id": 2,
+    "exercicio_id": 24,
+    "ordem": 0,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 7,
+    "ficha_treino_id": 2,
+    "exercicio_id": 26,
+    "ordem": 1,
+    "series": 3,
+    "reps_min": 16,
+    "reps_max": 20,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": "Reps somando os dois lados."
+   },
+   {
+    "id": 8,
+    "ficha_treino_id": 2,
+    "exercicio_id": 9,
+    "ordem": 2,
+    "series": 3,
+    "reps_min": 20,
+    "reps_max": 40,
+    "por_lado": 1,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 9,
+    "ficha_treino_id": 2,
+    "exercicio_id": 30,
+    "ordem": 3,
+    "series": 3,
+    "reps_min": 20,
+    "reps_max": 30,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 10,
+    "ficha_treino_id": 2,
+    "exercicio_id": 32,
+    "ordem": 4,
+    "series": 3,
+    "reps_min": null,
+    "reps_max": null,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 0.0,
+    "observacao": "Perto da falha."
+   },
+   {
+    "id": 11,
+    "ficha_treino_id": 3,
+    "exercicio_id": 34,
+    "ordem": 0,
+    "series": 3,
+    "reps_min": 8,
+    "reps_max": 10,
+    "por_lado": 0,
+    "descanso_seg": 180,
+    "incremento_kg": 5.0,
+    "observacao": null
+   },
+   {
+    "id": 12,
+    "ficha_treino_id": 3,
+    "exercicio_id": 37,
+    "ordem": 1,
+    "series": 3,
+    "reps_min": 8,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.0,
+    "observacao": null
+   },
+   {
+    "id": 13,
+    "ficha_treino_id": 3,
+    "exercicio_id": 40,
+    "ordem": 2,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.5,
+    "observacao": null
+   },
+   {
+    "id": 14,
+    "ficha_treino_id": 3,
+    "exercicio_id": 43,
+    "ordem": 3,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 10,
+    "por_lado": 1,
+    "descanso_seg": 120,
+    "incremento_kg": 2.0,
+    "observacao": null
+   },
+   {
+    "id": 15,
+    "ficha_treino_id": 3,
+    "exercicio_id": 46,
+    "ordem": 4,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 1.0,
+    "observacao": null
+   },
+   {
+    "id": 16,
+    "ficha_treino_id": 4,
+    "exercicio_id": 24,
+    "ordem": 0,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 17,
+    "ficha_treino_id": 4,
+    "exercicio_id": 26,
+    "ordem": 1,
+    "series": 3,
+    "reps_min": 16,
+    "reps_max": 20,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": "Reps somando os dois lados."
+   },
+   {
+    "id": 18,
+    "ficha_treino_id": 4,
+    "exercicio_id": 9,
+    "ordem": 2,
+    "series": 3,
+    "reps_min": 20,
+    "reps_max": 40,
+    "por_lado": 1,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 19,
+    "ficha_treino_id": 4,
+    "exercicio_id": 30,
+    "ordem": 3,
+    "series": 3,
+    "reps_min": 20,
+    "reps_max": 30,
+    "por_lado": 0,
+    "descanso_seg": 60,
+    "incremento_kg": 0.0,
+    "observacao": null
+   },
+   {
+    "id": 20,
+    "ficha_treino_id": 4,
+    "exercicio_id": 32,
+    "ordem": 4,
+    "series": 3,
+    "reps_min": null,
+    "reps_max": null,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 0.0,
+    "observacao": "Perto da falha."
+   },
+   {
+    "id": 21,
+    "ficha_treino_id": 5,
+    "exercicio_id": 49,
+    "ordem": 0,
+    "series": 4,
+    "reps_min": 8,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 180,
+    "incremento_kg": 5.0,
+    "observacao": null
+   },
+   {
+    "id": 22,
+    "ficha_treino_id": 5,
+    "exercicio_id": 52,
+    "ordem": 1,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.5,
+    "observacao": null
+   },
+   {
+    "id": 23,
+    "ficha_treino_id": 5,
+    "exercicio_id": 55,
+    "ordem": 2,
+    "series": 3,
+    "reps_min": 10,
+    "reps_max": 12,
+    "por_lado": 0,
+    "descanso_seg": 120,
+    "incremento_kg": 2.5,
+    "observacao": null
+   },
+   {
+    "id": 24,
+    "ficha_treino_id": 5,
+    "exercicio_id": 57,
+    "ordem": 3,
+    "series": 3,
+    "reps_min": 12,
+    "reps_max": 15,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 2.5,
+    "observacao": null
+   },
+   {
+    "id": 25,
+    "ficha_treino_id": 5,
+    "exercicio_id": 60,
+    "ordem": 4,
+    "series": 3,
+    "reps_min": 12,
+    "reps_max": 15,
+    "por_lado": 0,
+    "descanso_seg": 90,
+    "incremento_kg": 1.0,
+    "observacao": null
+   }
+  ],
+  "ficha_substituto": [
+   {
+    "id": 1,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 13,
+    "ordem": 0
+   },
+   {
+    "id": 2,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 14,
+    "ordem": 1
+   },
+   {
+    "id": 3,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 16,
+    "ordem": 0
+   },
+   {
+    "id": 4,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 17,
+    "ordem": 1
+   },
+   {
+    "id": 5,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 19,
+    "ordem": 0
+   },
+   {
+    "id": 6,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 20,
+    "ordem": 1
+   },
+   {
+    "id": 7,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 22,
+    "ordem": 0
+   },
+   {
+    "id": 8,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 23,
+    "ordem": 1
+   },
+   {
+    "id": 9,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 9,
+    "ordem": 0
+   },
+   {
+    "id": 10,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 24,
+    "ordem": 1
+   },
+   {
+    "id": 11,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 8,
+    "ordem": 0
+   },
+   {
+    "id": 12,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 25,
+    "ordem": 1
+   },
+   {
+    "id": 13,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 27,
+    "ordem": 0
+   },
+   {
+    "id": 14,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 28,
+    "ordem": 1
+   },
+   {
+    "id": 15,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 8,
+    "ordem": 0
+   },
+   {
+    "id": 16,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 29,
+    "ordem": 1
+   },
+   {
+    "id": 17,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 31,
+    "ordem": 0
+   },
+   {
+    "id": 18,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 25,
+    "ordem": 1
+   },
+   {
+    "id": 19,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 1,
+    "ordem": 0
+   },
+   {
+    "id": 20,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 33,
+    "ordem": 1
+   },
+   {
+    "id": 21,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 35,
+    "ordem": 0
+   },
+   {
+    "id": 22,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 36,
+    "ordem": 1
+   },
+   {
+    "id": 23,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 38,
+    "ordem": 0
+   },
+   {
+    "id": 24,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 39,
+    "ordem": 1
+   },
+   {
+    "id": 25,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 41,
+    "ordem": 0
+   },
+   {
+    "id": 26,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 42,
+    "ordem": 1
+   },
+   {
+    "id": 27,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 44,
+    "ordem": 0
+   },
+   {
+    "id": 28,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 45,
+    "ordem": 1
+   },
+   {
+    "id": 29,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 47,
+    "ordem": 0
+   },
+   {
+    "id": 30,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 48,
+    "ordem": 1
+   },
+   {
+    "id": 31,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 8,
+    "ordem": 0
+   },
+   {
+    "id": 32,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 25,
+    "ordem": 1
+   },
+   {
+    "id": 33,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 27,
+    "ordem": 0
+   },
+   {
+    "id": 34,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 28,
+    "ordem": 1
+   },
+   {
+    "id": 35,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 8,
+    "ordem": 0
+   },
+   {
+    "id": 36,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 29,
+    "ordem": 1
+   },
+   {
+    "id": 37,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 31,
+    "ordem": 0
+   },
+   {
+    "id": 38,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 25,
+    "ordem": 1
+   },
+   {
+    "id": 39,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 1,
+    "ordem": 0
+   },
+   {
+    "id": 40,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 33,
+    "ordem": 1
+   },
+   {
+    "id": 41,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 50,
+    "ordem": 0
+   },
+   {
+    "id": 42,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 51,
+    "ordem": 1
+   },
+   {
+    "id": 43,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 53,
+    "ordem": 0
+   },
+   {
+    "id": 44,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 54,
+    "ordem": 1
+   },
+   {
+    "id": 45,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 56,
+    "ordem": 0
+   },
+   {
+    "id": 46,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 19,
+    "ordem": 1
+   },
+   {
+    "id": 47,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 58,
+    "ordem": 0
+   },
+   {
+    "id": 48,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 59,
+    "ordem": 1
+   },
+   {
+    "id": 49,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 61,
+    "ordem": 0
+   },
+   {
+    "id": 50,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 62,
+    "ordem": 1
+   }
+  ],
+  "serie": [
+   {
+    "id": 1,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 2,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 3,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 4,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 8.0
+   },
+   {
+    "id": 5,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 8.0
+   },
+   {
+    "id": 6,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 8.0
+   },
+   {
+    "id": 7,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 8,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 9,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 10,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 4.0,
+    "reps": 12.0
+   },
+   {
+    "id": 11,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 4.0,
+    "reps": 12.0
+   },
+   {
+    "id": 12,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 4.0,
+    "reps": 12.0
+   },
+   {
+    "id": 13,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 14,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 15,
+    "treino_dia_id": 1,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 16,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 17,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 18,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 19,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 20,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 21,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 22,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 23,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 24,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 25,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 26,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 27,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 28,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 29,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 30,
+    "treino_dia_id": 2,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 31,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 8.0
+   },
+   {
+    "id": 32,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 8.0
+   },
+   {
+    "id": 33,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 8.0
+   },
+   {
+    "id": 34,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 7.0,
+    "reps": 8.0
+   },
+   {
+    "id": 35,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 7.0,
+    "reps": 8.0
+   },
+   {
+    "id": 36,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 7.0,
+    "reps": 8.0
+   },
+   {
+    "id": 37,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 38,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 39,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 40,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 6.0,
+    "reps": 10.0
+   },
+   {
+    "id": 41,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 6.0,
+    "reps": 10.0
+   },
+   {
+    "id": 42,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 6.0,
+    "reps": 10.0
+   },
+   {
+    "id": 43,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 7.0,
+    "reps": 10.0
+   },
+   {
+    "id": 44,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 7.0,
+    "reps": 10.0
+   },
+   {
+    "id": 45,
+    "treino_dia_id": 3,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 7.0,
+    "reps": 10.0
+   },
+   {
+    "id": 46,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 47,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 48,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 49,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 50,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 51,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 16.0
+   },
+   {
+    "id": 52,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 53,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 54,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 55,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 56,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 57,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 58,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 59,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 60,
+    "treino_dia_id": 4,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 8.0
+   },
+   {
+    "id": 61,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 62,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 63,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 64,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 65,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 15.0,
+    "reps": 10.0
+   },
+   {
+    "id": 66,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 15.0,
+    "reps": 10.0
+   },
+   {
+    "id": 67,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 15.0,
+    "reps": 10.0
+   },
+   {
+    "id": 68,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 25.0,
+    "reps": 10.0
+   },
+   {
+    "id": 69,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 25.0,
+    "reps": 10.0
+   },
+   {
+    "id": 70,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 25.0,
+    "reps": 10.0
+   },
+   {
+    "id": 71,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 72,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 73,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 74,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 12.5,
+    "reps": 12.0
+   },
+   {
+    "id": 75,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 12.5,
+    "reps": 12.0
+   },
+   {
+    "id": 76,
+    "treino_dia_id": 5,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 12.5,
+    "reps": 12.0
+   },
+   {
+    "id": 77,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 78,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 79,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 80,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 81,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 82,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 9.0
+   },
+   {
+    "id": 83,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 84,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 85,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 86,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 4.0,
+    "reps": 14.0
+   },
+   {
+    "id": 87,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 4.0,
+    "reps": 14.0
+   },
+   {
+    "id": 88,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 4.0,
+    "reps": 13.0
+   },
+   {
+    "id": 89,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 32.0
+   },
+   {
+    "id": 90,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 32.0
+   },
+   {
+    "id": 91,
+    "treino_dia_id": 8,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 92,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 93,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 94,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 95,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 96,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 97,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 98,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 99,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 100,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 101,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 102,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 103,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 104,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 105,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 106,
+    "treino_dia_id": 9,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 107,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 108,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 109,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 110,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 7.0,
+    "reps": 10.0
+   },
+   {
+    "id": 111,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 7.0,
+    "reps": 10.0
+   },
+   {
+    "id": 112,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 7.0,
+    "reps": 9.0
+   },
+   {
+    "id": 113,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 114,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 115,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 116,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 117,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 118,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 119,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 120,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 121,
+    "treino_dia_id": 10,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 122,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 123,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 124,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 125,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 126,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 127,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 128,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 129,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 130,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 131,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 132,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 133,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 21.0
+   },
+   {
+    "id": 134,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 135,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 136,
+    "treino_dia_id": 11,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 9.0
+   },
+   {
+    "id": 137,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 138,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 139,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 140,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 141,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 142,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 143,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 144,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 145,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 146,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 4.0,
+    "reps": 15.0
+   },
+   {
+    "id": 147,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 4.0,
+    "reps": 15.0
+   },
+   {
+    "id": 148,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 4.0,
+    "reps": 15.0
+   },
+   {
+    "id": 149,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 150,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 151,
+    "treino_dia_id": 14,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 152,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 153,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 154,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 155,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 156,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 157,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 17.0
+   },
+   {
+    "id": 158,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 159,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 160,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 161,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 162,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 163,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 23.0
+   },
+   {
+    "id": 164,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 165,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 166,
+    "treino_dia_id": 15,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 10.0
+   },
+   {
+    "id": 167,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 35.0,
+    "reps": 8.0
+   },
+   {
+    "id": 168,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 35.0,
+    "reps": 8.0
+   },
+   {
+    "id": 169,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 35.0,
+    "reps": 8.0
+   },
+   {
+    "id": 170,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 171,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 172,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 7.0,
+    "reps": 12.0
+   },
+   {
+    "id": 173,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 174,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 175,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 176,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 177,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 178,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 179,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 180,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 181,
+    "treino_dia_id": 16,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 8.0,
+    "reps": 10.0
+   },
+   {
+    "id": 182,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 40.0,
+    "reps": 12.0
+   },
+   {
+    "id": 183,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 40.0,
+    "reps": 12.0
+   },
+   {
+    "id": 184,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 40.0,
+    "reps": 12.0
+   },
+   {
+    "id": 185,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 40.0,
+    "reps": 12.0
+   },
+   {
+    "id": 186,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 17.5,
+    "reps": 10.0
+   },
+   {
+    "id": 187,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 17.5,
+    "reps": 10.0
+   },
+   {
+    "id": 188,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 17.5,
+    "reps": 10.0
+   },
+   {
+    "id": 189,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 27.5,
+    "reps": 10.0
+   },
+   {
+    "id": 190,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 27.5,
+    "reps": 10.0
+   },
+   {
+    "id": 191,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 27.5,
+    "reps": 10.0
+   },
+   {
+    "id": 192,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 15.0
+   },
+   {
+    "id": 193,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 15.0
+   },
+   {
+    "id": 194,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 15.0
+   },
+   {
+    "id": 195,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 12.5,
+    "reps": 15.0
+   },
+   {
+    "id": 196,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 12.5,
+    "reps": 15.0
+   },
+   {
+    "id": 197,
+    "treino_dia_id": 17,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 12.5,
+    "reps": 15.0
+   },
+   {
+    "id": 198,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 199,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 200,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 201,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 8.0
+   },
+   {
+    "id": 202,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 8.0
+   },
+   {
+    "id": 203,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 8.0
+   },
+   {
+    "id": 204,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 205,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 206,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 12.0
+   },
+   {
+    "id": 207,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 5.0,
+    "reps": 12.0
+   },
+   {
+    "id": 208,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 5.0,
+    "reps": 12.0
+   },
+   {
+    "id": 209,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 5.0,
+    "reps": 12.0
+   },
+   {
+    "id": 210,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 36.0
+   },
+   {
+    "id": 211,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 36.0
+   },
+   {
+    "id": 212,
+    "treino_dia_id": 20,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 35.0
+   },
+   {
+    "id": 213,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 214,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 215,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 216,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 217,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 218,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 219,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 220,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 221,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 222,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 223,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 224,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 225,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 226,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 227,
+    "treino_dia_id": 21,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 228,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 229,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 230,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 231,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 9.0,
+    "reps": 8.0
+   },
+   {
+    "id": 232,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 9.0,
+    "reps": 8.0
+   },
+   {
+    "id": 233,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 9.0,
+    "reps": 8.0
+   },
+   {
+    "id": 234,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 235,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 236,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 237,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 238,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 239,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 240,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 8.0,
+    "reps": 12.0
+   },
+   {
+    "id": 241,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 8.0,
+    "reps": 12.0
+   },
+   {
+    "id": 242,
+    "treino_dia_id": 22,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 8.0,
+    "reps": 12.0
+   },
+   {
+    "id": 243,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 244,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 245,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 246,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 247,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 248,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 249,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 250,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 251,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 252,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 253,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 254,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 24.0
+   },
+   {
+    "id": 255,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 256,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 257,
+    "treino_dia_id": 23,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 258,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 259,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 260,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 261,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 262,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 17.5,
+    "reps": 12.0
+   },
+   {
+    "id": 263,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 17.5,
+    "reps": 12.0
+   },
+   {
+    "id": 264,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 17.5,
+    "reps": 12.0
+   },
+   {
+    "id": 265,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 27.5,
+    "reps": 12.0
+   },
+   {
+    "id": 266,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 27.5,
+    "reps": 12.0
+   },
+   {
+    "id": 267,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 27.5,
+    "reps": 12.0
+   },
+   {
+    "id": 268,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 269,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 270,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 271,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 13.5,
+    "reps": 12.0
+   },
+   {
+    "id": 272,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 13.5,
+    "reps": 12.0
+   },
+   {
+    "id": 273,
+    "treino_dia_id": 24,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 13.5,
+    "reps": 12.0
+   },
+   {
+    "id": 274,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 275,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 276,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 277,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 278,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 279,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 10.0
+   },
+   {
+    "id": 280,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 281,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 282,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 283,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 5.0,
+    "reps": 14.0
+   },
+   {
+    "id": 284,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 5.0,
+    "reps": 14.0
+   },
+   {
+    "id": 285,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 5.0,
+    "reps": 14.0
+   },
+   {
+    "id": 286,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 38.0
+   },
+   {
+    "id": 287,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 38.0
+   },
+   {
+    "id": 288,
+    "treino_dia_id": 27,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 38.0
+   },
+   {
+    "id": 289,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 290,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 291,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 292,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 293,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 294,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 295,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 296,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 297,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 298,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 299,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 300,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 301,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 302,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 303,
+    "treino_dia_id": 28,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 304,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 305,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 306,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 40.0,
+    "reps": 8.0
+   },
+   {
+    "id": 307,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 308,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 309,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 310,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 311,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 312,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 35.0,
+    "reps": 10.0
+   },
+   {
+    "id": 313,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 314,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 315,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 316,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 317,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 318,
+    "treino_dia_id": 29,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 9.0,
+    "reps": 10.0
+   },
+   {
+    "id": 319,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 320,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 321,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 322,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 323,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 324,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 18.0
+   },
+   {
+    "id": 325,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 326,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 327,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 31.0
+   },
+   {
+    "id": 328,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 329,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 330,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 26.0
+   },
+   {
+    "id": 331,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 332,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 333,
+    "treino_dia_id": 30,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 334,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 335,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 336,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 337,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 338,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 339,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 340,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 341,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 342,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 343,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 10.0
+   },
+   {
+    "id": 344,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 22.5,
+    "reps": 14.0
+   },
+   {
+    "id": 345,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 22.5,
+    "reps": 14.0
+   },
+   {
+    "id": 346,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 22.5,
+    "reps": 14.0
+   },
+   {
+    "id": 347,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 13.5,
+    "reps": 14.0
+   },
+   {
+    "id": 348,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 13.5,
+    "reps": 14.0
+   },
+   {
+    "id": 349,
+    "treino_dia_id": 31,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 13.5,
+    "reps": 14.0
+   },
+   {
+    "id": 350,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 351,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 352,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 353,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 354,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 355,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 12.0,
+    "reps": 12.0
+   },
+   {
+    "id": 356,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 357,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 358,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 16.0,
+    "reps": 12.0
+   },
+   {
+    "id": 359,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 5.0,
+    "reps": 15.0
+   },
+   {
+    "id": 360,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 5.0,
+    "reps": 15.0
+   },
+   {
+    "id": 361,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 5.0,
+    "reps": 15.0
+   },
+   {
+    "id": 362,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 363,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 364,
+    "treino_dia_id": 34,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 39.0
+   },
+   {
+    "id": 365,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 366,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 367,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 368,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 369,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 370,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 371,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 372,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 373,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 374,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 375,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 376,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 377,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 378,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 379,
+    "treino_dia_id": 35,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 380,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 40.0,
+    "reps": 10.0
+   },
+   {
+    "id": 381,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 40.0,
+    "reps": 10.0
+   },
+   {
+    "id": 382,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 40.0,
+    "reps": 10.0
+   },
+   {
+    "id": 383,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 384,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 385,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 386,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 35.0,
+    "reps": 12.0
+   },
+   {
+    "id": 387,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 35.0,
+    "reps": 12.0
+   },
+   {
+    "id": 388,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 35.0,
+    "reps": 12.0
+   },
+   {
+    "id": 389,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 390,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 391,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 16.0,
+    "reps": 10.0
+   },
+   {
+    "id": 392,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 393,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 394,
+    "treino_dia_id": 36,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 9.0,
+    "reps": 12.0
+   },
+   {
+    "id": 395,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 396,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 397,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 11.0
+   },
+   {
+    "id": 398,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 399,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 400,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 401,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 402,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 403,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 34.0
+   },
+   {
+    "id": 404,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 405,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 406,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 27.0
+   },
+   {
+    "id": 407,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 408,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 409,
+    "treino_dia_id": 37,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 13.0
+   },
+   {
+    "id": 410,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 45.0,
+    "reps": 12.0
+   },
+   {
+    "id": 411,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 45.0,
+    "reps": 12.0
+   },
+   {
+    "id": 412,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 45.0,
+    "reps": 12.0
+   },
+   {
+    "id": 413,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 45.0,
+    "reps": 12.0
+   },
+   {
+    "id": 414,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 415,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 416,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 417,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 418,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 419,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 30.0,
+    "reps": 12.0
+   },
+   {
+    "id": 420,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 22.5,
+    "reps": 15.0
+   },
+   {
+    "id": 421,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 22.5,
+    "reps": 15.0
+   },
+   {
+    "id": 422,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 22.5,
+    "reps": 15.0
+   },
+   {
+    "id": 423,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 13.5,
+    "reps": 15.0
+   },
+   {
+    "id": 424,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 13.5,
+    "reps": 15.0
+   },
+   {
+    "id": 425,
+    "treino_dia_id": 38,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 13.5,
+    "reps": 15.0
+   },
+   {
+    "id": 426,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 427,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 428,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 429,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 8.0
+   },
+   {
+    "id": 430,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 8.0
+   },
+   {
+    "id": 431,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 8.0
+   },
+   {
+    "id": 432,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 433,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 434,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 435,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 6.0,
+    "reps": 12.0
+   },
+   {
+    "id": 436,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 6.0,
+    "reps": 12.0
+   },
+   {
+    "id": 437,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 6.0,
+    "reps": 12.0
+   },
+   {
+    "id": 438,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 42.0
+   },
+   {
+    "id": 439,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 42.0
+   },
+   {
+    "id": 440,
+    "treino_dia_id": 41,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 42.0
+   },
+   {
+    "id": 441,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 442,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 443,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 444,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 445,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 446,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 447,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 448,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 449,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 450,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 451,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 452,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 453,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 454,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 455,
+    "treino_dia_id": 42,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 456,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 457,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 458,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 45.0,
+    "reps": 8.0
+   },
+   {
+    "id": 459,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 11.0,
+    "reps": 8.0
+   },
+   {
+    "id": 460,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 11.0,
+    "reps": 8.0
+   },
+   {
+    "id": 461,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 11.0,
+    "reps": 8.0
+   },
+   {
+    "id": 462,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 37.5,
+    "reps": 10.0
+   },
+   {
+    "id": 463,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 37.5,
+    "reps": 10.0
+   },
+   {
+    "id": 464,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 37.5,
+    "reps": 10.0
+   },
+   {
+    "id": 465,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 466,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 467,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 18.0,
+    "reps": 10.0
+   },
+   {
+    "id": 468,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 469,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 470,
+    "treino_dia_id": 43,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 10.0
+   },
+   {
+    "id": 471,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 472,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 473,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 474,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 475,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 476,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 19.0
+   },
+   {
+    "id": 477,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 478,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 479,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 37.0
+   },
+   {
+    "id": 480,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 481,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 482,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 29.0
+   },
+   {
+    "id": 483,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 484,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 485,
+    "treino_dia_id": 44,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 14.0
+   },
+   {
+    "id": 486,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 50.0,
+    "reps": 8.0
+   },
+   {
+    "id": 487,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 50.0,
+    "reps": 8.0
+   },
+   {
+    "id": 488,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 50.0,
+    "reps": 8.0
+   },
+   {
+    "id": 489,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 50.0,
+    "reps": 8.0
+   },
+   {
+    "id": 490,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 22.5,
+    "reps": 10.0
+   },
+   {
+    "id": 491,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 22.5,
+    "reps": 10.0
+   },
+   {
+    "id": 492,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 22.5,
+    "reps": 10.0
+   },
+   {
+    "id": 493,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 494,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 495,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 32.5,
+    "reps": 10.0
+   },
+   {
+    "id": 496,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 25.0,
+    "reps": 12.0
+   },
+   {
+    "id": 497,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 25.0,
+    "reps": 12.0
+   },
+   {
+    "id": 498,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 25.0,
+    "reps": 12.0
+   },
+   {
+    "id": 499,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 14.5,
+    "reps": 12.0
+   },
+   {
+    "id": 500,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 14.5,
+    "reps": 12.0
+   },
+   {
+    "id": 501,
+    "treino_dia_id": 45,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 14.5,
+    "reps": 12.0
+   },
+   {
+    "id": 502,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 503,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 504,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 1,
+    "exercicio_id": 12,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 12.0
+   },
+   {
+    "id": 505,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 1,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 506,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 2,
+    "carga_kg": 14.0,
+    "reps": 10.0
+   },
+   {
+    "id": 507,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 2,
+    "exercicio_id": 15,
+    "numero": 3,
+    "carga_kg": 14.0,
+    "reps": 9.0
+   },
+   {
+    "id": 508,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 1,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 509,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 2,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 510,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 3,
+    "exercicio_id": 18,
+    "numero": 3,
+    "carga_kg": 18.0,
+    "reps": 12.0
+   },
+   {
+    "id": 511,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 1,
+    "carga_kg": 6.0,
+    "reps": 14.0
+   },
+   {
+    "id": 512,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 2,
+    "carga_kg": 6.0,
+    "reps": 14.0
+   },
+   {
+    "id": 513,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 4,
+    "exercicio_id": 21,
+    "numero": 3,
+    "carga_kg": 6.0,
+    "reps": 13.0
+   },
+   {
+    "id": 514,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 44.0
+   },
+   {
+    "id": 515,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 44.0
+   },
+   {
+    "id": 516,
+    "treino_dia_id": 48,
+    "ficha_exercicio_id": 5,
+    "exercicio_id": 8,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 43.0
+   },
+   {
+    "id": 517,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 518,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 519,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 6,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 520,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 521,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 522,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 7,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 523,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 524,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 525,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 8,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 526,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 527,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 528,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 9,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 529,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 530,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 531,
+    "treino_dia_id": 49,
+    "ficha_exercicio_id": 10,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 532,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 1,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 533,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 2,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 534,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 11,
+    "exercicio_id": 34,
+    "numero": 3,
+    "carga_kg": 45.0,
+    "reps": 10.0
+   },
+   {
+    "id": 535,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 1,
+    "carga_kg": 11.0,
+    "reps": 10.0
+   },
+   {
+    "id": 536,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 2,
+    "carga_kg": 11.0,
+    "reps": 10.0
+   },
+   {
+    "id": 537,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 12,
+    "exercicio_id": 37,
+    "numero": 3,
+    "carga_kg": 11.0,
+    "reps": 9.0
+   },
+   {
+    "id": 538,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 1,
+    "carga_kg": 37.5,
+    "reps": 12.0
+   },
+   {
+    "id": 539,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 2,
+    "carga_kg": 37.5,
+    "reps": 12.0
+   },
+   {
+    "id": 540,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 13,
+    "exercicio_id": 40,
+    "numero": 3,
+    "carga_kg": 37.5,
+    "reps": 12.0
+   },
+   {
+    "id": 541,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 1,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 542,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 2,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 543,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 14,
+    "exercicio_id": 43,
+    "numero": 3,
+    "carga_kg": 20.0,
+    "reps": 10.0
+   },
+   {
+    "id": 544,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 1,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 545,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 2,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 546,
+    "treino_dia_id": 50,
+    "ficha_exercicio_id": 15,
+    "exercicio_id": 46,
+    "numero": 3,
+    "carga_kg": 10.0,
+    "reps": 12.0
+   },
+   {
+    "id": 547,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 548,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 549,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 16,
+    "exercicio_id": 24,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 12.0
+   },
+   {
+    "id": 550,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 551,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 552,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 17,
+    "exercicio_id": 26,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 20.0
+   },
+   {
+    "id": 553,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 554,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 555,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 18,
+    "exercicio_id": 9,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 40.0
+   },
+   {
+    "id": 556,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 557,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 558,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 19,
+    "exercicio_id": 30,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 30.0
+   },
+   {
+    "id": 559,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 1,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 560,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 2,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 561,
+    "treino_dia_id": 51,
+    "ficha_exercicio_id": 20,
+    "exercicio_id": 32,
+    "numero": 3,
+    "carga_kg": null,
+    "reps": 15.0
+   },
+   {
+    "id": 562,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 1,
+    "carga_kg": 50.0,
+    "reps": 10.0
+   },
+   {
+    "id": 563,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 2,
+    "carga_kg": 50.0,
+    "reps": 10.0
+   },
+   {
+    "id": 564,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 3,
+    "carga_kg": 50.0,
+    "reps": 10.0
+   },
+   {
+    "id": 565,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 21,
+    "exercicio_id": 49,
+    "numero": 4,
+    "carga_kg": 50.0,
+    "reps": 9.0
+   },
+   {
+    "id": 566,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 1,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 567,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 2,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 568,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 22,
+    "exercicio_id": 52,
+    "numero": 3,
+    "carga_kg": 22.5,
+    "reps": 12.0
+   },
+   {
+    "id": 569,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 1,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 570,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 2,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 571,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 23,
+    "exercicio_id": 55,
+    "numero": 3,
+    "carga_kg": 32.5,
+    "reps": 12.0
+   },
+   {
+    "id": 572,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 1,
+    "carga_kg": 25.0,
+    "reps": 14.0
+   },
+   {
+    "id": 573,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 2,
+    "carga_kg": 25.0,
+    "reps": 14.0
+   },
+   {
+    "id": 574,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 24,
+    "exercicio_id": 57,
+    "numero": 3,
+    "carga_kg": 25.0,
+    "reps": 13.0
+   },
+   {
+    "id": 575,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 1,
+    "carga_kg": 14.5,
+    "reps": 14.0
+   },
+   {
+    "id": 576,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 2,
+    "carga_kg": 14.5,
+    "reps": 14.0
+   },
+   {
+    "id": 577,
+    "treino_dia_id": 52,
+    "ficha_exercicio_id": 25,
+    "exercicio_id": 60,
+    "numero": 3,
+    "carga_kg": 14.5,
+    "reps": 13.0
+   }
+  ]
+ }
+}

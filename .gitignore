@@ -53,3 +53,6 @@ app.*.map.json
 
 # Gerador dos pictogramas
 __pycache__/
+
+# Cache do Kotlin gerado pelo build do Android
+android/.kotlin/

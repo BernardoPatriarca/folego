@@ -243,7 +243,6 @@ const fichaDays = <_Day>[
       ['Remada na máquina', 'Remada serrote'],
       rest: 120,
       inc: 2,
-      perSide: true,
     ),
     _Item(
       'Elevação lateral',
