@@ -32,12 +32,17 @@ enum Period {
   final int? days;
 }
 
-/// Dias de treino: com séries da ficha lançadas ou com cardio.
+/// Dias de treino: com séries da ficha, cardio ou marcados como treinados.
 final trainingDaysProvider = FutureProvider<Set<DateTime>>((ref) async {
   ref.watch(dataRevisionProvider);
   final sets = await ref.watch(planRepositoryProvider).trainingDates();
   final cardio = await ref.watch(cardioRepositoryProvider).all();
-  return {...sets.map(dateOnly), ...cardio.map((c) => dateOnly(c.date))};
+  final marked = await ref.watch(workoutRepositoryProvider).markedDays();
+  return {
+    ...sets.map(dateOnly),
+    ...cardio.map((c) => dateOnly(c.date)),
+    ...marked,
+  };
 });
 
 /// Dias de força (séries da ficha) e de cardio, separados para o calendário.
@@ -48,8 +53,9 @@ final trainingKindsProvider =
       ref.watch(dataRevisionProvider);
       final sets = await ref.watch(planRepositoryProvider).trainingDates();
       final cardio = await ref.watch(cardioRepositoryProvider).all();
+      final marked = await ref.watch(workoutRepositoryProvider).markedDays();
       return (
-        strength: {...sets.map(dateOnly)},
+        strength: {...sets.map(dateOnly), ...marked},
         cardio: {...cardio.map((c) => dateOnly(c.date))},
       );
     });
@@ -627,8 +633,13 @@ class _TrainingCalendar extends ConsumerWidget {
                 : ''}'
             '${strength && cardioOn(d) ? ' e cardio' : ''}'
             '${isToday ? ', hoje' : ''}',
+        button: !future,
         excludeSemantics: true,
-        child: Container(
+        child: InkWell(
+          key: ValueKey('cal-$d'),
+          borderRadius: BorderRadius.circular(10),
+          onTap: future ? null : () => context.push('/treino', extra: date),
+          child: Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: bg,
@@ -647,6 +658,7 @@ class _TrainingCalendar extends ConsumerWidget {
               color: fg,
             ),
           ),
+        ),
         ),
       );
     }
@@ -718,7 +730,8 @@ class _TrainingCalendar extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Dia de treino = séries da ficha ou cardio lançados.',
+            'Dia de treino = séries da ficha, cardio ou dia marcado como '
+            'treinado. Toque num dia para ver ou corrigir o treino.',
             style: t.bodySmall,
           ),
         ],

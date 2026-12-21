@@ -8,7 +8,7 @@ import 'catalog_seed.dart';
 import 'ficha_seed.dart';
 import 'personal_seed.dart';
 
-const schemaVersion = 5;
+const schemaVersion = 6;
 
 /// Ordem das tabelas respeitando as chaves estrangeiras (pais primeiro).
 /// Usada pelo backup para apagar (ordem inversa) e inserir.
@@ -213,6 +213,10 @@ CREATE TABLE serie (
   4: [],
   // v5: descansos padrão dobrados e exercícios extras no catálogo (sem SQL).
   5: [],
+  // v6: "treinei, mas não lancei" (conta na sequência e nos dias de treino).
+  6: [
+    'ALTER TABLE treino_dia ADD COLUMN treinou INTEGER NOT NULL DEFAULT 0',
+  ],
 };
 
 /// Exercícios iniciais: (nome, unidade, grupo).

@@ -131,12 +131,12 @@ void main() {
     await settle(tester);
     expect(tester.takeException(), isNull, reason: 'trocar exercício');
     expect(find.text('no lugar de Agachamento goblet'), findsOneWidget);
-    // Lançar a 1ª série abre a barra de descanso no rodapé.
+    // Fora do dia de hoje: lança sem abrir o cronômetro de descanso.
     await tester.enterText(find.byKey(const Key('reps-1')).first, '10');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await settle(tester);
-    expect(find.byKey(const Key('descanso-tempo')), findsOneWidget);
-    expect(tester.takeException(), isNull, reason: 'barra de descanso');
+    expect(find.byKey(const Key('descanso-tempo')), findsNothing);
+    expect(tester.takeException(), isNull, reason: 'lançar série');
     expect(tester.takeException(), isNull, reason: 'treino de segunda');
     GoRouter.of(ctx).pop();
     await settle(tester);

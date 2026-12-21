@@ -22,6 +22,7 @@ All versions: [Releases](https://github.com/BernardoPatriarca/folego/releases).
 - Rest timer with sound and vibration, plus daily goals for bodyweight exercises.
 - Cardio sessions with the numbers from a watch, and a weekly cardio goal.
 - Body assessments (weight, fat, muscle, circumferences, skinfolds), comparison between two dates and body goals.
+- Past days can be opened from the calendar to fix a load or reps, and a day you trained but forgot to log can be marked as trained so the streak holds.
 - Progress: records, streak, tonnage, a training calendar and a weekly statement. JSON backup and CSV import.
 
 ## Tech stack

@@ -11,6 +11,7 @@ import '../../core/data_providers.dart';
 import '../../core/providers.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
+import '../../domain/dates.dart';
 import '../../domain/models.dart';
 import '../../domain/numbers.dart';
 import '../../domain/progression.dart';
@@ -28,7 +29,10 @@ class TodayWorkoutPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final DateTime day = date ?? ref.watch(todayProvider);
+    final today = ref.watch(todayProvider);
+    final DateTime day = date ?? today;
+    final isToday = day == today;
+    final dayLabel = isToday ? 'Treino de hoje' : 'Treino de ${fmtDateShort(day)}';
     final planAsync = ref.watch(planForDateProvider(day));
     final plan = planAsync.value;
     final sets = ref.watch(setsForDateProvider(day)).value ?? const <SetLog>[];
@@ -43,11 +47,27 @@ class TodayWorkoutPage extends ConsumerWidget {
         appBar: screenAppBar(
           subtitle: plan == null || plan.items.isEmpty
               ? capitalize(fmtDateLong(day))
-              : 'Treino de hoje · $doneItems de ${plan.dailyGoal}',
-          title: plan?.name ?? 'Treino de hoje',
+              : '$dayLabel · $doneItems de ${plan.dailyGoal}',
+          title: plan?.name ?? dayLabel,
           actions: [
             HeaderAction(
-              tooltip: 'Trocar treino de hoje',
+              key: const Key('treino-outro-dia'),
+              tooltip: 'Ver ou corrigir outro dia',
+              icon: Icons.calendar_month,
+              onPressed: () async {
+                final picked = await showDatePicker(
+                  context: context,
+                  initialDate: day,
+                  firstDate: DateTime(2020),
+                  lastDate: today,
+                  helpText: 'VER OU CORRIGIR O TREINO DE',
+                );
+                if (picked == null || !context.mounted) return;
+                context.pushReplacement('/treino', extra: dateOnly(picked));
+              },
+            ),
+            HeaderAction(
+              tooltip: isToday ? 'Trocar treino de hoje' : 'Trocar treino do dia',
               icon: Icons.swap_horiz,
               onPressed: () => showSwapSheet(context, day),
             ),
@@ -75,6 +95,12 @@ class TodayWorkoutPage extends ConsumerWidget {
                   children: [
                     if (plan.items.isNotEmpty)
                       Text(capitalize(fmtDateLong(day)), style: t.bodySmall),
+                    if (!isToday)
+                      Text(
+                        'Dia anterior: corrija a carga ou as reps e toque no ✓ '
+                        'para salvar.',
+                        style: t.bodySmall?.copyWith(color: FolegoColors.ember),
+                      ),
                     if (swapLabel(plan, day) case final swapped?)
                       Text(
                         swapped,
@@ -127,9 +153,49 @@ class TodayWorkoutPage extends ConsumerWidget {
                         const SizedBox(height: 12),
                       ],
                     ],
+                    if (sets.isEmpty) ...[
+                      const SizedBox(height: 8),
+                      _MarkTrained(date: day),
+                    ],
                   ],
                 ),
         ),
+      ),
+    );
+  }
+}
+
+final _markedProvider = FutureProvider.family<bool, DateTime>((
+  ref,
+  date,
+) async {
+  ref.watch(dataRevisionProvider);
+  final days = await ref.watch(workoutRepositoryProvider).markedDays();
+  return days.contains(date);
+});
+
+/// "Treinei, mas não lancei": para não perder a sequência quando esquecer de
+/// marcar. Some quando o dia tem séries lançadas (aí já conta).
+class _MarkTrained extends ConsumerWidget {
+  const _MarkTrained({required this.date});
+  final DateTime date;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final marked = ref.watch(_markedProvider(date)).value ?? false;
+    return AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      child: SwitchListTile(
+        key: const Key('marcar-treinado'),
+        value: marked,
+        title: const Text('Treinei neste dia'),
+        subtitle: const Text(
+          'Sem lançar as séries. Conta na sequência e nos dias de treino.',
+        ),
+        onChanged: (v) async {
+          await ref.read(workoutRepositoryProvider).setTrained(date, v);
+          ref.bumpData();
+        },
       ),
     );
   }
@@ -221,6 +287,8 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
 
   /// Descanso automático depois de lançar uma série nova.
   Future<void> _startRest(Exercise ex, int number) async {
+    // Corrigindo um dia anterior: sem cronômetro.
+    if (widget.date != ref.read(todayProvider)) return;
     final cfg = await ref.read(timerSettingsProvider.future);
     if (!cfg.autoRest) return;
     final total = number > item.sets ? number : item.sets;
