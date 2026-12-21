@@ -55,6 +55,21 @@ class WorkoutRepository {
     return ex.insert('treino_dia', {'data': toIsoDate(date)});
   }
 
+  /// Marca (ou desmarca) que treinou em [date] sem lançar os detalhes:
+  /// conta na sequência e nos dias de treino.
+  Future<void> setTrained(DateTime date, bool trained) async {
+    final id = await ensureDay(date);
+    await db.update('treino_dia', {'treinou': trained ? 1 : 0},
+        where: 'id = ?', whereArgs: [id]);
+  }
+
+  /// Dias marcados como "treinei" sem lançar os detalhes.
+  Future<Set<DateTime>> markedDays() async {
+    final rows =
+        await db.query('treino_dia', columns: ['data'], where: 'treinou = 1');
+    return rows.map((r) => fromIsoDate(r['data'] as String)).toSet();
+  }
+
   Future<void> setRest(DateTime date, bool rest) async {
     final id = await ensureDay(date);
     await db.update('treino_dia', {'descanso': rest ? 1 : 0},
@@ -241,11 +256,12 @@ ORDER BY d.data DESC LIMIT ?''', [exerciseId, toIsoDate(before), limit]);
 
   // ---------- Consultas para Evolução, Extrato e Sequência ----------
 
-  /// Dias ativos: meta lançada, série da ficha, cardio ou descanso planejado.
+  /// Dias ativos: meta lançada, série da ficha, cardio, descanso planejado ou
+  /// dia marcado como treinado.
   Future<Set<DateTime>> activeDays() async {
     final rows = await db.rawQuery('''
 SELECT d.data FROM treino_dia d
-WHERE d.descanso = 1
+WHERE d.descanso = 1 OR d.treinou = 1
    OR EXISTS (SELECT 1 FROM meta m WHERE m.treino_dia_id = d.id AND m.realizado IS NOT NULL)
    OR EXISTS (SELECT 1 FROM serie s WHERE s.treino_dia_id = d.id)
    OR EXISTS (SELECT 1 FROM cardio c WHERE c.treino_dia_id = d.id)''');
@@ -317,7 +333,8 @@ WHERE d.data BETWEEN ? AND ?''', [toIsoDate(from), toIsoDate(to)]);
     final rows = await db.rawQuery('''
 SELECT MIN(x) AS m FROM (
   SELECT MIN(d.data) AS x FROM treino_dia d
-  WHERE d.descanso = 1 OR EXISTS (SELECT 1 FROM meta m WHERE m.treino_dia_id = d.id)
+  WHERE d.descanso = 1 OR d.treinou = 1
+     OR EXISTS (SELECT 1 FROM meta m WHERE m.treino_dia_id = d.id)
      OR EXISTS (SELECT 1 FROM serie s WHERE s.treino_dia_id = d.id)
      OR EXISTS (SELECT 1 FROM cardio c WHERE c.treino_dia_id = d.id)
   UNION ALL SELECT MIN(data) FROM avaliacao_corporal)''');

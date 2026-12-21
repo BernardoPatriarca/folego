@@ -42,6 +42,7 @@ final weeklyStatementProvider =
       await ref.watch(planRepositoryProvider).statementSets(start, end);
   final plans = await ref.watch(plansProvider.future);
   final rest = await workouts.restDays();
+  final marked = await workouts.markedDays();
   final assessments = await ref.watch(assessmentsProvider.future);
   final goal = await ref.watch(cardioWeeklyGoalProvider.future);
   return buildWeeklyStatement(
@@ -52,6 +53,7 @@ final weeklyStatementProvider =
     restDays: rest,
     cardioGoalMinutes: goal,
     sets: sets,
+    markedDays: marked,
     dailyGoals: {for (final p in plans) p.weekday: p.dailyGoal},
     plannedTrainingDays: plans.where((p) => p.type != PlanType.rest).length,
     bodyPoints: [

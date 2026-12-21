@@ -216,6 +216,7 @@ WeeklyStatement buildWeeklyStatement({
   List<StatementSet> sets = const [],
   Map<int, int> dailyGoals = const {},
   int plannedTrainingDays = 0,
+  Set<DateTime> markedDays = const {},
 }) {
   final from = dateOnly(start);
   final to = addDays(from, 6);
@@ -282,12 +283,18 @@ WeeklyStatement buildWeeklyStatement({
   ]..sort((a, b) => a.name.compareTo(b.name));
   final tonnage =
       weekSets.fold(0.0, (t, x) => t + (x.loadKg ?? 0) * x.reps);
-  // Dia de treino = séries da ficha ou cardio lançado.
-  final trainingDays = {...setDays, for (final c in weekCardio) dateOnly(c.date)};
+  // Dia de treino = séries da ficha, cardio lançado ou "treinei" marcado.
+  final weekMarked = markedDays.where(inWeek).map(dateOnly).toSet();
+  final trainingDays = {
+    ...setDays,
+    ...weekMarked,
+    for (final c in weekCardio) dateOnly(c.date),
+  };
 
   final active = <DateTime>{
     ...weekRest,
     ...setDays,
+    ...weekMarked,
     for (final g in weekGoals)
       if (g.done != null) dateOnly(g.date),
     for (final c in weekCardio) dateOnly(c.date),

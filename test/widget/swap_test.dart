@@ -65,4 +65,62 @@ void main() {
     expect(find.text('Superior A (empurrar)'), findsOneWidget);
     await db.close();
   });
+
+  testWidgets('corrige a carga de um dia anterior e marca dia esquecido',
+      (tester) async {
+    final db = await openWidgetDb();
+    await seedFicha(db);
+    final w = WorkoutRepository(db);
+    final repo = PlanRepository(db, w);
+    final monday = DateTime(2026, 11, 16);
+    final it = (await repo.planFor(monday))!.items.first;
+    for (var n = 1; n <= 2; n++) {
+      await repo.saveSet(date: monday, planItemId: it.id,
+          exerciseId: it.exercise.id!, number: n, loadKg: 69, reps: 8);
+    }
+    // quarta, 18/11: abre o treino de segunda pela Evolução
+    await pumpApp(tester, db, now: () => DateTime(2026, 11, 18, 9));
+    await tester.tap(find.text('Evolução').last);
+    await settle(tester);
+    final cal = find.byKey(const ValueKey('cal-16'));
+    await tester.dragUntilVisible(
+        cal, find.byType(ListView).first, const Offset(0, -200));
+    await tapVisible(tester, cal);
+    await settle(tester);
+    expect(find.text('TREINO DE 16/11'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('carga-1')).first, '59');
+    await tester.enterText(find.byKey(const Key('reps-1')).first, '8');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settle(tester);
+    final sets = await repo.setsFor(monday);
+    expect(sets.firstWhere((s) => s.number == 1).loadKg, 59);
+    expect(sets.firstWhere((s) => s.number == 2).loadKg, 69);
+    expect(find.textContaining('DESCANSO'), findsNothing);
+
+    // terça (17/11) esquecida: marcar "treinei" renova a sequência
+    expect(await w.activeDays(), {monday});
+    await w.setTrained(DateTime(2026, 11, 17), true);
+    expect(await w.activeDays(), {monday, DateTime(2026, 11, 17)});
+    await w.setTrained(DateTime(2026, 11, 17), false);
+    expect(await w.activeDays(), {monday});
+    await db.close();
+  });
+
+  testWidgets('switch "Treinei neste dia" no treino sem séries', (tester) async {
+    final db = await openWidgetDb();
+    await seedFicha(db);
+    final w = WorkoutRepository(db);
+    await pumpApp(tester, db, now: () => DateTime(2026, 11, 18, 9));
+    final ctx = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(ctx).push('/treino', extra: DateTime(2026, 11, 17));
+    await settle(tester);
+    final sw = find.byKey(const Key('marcar-treinado'));
+    await tester.dragUntilVisible(
+        sw, find.byType(ListView).first, const Offset(0, -300));
+    await tapVisible(tester, sw);
+    await settle(tester);
+    expect(await w.markedDays(), {DateTime(2026, 11, 17)});
+    expect(tester.takeException(), isNull);
+    await db.close();
+  });
 }

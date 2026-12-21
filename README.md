@@ -27,6 +27,10 @@ do relógio e as **avaliações corporais**. O app mostra a **evolução**,
   treino) faz numa data o treino de outro dia da semana, sem mudar a ficha, e
   pode marcar a troca inversa no outro dia da mesma semana. Fica em `config`
   (`troca_treino:AAAA-MM-DD`), então entra no backup.
+- **Corrigir dia anterior**: o ícone de calendário na tela do treino (ou um
+  toque no dia do calendário da Evolução) abre o treino de outra data para
+  corrigir carga/reps, sem cronômetro. Num dia sem séries, "Treinei neste dia"
+  (schema 6, `treino_dia.treinou`) conta na sequência e nos dias de treino.
 - **Catálogo extra** (schema 5): 35 exercícios de máquina, polia, halteres e
   casa, fora da ficha, para adicionar no editor. O schema 5 também dobrou os
   descansos padrão (4 min no 1º exercício, 2,5 min nos demais, 2 min na

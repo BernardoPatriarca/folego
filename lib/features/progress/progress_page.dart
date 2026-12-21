@@ -31,12 +31,17 @@ enum Period {
   final int? days;
 }
 
-/// Dias de treino: com séries da ficha lançadas ou com cardio.
+/// Dias de treino: com séries da ficha, cardio ou marcados como treinados.
 final trainingDaysProvider = FutureProvider<Set<DateTime>>((ref) async {
   ref.watch(dataRevisionProvider);
   final sets = await ref.watch(planRepositoryProvider).trainingDates();
   final cardio = await ref.watch(cardioRepositoryProvider).all();
-  return {...sets.map(dateOnly), ...cardio.map((c) => dateOnly(c.date))};
+  final marked = await ref.watch(workoutRepositoryProvider).markedDays();
+  return {
+    ...sets.map(dateOnly),
+    ...cardio.map((c) => dateOnly(c.date)),
+    ...marked,
+  };
 });
 
 /// Soma semanal (com semanas vazias como zero, até a semana atual).
@@ -427,8 +432,15 @@ class _TrainingCalendar extends ConsumerWidget {
       final isToday = date == today;
       return Semantics(
         label: '$d${done ? ', treinou' : ''}',
+        button: !date.isAfter(today),
         excludeSemantics: true,
-        child: Container(
+        child: InkWell(
+          key: ValueKey('cal-$d'),
+          customBorder: const CircleBorder(),
+          onTap: date.isAfter(today)
+              ? null
+              : () => context.push('/treino', extra: date),
+          child: Container(
           margin: const EdgeInsets.all(3),
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -447,6 +459,7 @@ class _TrainingCalendar extends ConsumerWidget {
                       : date.isAfter(today)
                           ? FolegoColors.textSecondary.withValues(alpha: 0.5)
                           : FolegoColors.textSecondary)),
+          ),
         ),
       );
     }
@@ -476,7 +489,9 @@ class _TrainingCalendar extends ConsumerWidget {
               for (var d = 1; d <= daysInMonth; d++) cell(d),
             ],
           ),
-          Text('Dia de treino = séries da ficha ou cardio lançados.',
+          Text(
+              'Dia de treino = séries da ficha, cardio ou dia marcado como '
+              'treinado. Toque num dia para ver ou corrigir o treino.',
               style: t.bodySmall),
         ],
       ),
