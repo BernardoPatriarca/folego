@@ -12,6 +12,7 @@ import '../../core/providers.dart';
 import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../domain/dates.dart';
+import '../../domain/day_sets.dart';
 import '../../domain/models.dart';
 import '../../domain/numbers.dart';
 import '../../domain/progression.dart';
@@ -37,9 +38,9 @@ class TodayWorkoutPage extends ConsumerWidget {
     final plan = planAsync.value;
     final sets = ref.watch(setsForDateProvider(day)).value ?? const <SetLog>[];
     final t = Theme.of(context).textTheme;
-    final doneItems = plan == null
-        ? 0
-        : plan.items.where((i) => sets.any((s) => s.planItemId == i.id)).length;
+    final split = splitDaySets(plan?.items ?? const [], sets);
+    final doneItems = split.done;
+    final extras = _extraItems(ref, plan, split.extras);
 
     return KeepAwake(
       child: Scaffold(
@@ -131,11 +132,7 @@ class TodayWorkoutPage extends ConsumerWidget {
                             ? 'Core e flexão'
                             : 'Exercícios',
                         trailing: _GoalCounter(
-                          done: plan.items
-                              .where(
-                                (i) => sets.any((s) => s.planItemId == i.id),
-                              )
-                              .length,
+                          done: doneItems,
                           goal: plan.dailyGoal,
                         ),
                       ),
@@ -144,11 +141,25 @@ class TodayWorkoutPage extends ConsumerWidget {
                           key: ValueKey('item-${item.id}'),
                           item: item,
                           date: day,
-                          nextName: _nextPending(plan.items, i, sets),
-                          sets: [
-                            for (final s in sets)
-                              if (s.planItemId == item.id) s,
-                          ],
+                          nextName: _nextPending(plan.items, i, split),
+                          sets: split.perItem[i],
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                    ],
+                    if (extras.isNotEmpty) ...[
+                      SectionTitle(
+                        plan.items.isEmpty
+                            ? 'Feito neste dia'
+                            : 'Também feito neste dia',
+                      ),
+                      for (final (item, exSets, loose) in extras) ...[
+                        _ItemCard(
+                          key: ValueKey('extra-${exSets.first.exerciseId}'),
+                          item: item,
+                          date: day,
+                          sets: exSets,
+                          loose: loose,
                         ),
                         const SizedBox(height: 12),
                       ],
@@ -203,10 +214,10 @@ class _MarkTrained extends ConsumerWidget {
 
 /// Próximo exercício da lista (depois de [index], dando a volta) que ainda
 /// não teve todas as séries lançadas.
-String? _nextPending(List<PlanItem> items, int index, List<SetLog> sets) {
+String? _nextPending(List<PlanItem> items, int index, DaySets split) {
   for (var k = 1; k < items.length; k++) {
     final it = items[(index + k) % items.length];
-    final logged = sets.where((s) => s.planItemId == it.id).toList();
+    final logged = split.perItem[(index + k) % items.length];
     if (logged.length >= it.sets) continue;
     final exId = logged.firstOrNull?.exerciseId;
     return it.options
@@ -214,6 +225,46 @@ String? _nextPending(List<PlanItem> items, int index, List<SetLog> sets) {
         .name;
   }
   return null;
+}
+
+/// Exercícios feitos no dia que não estão na ficha mostrada (a ficha mudou
+/// ou o dia foi trocado depois): cartões com o item original da ficha, se
+/// ainda existir, ou só o exercício ("solto", sem meta).
+List<(PlanItem, List<SetLog>, bool)> _extraItems(
+  WidgetRef ref,
+  WorkoutPlan? plan,
+  Map<int, List<SetLog>> extras,
+) {
+  if (extras.isEmpty) return const [];
+  final exercises = ref.watch(exercisesProvider).value;
+  final plans = ref.watch(plansProvider).value;
+  if (exercises == null || plans == null) return const [];
+  final out = <(PlanItem, List<SetLog>, bool)>[];
+  for (final MapEntry(key: exId, value: exSets) in extras.entries) {
+    final ex = exercises.where((e) => e.id == exId).firstOrNull;
+    if (ex == null) continue;
+    final itemId = exSets.first.planItemId;
+    final origin = [
+      for (final p in plans) ...p.items,
+    ].where((i) => i.id != null && i.id == itemId).firstOrNull;
+    if (origin != null && origin.options.any((e) => e.id == exId)) {
+      out.add((origin, exSets, false));
+      continue;
+    }
+    final maxN = exSets.fold(0, (m, s) => s.number > m ? s.number : m);
+    out.add((
+      PlanItem(
+        id: itemId,
+        planId: origin?.planId ?? plan?.id ?? 0,
+        exercise: ex,
+        sets: maxN,
+        incrementKg: origin?.incrementKg ?? 2.5,
+      ),
+      exSets,
+      true,
+    ));
+  }
+  return out;
 }
 
 /// "3/5 feitos" (verde ao bater a meta; o que passa da meta é bônus).
@@ -242,9 +293,13 @@ class _ItemCard extends ConsumerStatefulWidget {
     required this.date,
     required this.sets,
     this.nextName,
+    this.loose = false,
   });
 
   final PlanItem item;
+
+  /// Exercício feito fora da ficha atual, sem meta para mostrar.
+  final bool loose;
   final DateTime date;
 
   /// Próximo exercício pendente (para o texto do descanso).
@@ -279,7 +334,12 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
     if (widget.sets.isNotEmpty) {
       await ref
           .read(planRepositoryProvider)
-          .moveSets(widget.date, item.id!, current.id!, picked.id!);
+          .moveSets(
+            widget.date,
+            widget.sets.first.planItemId,
+            current.id!,
+            picked.id!,
+          );
       ref.bumpData();
     }
     if (mounted) setState(() => _chosenId = picked.id);
@@ -373,15 +433,19 @@ class _ItemCardState extends ConsumerState<_ItemCard> {
                         ),
                       ),
                     const SizedBox(height: 4),
-                    Text('Meta', style: t.bodySmall),
-                    Text(
-                      [
-                        item.prescription,
-                        if (item.restSec != null)
-                          'descanso ${_fmtRest(item.restSec!)}',
-                      ].join(' · '),
-                      style: t.titleSmall?.copyWith(fontSize: 15),
-                    ),
+                    if (widget.loose)
+                      Text('Fora da ficha atual', style: t.bodySmall)
+                    else ...[
+                      Text('Meta', style: t.bodySmall),
+                      Text(
+                        [
+                          item.prescription,
+                          if (item.restSec != null)
+                            'descanso ${_fmtRest(item.restSec!)}',
+                        ].join(' · '),
+                        style: t.titleSmall?.copyWith(fontSize: 15),
+                      ),
+                    ],
                     if (advice?.nextLoadKg != null) ...[
                       const SizedBox(height: 8),
                       InfoChip(

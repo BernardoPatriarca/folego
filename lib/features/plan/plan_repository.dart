@@ -234,10 +234,10 @@ DELETE FROM serie WHERE exercicio_id = ? AND numero = ?
 
   /// Passa as séries do item no dia para outro exercício (botão "Trocar").
   Future<void> moveSets(
-      DateTime date, int planItemId, int fromExerciseId, int toExerciseId) {
+      DateTime date, int? planItemId, int fromExerciseId, int toExerciseId) {
     return db.rawUpdate('''
 UPDATE OR REPLACE serie SET exercicio_id = ?
-WHERE ficha_exercicio_id = ? AND exercicio_id = ?
+WHERE ficha_exercicio_id IS ? AND exercicio_id = ?
   AND treino_dia_id = (SELECT id FROM treino_dia WHERE data = ?)''',
         [toExerciseId, planItemId, fromExerciseId, toIsoDate(date)]);
   }

@@ -123,4 +123,48 @@ void main() {
     expect(tester.takeException(), isNull);
     await db.close();
   });
+
+  testWidgets('dia passado mostra o que foi feito mesmo com a ficha mudada',
+      (tester) async {
+    final db = await openWidgetDb();
+    await seedFicha(db);
+    final repo = PlanRepository(db, WorkoutRepository(db));
+    final monday = DateTime(2026, 11, 16);
+    final items = (await repo.planFor(monday))!.items;
+    final gone = items[1];
+    for (var n = 1; n <= 2; n++) {
+      await repo.saveSet(date: monday, planItemId: gone.id,
+          exerciseId: gone.exercise.id!, number: n, loadKg: 40, reps: 10);
+    }
+    // depois a ficha muda: o exercício sai da segunda
+    await repo.deleteItem(gone.id!);
+    // e o dia é trocado por outro treino
+    await repo.setSwap(monday, 2);
+
+    await pumpApp(tester, db, now: () => DateTime(2026, 11, 18, 9));
+    final ctx = tester.element(find.byType(Scaffold).first);
+    GoRouter.of(ctx).push('/treino', extra: monday);
+    await settle(tester);
+    final card = find.byKey(ValueKey('extra-${gone.exercise.id}'));
+    await tester.dragUntilVisible(
+        card, find.byType(ListView).first, const Offset(0, -300));
+    expect(find.text('Também feito neste dia'), findsOneWidget);
+    expect(find.text(gone.exercise.name), findsOneWidget);
+    expect(find.text('Fora da ficha atual'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // e dá para corrigir a carga
+    final load = find.descendant(
+        of: card, matching: find.byKey(const Key('carga-1')));
+    await tester.enterText(load, '45');
+    await tester.enterText(
+        find.descendant(of: card, matching: find.byKey(const Key('reps-1'))),
+        '10');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settle(tester);
+    final sets = await repo.setsFor(monday);
+    expect(sets.firstWhere((s) => s.number == 1).loadKg, 45);
+    expect(sets.length, 2);
+    await db.close();
+  });
 }

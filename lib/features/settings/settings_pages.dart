@@ -288,7 +288,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
 
-  static const version = '1.4.1';
+  static const version = '1.4.2';
 
   @override
   Widget build(BuildContext context) {

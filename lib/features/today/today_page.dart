@@ -10,6 +10,7 @@ import '../../core/utils/format.dart';
 import '../../core/widgets/common.dart';
 import '../../domain/compliance.dart';
 import '../../domain/dates.dart';
+import '../../domain/day_sets.dart';
 import '../../domain/models.dart';
 import '../cardio/cardio_card.dart';
 import '../logging/log_request.dart';
@@ -296,9 +297,7 @@ class _PlanCard extends ConsumerWidget {
     }
     final rest = plan.type == PlanType.rest;
     final swapped = swapLabel(plan, date);
-    final done = plan.items
-        .where((i) => sets.any((s) => s.planItemId == i.id))
-        .length;
+    final done = splitDaySets(plan.items, sets).done;
     final total = plan.dailyGoal;
     return AppCard(
       highlight: true,

@@ -258,9 +258,10 @@ WeeklyStatement buildWeeklyStatement({
   var goalDays = 0;
   for (final d in setDays) {
     final goal = dailyGoals[d.weekday] ?? 0;
+    // Exercícios diferentes feitos no dia (vale mesmo se a ficha mudou).
     final items = {
       for (final x in weekSets)
-        if (dateOnly(x.date) == d && x.planItemId != null) x.planItemId
+        if (dateOnly(x.date) == d) x.exerciseId
     };
     if (goal > 0 && items.length >= goal) goalDays++;
   }
